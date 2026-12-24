@@ -1,4 +1,4 @@
-# SAROS Launcher
+# Launcher
 
 **Unofficial fan project.** Not affiliated with Sony Interactive Entertainment or Housemarque.
 It contains **no game files** – you need your own legally obtained copy of the game.
@@ -13,7 +13,7 @@ Latest version under **[Releases](../../releases/latest)**: `SAROS-Launcher-2.10
 
 | | |
 |---|---|
-| **The game** | your own copy of SAROS as a decrypted dump of **PPSA07631**, version `01.005.002` (the kit also takes `01.000.000`) |
+| **The game** | You must provide your own game files dumped from your PS5. No game files are included with this launcher.
 | **The PC kit** | [Saros PC Kit for Windows](https://github.com/portingpete/Saros-Recomp/releases) from *portingpete/Saros-Recomp* – built on [AnyPS5](https://github.com/boykopovar/AnyPS5), it turns your game files into a Windows game |
 | **This launcher** | from [Releases](../../releases/latest) – it installs the repaired renderer for you |
 | **.NET** | [.NET 9 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/9.0) |
