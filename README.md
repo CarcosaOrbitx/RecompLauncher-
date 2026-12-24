@@ -46,6 +46,8 @@ Details and where to look in the code: **[TODO.md](TODO.md)**.
 - The processor limit in big fights and dense areas (renderer command processing and GPU read-backs).
 - A short stop (up to about a second) on the first visit to an area, while a new shader is compiled.
 - Rarely, black vertical bars for a single moment.
+- Ground flicker while walking, wobbling cutscenes, rare crashes or hangs (mostly when cutscenes start),
+  and DLSS5 (experimental) is very heavy.
 - Only parts of the game are tested. Please report problems with a report from the launcher (**Help** page) under
   [Issues](../../issues).
 
@@ -101,9 +103,8 @@ Das Projekt liefert weder das Spiel noch Schlüssel oder einen Weg, es zu bekomm
 F10 im Spiel schaltet zwischen beiden um, F6 zeigt die FPS-Anzeige.
 
 **Noch offen – Hilfe willkommen:** die Prozessorgrenze in großen Kämpfen; ein kurzer Stopp (bis etwa eine Sekunde) beim
-ersten Besuch eines Gebiets; selten kurz schwarze senkrechte Balken; getestet sind erst Teile des Spiels. Fehler bitte mit
-einem Bericht aus dem Launcher (Seite **Hilfe**) unter [Issues](../../issues) melden. Was noch zu tun ist, steht auf Englisch
-in [TODO.md](TODO.md).
+ersten Besuch eines Gebiets; selten kurz schwarze senkrechte Balken; Bodenflackern, wackelnde Zwischensequenzen, seltene Abstürze oder Hänger; getestet sind erst Teile des Spiels. Fehler bitte mit
+einem Bericht aus dem Launcher (Seite **Hilfe**) unter [Issues](../../issues) melden. Die ganze Liste auf Deutsch und Englisch steht in [TODO.md](TODO.md).
 
 **Automatische Updates:** Launcher und Renderer aktualisieren sich **bei jedem Start selbst, ohne zu fragen**, aus den
 Releases dieses Repos. Jede Datei wird vorher mit der SHA-256-Liste geprüft, die alte Version bleibt als Sicherung.
