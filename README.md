@@ -1,4 +1,4 @@
-# Launcher
+# Recomp Launcher
 
 **Unofficial fan project.** Not affiliated with Sony Interactive Entertainment or Housemarque.
 It contains **no game files** – you need your own legally obtained copy of the game.
@@ -7,7 +7,7 @@ It contains **no game files** – you need your own legally obtained copy of the
 
 ## Download
 
-Latest version under **[Releases](../../releases/latest)**: `SAROS-Launcher-2.10.0.zip`.
+Latest version under **[Releases](../../releases/latest)**: `RecompLauncher-2.10.0.zip`.
 
 ## What you need
 
@@ -25,7 +25,7 @@ This project does not provide the game, keys, or any way to get or decrypt it.
 
 1. Get your own dump of the game and set up the PC kit with it (open its **Play Saros.exe** once, as the kit describes).
 2. Install the .NET 9 Desktop Runtime.
-3. Unzip the launcher anywhere (not into `Program Files`) and start `SAROS Launcher.exe`.
+3. Unzip the launcher anywhere (not into `Program Files`) and start `RecompLauncher.exe`.
 4. Under **Folders & updates** choose your `Saros Windows` folder (the one with `play\Saros.exe`).
 5. Press **Play**. The first start compiles shaders and takes longer – only once.
 
@@ -55,14 +55,14 @@ Details and where to look in the code: **[TODO.md](TODO.md)**.
 
 Launcher and renderer **update themselves at every start, without asking**, from the releases of this repository.
 Every file is checked against the SHA-256 list of the release before it is installed; the previous versions are kept
-(`SAROS Launcher.alt.exe`, `Updates\launcher\sicherung`). Without internet the launcher simply starts.
+(`RecompLauncher.alt.exe`, `Updates\launcher\sicherung`). Without internet the launcher simply starts.
 The launcher's **GitHub** page shows what is new.
 
 ## Source code and licences
 
 The renderer (`kyty_gpu.prx`) is built on [Kyty](https://github.com/InoriRus/Kyty) / [AnyPS5](https://github.com/boykopovar/AnyPS5)
 and the renderer of the Saros-Recomp project, and is distributed under the **GPL version 2**. Its complete source code is attached
-to every release (`SAROS-Renderer-source-*.zip`), with the original notices and licences.
+to every release (`RecompLauncher-Renderer-source-*.zip`), with the original notices and licences.
 The launcher is provided free of charge as part of this fan project.
 
 ---
@@ -72,14 +72,14 @@ The launcher is provided free of charge as part of this fan project.
 **Inoffizielles Fanprojekt**, keine Verbindung zu Sony Interactive Entertainment oder Housemarque.
 **Keine Spieldateien** enthalten – du brauchst deine eigene, legal erworbene Kopie des Spiels.
 
-**Download:** unter [Releases](../../releases/latest) `SAROS-Launcher-2.10.0.zip`.
+**Download:** unter [Releases](../../releases/latest) `RecompLauncher-2.10.0.zip`.
 
 **Du brauchst:**
 
 | | |
 |---|---|
 | **Das Spiel** | deine eigene Kopie von SAROS als entschlüsselten Dump von **PPSA07631**, Version `01.005.002` (das Kit nimmt auch `01.000.000`) |
-| **Das PC-Kit** | [Saros PC Kit für Windows](https://github.com/portingpete/Saros-Recomp/releases) von *portingpete/Saros-Recomp* – baut auf [AnyPS5](https://github.com/boykopovar/AnyPS5) auf und macht aus deinen Spieldateien ein Windows-Spiel |
+| **Das PC-Kit** | [PC Kit für Windows](https://github.com/portingpete/Saros-Recomp/releases) von *portingpete/Saros-Recomp* – baut auf [AnyPS5](https://github.com/boykopovar/AnyPS5) auf und macht aus deinen Spieldateien ein Windows-Spiel |
 | **Diesen Launcher** | unter [Releases](../../releases/latest) – er installiert den reparierten Renderer selbst |
 | **.NET** | [.NET 9 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/9.0) |
 | **PC** | Windows 10/11, Grafikkarte mit Vulkan 1.3, 12 GB Grafikspeicher empfohlen (getestet: RTX 5070 · Ryzen 7 7800X3D), für 120 FPS ein 120-Hz-Bildschirm |
@@ -90,7 +90,7 @@ Das Projekt liefert weder das Spiel noch Schlüssel oder einen Weg, es zu bekomm
 
 1. Deinen eigenen Dump des Spiels besorgen und das PC-Kit damit einrichten (einmal dessen **Play Saros.exe** öffnen).
 2. Die .NET-9-Desktop-Runtime installieren.
-3. Das Launcher-ZIP irgendwo entpacken (nicht nach `Program Files`) und `SAROS Launcher.exe` starten.
+3. Das Launcher-ZIP irgendwo entpacken (nicht nach `Program Files`) und `RecompLauncher.exe` starten.
 4. Unter **Ordner & Updates** den Ordner `Saros Windows` wählen (darin liegt `play\Saros.exe`).
 5. **Spielen**. Der erste Start übersetzt Shader und dauert länger – nur dieses eine Mal.
 
