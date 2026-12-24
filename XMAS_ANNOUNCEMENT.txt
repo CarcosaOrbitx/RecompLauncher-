@@ -1,6 +1,6 @@
 🎄 Merry Christmas! 🎄
 
-It's time: SAROS Launcher 2.10.0 is here.
+It's time: Recomp Launcher 2.10.0 is here.
 
 Does it work yet? Mostly – and sometimes not.
 It's an early fan build, so expect a few rough edges.
