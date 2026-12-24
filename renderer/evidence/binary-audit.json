@@ -1,0 +1,713 @@
+{
+  "binary_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+  "bytes": 10419712,
+  "exports": {
+    "KytyDllCreate": 1
+  },
+  "imports": {
+    "api-ms-win-core-synch-l1-2-0.dll": [
+      "InitOnceExecuteOnce",
+      "Sleep",
+      "SleepConditionVariableCS",
+      "SleepConditionVariableSRW",
+      "WaitOnAddress",
+      "WakeAllConditionVariable",
+      "WakeByAddressSingle",
+      "WakeConditionVariable"
+    ],
+    "kernel32.dll": [
+      "AcquireSRWLockExclusive",
+      "AreFileApisANSI",
+      "AssignProcessToJobObject",
+      "AttachConsole",
+      "CloseHandle",
+      "CreateDirectoryW",
+      "CreateEventA",
+      "CreateEventW",
+      "CreateFileW",
+      "CreateHardLinkW",
+      "CreateJobObjectW",
+      "CreateMutexW",
+      "CreatePipe",
+      "CreateProcessW",
+      "CreateSemaphoreA",
+      "CreateSymbolicLinkW",
+      "CreateThread",
+      "CreateToolhelp32Snapshot",
+      "CreateWaitableTimerExW",
+      "DeleteCriticalSection",
+      "DeleteFileW",
+      "DeleteProcThreadAttributeList",
+      "DeviceIoControl",
+      "DuplicateHandle",
+      "EnterCriticalSection",
+      "FileTimeToSystemTime",
+      "FindClose",
+      "FindFirstFileW",
+      "FindNextFileW",
+      "FlsAlloc",
+      "FlsGetValue",
+      "FlsSetValue",
+      "FlushFileBuffers",
+      "FormatMessageA",
+      "FreeEnvironmentStringsW",
+      "FreeLibrary",
+      "GetACP",
+      "GetActiveProcessorCount",
+      "GetCommandLineW",
+      "GetCurrentDirectoryW",
+      "GetCurrentProcess",
+      "GetCurrentProcessId",
+      "GetCurrentThread",
+      "GetCurrentThreadId",
+      "GetDiskFreeSpaceExW",
+      "GetEnvironmentStringsW",
+      "GetEnvironmentVariableA",
+      "GetExitCodeProcess",
+      "GetFileAttributesExW",
+      "GetFileAttributesW",
+      "GetFileInformationByHandle",
+      "GetFileInformationByHandleEx",
+      "GetFileSizeEx",
+      "GetFileTime",
+      "GetFinalPathNameByHandleW",
+      "GetHandleInformation",
+      "GetLargePageMinimum",
+      "GetLastError",
+      "GetLocaleInfoEx",
+      "GetModuleFileNameA",
+      "GetModuleFileNameW",
+      "GetModuleHandleA",
+      "GetModuleHandleExA",
+      "GetModuleHandleW",
+      "GetProcAddress",
+      "GetProcessAffinityMask",
+      "GetProcessIdOfThread",
+      "GetProcessTimes",
+      "GetSystemCpuSetInformation",
+      "GetSystemInfo",
+      "GetSystemTimeAdjustment",
+      "GetSystemTimeAsFileTime",
+      "GetSystemTimes",
+      "GetTempPathW",
+      "GetThreadContext",
+      "GetThreadId",
+      "GetThreadPriority",
+      "GetThreadTimes",
+      "GetTickCount",
+      "GetWindowsDirectoryA",
+      "GetWriteWatch",
+      "GlobalMemoryStatusEx",
+      "InitializeCriticalSection",
+      "InitializeCriticalSectionAndSpinCount",
+      "InitializeProcThreadAttributeList",
+      "K32EnumDeviceDrivers",
+      "K32EnumProcessModules",
+      "K32GetDeviceDriverBaseNameA",
+      "K32GetDeviceDriverFileNameA",
+      "K32GetModuleInformation",
+      "K32GetProcessImageFileNameA",
+      "LeaveCriticalSection",
+      "LoadLibraryA",
+      "LoadLibraryExA",
+      "LoadLibraryW",
+      "LocalFree",
+      "MoveFileExW",
+      "MoveFileW",
+      "MultiByteToWideChar",
+      "OpenProcess",
+      "OpenThread",
+      "OutputDebugStringA",
+      "QueryPerformanceCounter",
+      "QueryPerformanceFrequency",
+      "RaiseException",
+      "ReadFile",
+      "ReadProcessMemory",
+      "ReleaseMutex",
+      "ReleaseSRWLockExclusive",
+      "ReleaseSemaphore",
+      "ResetEvent",
+      "ResumeThread",
+      "RtlCaptureContext",
+      "RtlCaptureStackBackTrace",
+      "RtlLookupFunctionEntry",
+      "RtlRestoreContext",
+      "RtlUnwindEx",
+      "RtlVirtualUnwind",
+      "SetCurrentDirectoryW",
+      "SetEndOfFile",
+      "SetEnvironmentVariableA",
+      "SetEvent",
+      "SetFileAttributesW",
+      "SetFileInformationByHandle",
+      "SetFilePointerEx",
+      "SetFileTime",
+      "SetHandleInformation",
+      "SetInformationJobObject",
+      "SetLastError",
+      "SetProcessAffinityMask",
+      "SetProcessDefaultCpuSets",
+      "SetProcessInformation",
+      "SetSystemTime",
+      "SetThreadAffinityMask",
+      "SetThreadContext",
+      "SetThreadIdealProcessor",
+      "SetThreadPriority",
+      "SetWaitableTimerEx",
+      "SuspendThread",
+      "SwitchToThread",
+      "TerminateProcess",
+      "Thread32First",
+      "Thread32Next",
+      "TlsAlloc",
+      "TlsFree",
+      "TlsGetValue",
+      "TlsSetValue",
+      "TryAcquireSRWLockExclusive",
+      "TryEnterCriticalSection",
+      "UpdateProcThreadAttribute",
+      "VirtualAlloc",
+      "VirtualFree",
+      "VirtualProtect",
+      "VirtualQuery",
+      "VirtualQueryEx",
+      "WaitForMultipleObjects",
+      "WaitForSingleObject",
+      "WaitForSingleObjectEx",
+      "WideCharToMultiByte",
+      "WriteConsoleW",
+      "WriteFile"
+    ],
+    "api-ms-win-crt-stdio-l1-1-0.dll": [
+      "__acrt_iob_func",
+      "__stdio_common_vfprintf",
+      "__stdio_common_vfwprintf",
+      "__stdio_common_vsprintf",
+      "_close",
+      "_fileno",
+      "_fseeki64",
+      "_ftelli64",
+      "_get_osfhandle",
+      "_isatty",
+      "_wfopen",
+      "_wopen",
+      "fclose",
+      "feof",
+      "ferror",
+      "fflush",
+      "fgetc",
+      "fopen",
+      "fputc",
+      "fputs",
+      "fputwc",
+      "fread",
+      "freopen",
+      "fseek",
+      "ftell",
+      "fwrite",
+      "getc",
+      "puts",
+      "setbuf",
+      "setvbuf",
+      "ungetc"
+    ],
+    "api-ms-win-crt-heap-l1-1-0.dll": [
+      "_aligned_free",
+      "_aligned_malloc",
+      "_msize",
+      "calloc",
+      "free",
+      "malloc",
+      "realloc"
+    ],
+    "api-ms-win-crt-runtime-l1-1-0.dll": [
+      "_Exit",
+      "__sys_nerr",
+      "_assert",
+      "_beginthreadex",
+      "_endthreadex",
+      "_errno",
+      "_execute_onexit_table",
+      "_fpreset",
+      "_initialize_onexit_table",
+      "_initterm",
+      "_initterm_e",
+      "_register_onexit_function",
+      "_set_errno",
+      "abort",
+      "exit",
+      "strerror",
+      "strerror_s"
+    ],
+    "api-ms-win-crt-time-l1-1-0.dll": [
+      "_localtime64_s",
+      "_strftime_l",
+      "_time64",
+      "strftime"
+    ],
+    "api-ms-win-crt-environment-l1-1-0.dll": [
+      "_wgetenv",
+      "getenv"
+    ],
+    "api-ms-win-crt-private-l1-1-0.dll": [
+      "__intrinsic_setjmp",
+      "longjmp",
+      "memchr",
+      "memcmp",
+      "memcpy",
+      "memmove",
+      "strstr"
+    ],
+    "api-ms-win-crt-string-l1-1-0.dll": [
+      "_iswalpha_l",
+      "_iswcntrl_l",
+      "_iswdigit_l",
+      "_iswlower_l",
+      "_iswprint_l",
+      "_iswpunct_l",
+      "_iswspace_l",
+      "_iswupper_l",
+      "_iswxdigit_l",
+      "_strcoll_l",
+      "_strdup",
+      "_strxfrm_l",
+      "_tolower_l",
+      "_toupper_l",
+      "_towlower_l",
+      "_towupper_l",
+      "_wcscoll_l",
+      "_wcsxfrm_l",
+      "isalnum",
+      "isdigit",
+      "isspace",
+      "isxdigit",
+      "mbrlen",
+      "memset",
+      "strcmp",
+      "strcpy",
+      "strlen",
+      "strncat",
+      "strncmp",
+      "strnlen",
+      "tolower",
+      "toupper",
+      "wcscmp",
+      "wcscpy",
+      "wcslen",
+      "wcsncmp",
+      "wcsnlen"
+    ],
+    "api-ms-win-crt-math-l1-1-0.dll": [
+      "_fdopen",
+      "cosf",
+      "exp2f",
+      "log2f",
+      "lroundf",
+      "pow",
+      "powf",
+      "sinf",
+      "sqrtf"
+    ],
+    "api-ms-win-crt-convert-l1-1-0.dll": [
+      "_strtod_l",
+      "atoi",
+      "mbrtowc",
+      "mbsrtowcs",
+      "mbstowcs",
+      "strtof",
+      "strtol",
+      "strtoll",
+      "strtoul",
+      "strtoull",
+      "wcrtomb",
+      "wcrtomb_s",
+      "wcstod",
+      "wcstol",
+      "wcstoll",
+      "wcstombs",
+      "wcstoul",
+      "wcstoull"
+    ],
+    "api-ms-win-crt-locale-l1-1-0.dll": [
+      "___lc_codepage_func",
+      "___mb_cur_max_func",
+      "__pctype_func",
+      "_configthreadlocale",
+      "_create_locale",
+      "_free_locale",
+      "localeconv",
+      "setlocale"
+    ],
+    "api-ms-win-crt-multibyte-l1-1-0.dll": [
+      "_mbtowc_l"
+    ],
+    "api-ms-win-crt-filesystem-l1-1-0.dll": [
+      "_fstat64i32",
+      "_lock_file",
+      "_stat64i32",
+      "_unlock_file"
+    ],
+    "advapi32.dll": [
+      "AdjustTokenPrivileges",
+      "CloseTrace",
+      "ControlTraceA",
+      "EnableTraceEx2",
+      "EnumerateTraceGuidsEx",
+      "GetTokenInformation",
+      "GetUserNameA",
+      "LookupPrivilegeValueA",
+      "OpenProcessToken",
+      "OpenTraceA",
+      "ProcessTrace",
+      "RegGetValueW",
+      "StartTraceA",
+      "TraceSetInformation"
+    ],
+    "secur32.dll": [
+      "GetUserNameExA"
+    ],
+    "dbghelp.dll": [
+      "SymFromAddr",
+      "SymGetLineFromAddr64",
+      "SymGetOptions",
+      "SymInitialize",
+      "SymLoadModuleEx",
+      "SymSetOptions"
+    ],
+    "ws2_32.dll": [
+      "WSAGetLastError",
+      "WSAPoll",
+      "WSAStartup",
+      "accept",
+      "bind",
+      "closesocket",
+      "connect",
+      "freeaddrinfo",
+      "getaddrinfo",
+      "gethostname",
+      "getsockopt",
+      "htons",
+      "inet_ntop",
+      "inet_pton",
+      "ioctlsocket",
+      "listen",
+      "recv",
+      "recvfrom",
+      "send",
+      "sendto",
+      "setsockopt",
+      "socket"
+    ],
+    "user32.dll": [
+      "MessageBoxA"
+    ],
+    "shell32.dll": [
+      "CommandLineToArgvW"
+    ]
+  },
+  "timestamp": 0,
+  "sections": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    ".tls",
+    ".reloc"
+  ],
+  "generated_helper_binaries": 33,
+  "embedded_modules": [
+    {
+      "offset": 8667056,
+      "names": [
+        "gpu_blit_shaders/gpu_blit_fs_triangle.spv"
+      ],
+      "sha256": "d82030b903f72a9a34ffee685725ca3a9adecaebd2ad3785ff6d08e7959cddbf",
+      "bytes": 1144
+    },
+    {
+      "offset": 8668208,
+      "names": [
+        "gpu_blit_shaders/gpu_fsr_easu.spv"
+      ],
+      "sha256": "7dd5103bcc920dbfff3984b7b6295fa6078d77a18a1e203e9c03b5bd61d973b3",
+      "bytes": 15932
+    },
+    {
+      "offset": 8684144,
+      "names": [
+        "gpu_blit_shaders/gpu_fsr_rcas.spv"
+      ],
+      "sha256": "686ff58ee8d29bfeb14152bc7cb3b6abadd1c4444b198a7fecf93375ed3b4b83",
+      "bytes": 4852
+    },
+    {
+      "offset": 8689008,
+      "names": [
+        "gpu_blit_shaders/gpu_cmaa2.spv"
+      ],
+      "sha256": "36761013062cf17e50331c6176d5b7e3bcb7f174ae47c668a6bb7e4e39bac73f",
+      "bytes": 8984
+    },
+    {
+      "offset": 8698432,
+      "names": [
+        "gpu_blit_shaders/gpu_video_out_overlay.spv"
+      ],
+      "sha256": "c4dafc5857945df134507a66ee9da7778e6c0017920d2b64d282b34a6144f262",
+      "bytes": 6048
+    },
+    {
+      "offset": 8792000,
+      "names": [
+        "gpu_blit_shaders/gpu_blit_color_to_ms_depth.spv"
+      ],
+      "sha256": "f05f63f81f5727b279b12afe6e38622a71a8db1c4cb82d65e78499ebb157282a",
+      "bytes": 884
+    },
+    {
+      "offset": 8792896,
+      "names": [
+        "gpu_blit_shaders/gpu_blit_color_to_depth.spv"
+      ],
+      "sha256": "96762c3d0e3b3ae3198ffcf3166bc9ef9403518b5f0623e2ca09cbb99be446fe",
+      "bytes": 784
+    },
+    {
+      "offset": 8794624,
+      "names": [
+        "gpu_blit_shaders/gpu_blit_depth_to_color.spv"
+      ],
+      "sha256": "40ded7d84839cdfcf9d318daa70b9eddc1c947e3f03dc2ef581740fef3029502",
+      "bytes": 1132
+    },
+    {
+      "offset": 8798928,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_standard256.spv"
+      ],
+      "sha256": "93dd659adb74012ed21174ee8ffb087239d62aff234c80650cae29980c40461d",
+      "bytes": 13528
+    },
+    {
+      "offset": 8812464,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_standard4.spv"
+      ],
+      "sha256": "183e71764579d771fa1c4e53d3f5369decef9bd8a90591e4a41b5dad6b6abf67",
+      "bytes": 13524
+    },
+    {
+      "offset": 8826000,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_standard4_3d.spv"
+      ],
+      "sha256": "402330e2f62abe0c52585f00e4938757acc960d9d55033158eedb29d50092375",
+      "bytes": 14492
+    },
+    {
+      "offset": 8840496,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_standard64.spv"
+      ],
+      "sha256": "bfb5f059310e8659859d7234d7b67728ad831165b7848ddd1954306d2411e631",
+      "bytes": 15084
+    },
+    {
+      "offset": 8855584,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_standard64_3d.spv"
+      ],
+      "sha256": "cb32a50e21dcf6e7dce6f1772eaed244a1b2225137c5aee139ed5719dd677723",
+      "bytes": 15336
+    },
+    {
+      "offset": 8870928,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_prt.spv"
+      ],
+      "sha256": "85df606d3b61198f0a126e26aba267f63df434aebe42ee2c75fcc5d91a2f6b84",
+      "bytes": 15896
+    },
+    {
+      "offset": 8886832,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_prt_3d.spv"
+      ],
+      "sha256": "c04e8a2b1926167b0b6e7c8dcc96e7a0e51f0449bd92f6b92383b9d4c54b176b",
+      "bytes": 16100
+    },
+    {
+      "offset": 8902944,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_render_target.spv"
+      ],
+      "sha256": "2fbb0f077ff597a5a73d4f095a658bd096191346be78cc48548fae1c6882c0b8",
+      "bytes": 15004
+    },
+    {
+      "offset": 8917952,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_depth.spv"
+      ],
+      "sha256": "d3a740174725970a2c21ca2d8ee7be3b68e3e00306f43acd5580ccf4af9737f5",
+      "bytes": 14892
+    },
+    {
+      "offset": 8933472,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_promote_d16.spv"
+      ],
+      "sha256": "2798ba0e5daad5787232779af6da018a2615adbb19d41064332e294ba8e412a8",
+      "bytes": 2728
+    },
+    {
+      "offset": 8936208,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_demote_d16.spv"
+      ],
+      "sha256": "122c55e4f7bd9e84f96cea395c71ca33ebc56690fab83d83521361f3fa3e0ecb",
+      "bytes": 2752
+    },
+    {
+      "offset": 8939424,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_color_transform.spv"
+      ],
+      "sha256": "222484be8b02299ac84fbdaa8b47330ccf3dfacbc1349b253118243724051989",
+      "bytes": 3924
+    },
+    {
+      "offset": 8943504,
+      "names": [
+        "gpu_tiler_shaders/gpu_tiler_color_clear.spv"
+      ],
+      "sha256": "4b7a6ccd42914ab94cc8fbf37574cca15ca865b7c4e87c24544d427207fc2cf4",
+      "bytes": 3500
+    },
+    {
+      "offset": 8952528,
+      "names": [
+        "gpu_tiler_shaders/buffer_scatter.spv"
+      ],
+      "sha256": "755e1b3013b08246a3e6bcceb5f2844deb927f85231b968b4a7fa42dd2ed7b65",
+      "bytes": 2940
+    },
+    {
+      "offset": 8968416,
+      "names": [
+        "gpu_tiler_shaders/occlusion_counters.spv"
+      ],
+      "sha256": "ebfe19d80697ed7b5422411d5ad2caaac00df44bcaeff4f866e8dde9982b8ef8",
+      "bytes": 6500
+    },
+    {
+      "offset": 8977376,
+      "names": [
+        "gpu_blit_shaders/gpu_pssr_linear.spv"
+      ],
+      "sha256": "de78ccb957ed75dd38edb22149a6d2d5f7acb1964231e48afaba394edbc4dc30",
+      "bytes": 2836
+    },
+    {
+      "offset": 8982400,
+      "names": [
+        "gpu_tiler_shaders/rt_tlas_walk.spv"
+      ],
+      "sha256": "3dd790bb9409761d1f6b5e8c465a1792963e7dc46296e43ae09b55a038cb251f",
+      "bytes": 60848
+    },
+    {
+      "offset": 9043264,
+      "names": [
+        "gpu_tiler_shaders/rt_blas_walk.spv"
+      ],
+      "sha256": "c576852d7de5b10dbd2263e7e6d5e55855519829008796ab232f26fab55a0236",
+      "bytes": 93256
+    },
+    {
+      "offset": 9136544,
+      "names": [
+        "gpu_tiler_shaders/hle_tlas.spv"
+      ],
+      "sha256": "b077653d526d8e8221d6ca96c9b04dc37f3018a7d63394515a8eb2a176529bc5",
+      "bytes": 44780
+    },
+    {
+      "offset": 9181344,
+      "names": [
+        "gpu_tiler_shaders/hle_blas_refit.spv"
+      ],
+      "sha256": "28addceac594f92ae7f4bd34756af8b2e19e0a231bd6aed5b6009c129e4ae835",
+      "bytes": 55416
+    },
+    {
+      "offset": 9240720,
+      "names": [
+        "gpu_tiler_shaders/fault_buffer_process.spv"
+      ],
+      "sha256": "65049fbea671ba01db1b2d864e44f254106e1a92ce1fc1c424002c050b69af0e",
+      "bytes": 2532
+    },
+    {
+      "offset": 9317792,
+      "names": [
+        "gpu_blit_shaders/gpu_mesh_indirect.spv"
+      ],
+      "sha256": "b7264a77b4dfc4ad441d011f1e26d4ed634f7b83e9971adcb5f51509c497a46e",
+      "bytes": 3988
+    },
+    {
+      "offset": 9338736,
+      "names": [
+        "gpu_tiler_shaders/indirect_thread_dispatch.spv"
+      ],
+      "sha256": "e9782084c950b0a2ea84d21687490ba482b6be14e286927b3afc66953d22b49c",
+      "bytes": 1928
+    },
+    {
+      "offset": 9706144,
+      "names": [
+        "gpu_tiler_shaders/rt_check_compare.spv"
+      ],
+      "sha256": "ed52817b305c809cff73806fdb3290a5bce52d2e7a8fe5b98d461be24bee635e",
+      "bytes": 2812
+    }
+  ],
+  "other_magic_without_plausible_header": 3,
+  "private_markers": 0,
+  "reference_sha256": "029c42c433b69d8861df54e7450d45ae7d6acad8a5df987f2c9dffccce1c16c9",
+  "reference_exports_equal": true,
+  "imports_added": [
+    "api-ms-win-crt-environment-l1-1-0.dll:_wgetenv",
+    "kernel32.dll:GetExitCodeProcess"
+  ],
+  "imports_removed": [
+    "api-ms-win-crt-convert-l1-1-0.dll:strtod",
+    "api-ms-win-crt-math-l1-1-0.dll:ceilf",
+    "api-ms-win-crt-private-l1-1-0.dll:strchr",
+    "api-ms-win-crt-stdio-l1-1-0.dll:fgetwc",
+    "api-ms-win-crt-stdio-l1-1-0.dll:ungetwc",
+    "api-ms-win-crt-string-l1-1-0.dll:strncpy",
+    "kernel32.dll:GetConsoleScreenBufferInfo",
+    "kernel32.dll:GetStdHandle",
+    "kernel32.dll:SetConsoleTextAttribute"
+  ],
+  "lds_control": {
+    "table_sha256": "93bda0115f0101d7dfd2b5d1399be364d0b611e707cbfb0c4cbee5077c6f2f64",
+    "bytes": 3860,
+    "reference_offset": 10639168,
+    "candidate_full_matches": 0,
+    "overlapping_128byte_windows_absent": 117
+  },
+  "public_psr_fingerprints_absent": 746,
+  "private_cache_controls": {
+    "records": 1776,
+    "distinct_compressed_records_checked": 846,
+    "framed_spirv_vectors_checked": 1650,
+    "distinct_modules_absent": 806,
+    "store_hashes": [
+      "a8831f1daf02ba4e6b0a8a25c97b33d62384661ff34b167108c020aa2fb90b40",
+      "52381a16c7fefbff40e1afcdb883564e12807dd46e7889e24c9b8cb9cc8c9752"
+    ]
+  }
+}

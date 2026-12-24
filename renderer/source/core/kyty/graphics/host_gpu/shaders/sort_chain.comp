@@ -1,0 +1,139 @@
+#version 460
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+// Native key sort for Saros (renderer/sortChain.cpp).
+//
+// The game sorts each of its 8,192-key lists with 250 dispatches a frame: a bitonic network run as 25 pass
+// groups of two guest programs, the local merge 3166f91fc3aaffe7 (512-key blocks, in place) and the 16 x 512
+// transpose a2793c706c761aab (list buffer A <-> twin buffer B). This shader runs any run of whole pass groups
+// of that network for one list per workgroup in shared memory, in one dispatch.
+//
+// The renderer turns the queued passes into a program of steps over the natural (buffer A) order. A step
+// covers consecutive compare layers whose strides fit in three bit positions b0 < b1 < b2: each invocation
+// owns the eight keys that differ only in those bits, so no two invocations touch the same word of shared
+// memory within a step and one barrier between steps is enough. A step can also write its keys to buffer A
+// or B, at the points where the game's passes leave a state there.
+//
+// A layer is the guest's formula for a single-bit stride j:
+//     new[x] = ((V[x & ~j] <= V[x | j]) == dir(x)) ? V[x ^ j] : V[x],   dir(x) = (mask & x) != 0
+// with unsigned compares. Masks arrive already moved to the natural order.
+//
+// Step word: b0 | b1 << 4 | b2 << 8 | layers << 12 | flags << 24, then one word per layer: s | mask << 2,
+// where s selects b0, b1 or b2.
+
+layout(local_size_x = 1024) in;
+
+const uint LoadA  = 1u;  // keys come from source A instead of shared memory
+const uint LoadB  = 2u;  // keys come from source B (transposed order)
+const uint StoreA = 4u;  // keys also go to destination A
+const uint StoreB = 8u;  // keys also go to destination B (transposed order)
+const uint NoLds  = 16u; // last step: nothing reads shared memory afterwards
+
+struct List {
+	uint64_t src_a;
+	uint64_t src_b;
+	uint64_t dst_a;
+	uint64_t dst_b;
+};
+
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer Words {
+	uint v[];
+};
+layout(buffer_reference, std430, buffer_reference_align = 8) readonly buffer Lists {
+	List v[];
+};
+
+layout(push_constant, std430) uniform Push {
+	uint64_t lists;    // List per workgroup
+	uint64_t program;  // step words
+	uint64_t counters; // compare mode: differing words in A, in B, buffers compared
+	uint     steps;
+	uint     mode;     // 0: sort. Bit 0: compare instead, bit 1: src_a with dst_a, bit 2: src_b with dst_b
+} pc;
+
+shared uint V[8192];
+
+uint Insert0(uint x, uint b) {
+	return ((x >> b) << (b + 1u)) | (x & ((1u << b) - 1u));
+}
+
+// Index in the transposed (buffer B) order of natural index p.
+uint Transposed(uint p) {
+	return (p >> 9u) | ((p & 511u) << 4u);
+}
+
+// The guest's formula for the pair (a, b) = (x & ~j, x | j), each side with its own direction.
+#define CX(a, b) 	{ 		const uint lo = k[a]; 		const uint hi = k[b]; 		const bool le = lo <= hi; 		k[a]          = (le == d[a]) ? hi : lo; 		k[b]          = (le == d[b]) ? lo : hi; 	}
+
+void main() {
+	const List list = Lists(pc.lists).v[gl_WorkGroupID.x];
+	const uint t    = gl_LocalInvocationIndex;
+
+	if ((pc.mode & 1u) != 0u) {
+		const bool check_a = (pc.mode & 2u) != 0u;
+		const bool check_b = (pc.mode & 4u) != 0u;
+		uint       diff_a  = 0u;
+		uint       diff_b  = 0u;
+		for (uint i = 0u; i < 8u; i++) {
+			const uint p = t * 8u + i;
+			if (check_a) diff_a += Words(list.src_a).v[p] != Words(list.dst_a).v[p] ? 1u : 0u;
+			if (check_b) diff_b += Words(list.src_b).v[p] != Words(list.dst_b).v[p] ? 1u : 0u;
+		}
+		if (diff_a != 0u) atomicAdd(Words(pc.counters).v[0], diff_a);
+		if (diff_b != 0u) atomicAdd(Words(pc.counters).v[1], diff_b);
+		if (t == 0u) atomicAdd(Words(pc.counters).v[2], (check_a ? 1u : 0u) + (check_b ? 1u : 0u));
+		return;
+	}
+
+	uint pos = 0u;
+	for (uint step = 0u; step < pc.steps; step++) {
+		const uint head   = Words(pc.program).v[pos];
+		const uint b0     = head & 15u;
+		const uint b1     = (head >> 4u) & 15u;
+		const uint b2     = (head >> 8u) & 15u;
+		const uint layers = (head >> 12u) & 0xfffu;
+		const uint flags  = head >> 24u;
+		const uint base   = Insert0(Insert0(Insert0(t, b0), b1), b2);
+
+		uint idx[8];
+		uint k[8];
+		for (uint i = 0u; i < 8u; i++) {
+			idx[i] = base | ((i & 1u) << b0) | (((i >> 1u) & 1u) << b1) | (((i >> 2u) & 1u) << b2);
+		}
+		if ((flags & LoadA) != 0u) {
+			for (uint i = 0u; i < 8u; i++) k[i] = Words(list.src_a).v[idx[i]];
+		} else if ((flags & LoadB) != 0u) {
+			for (uint i = 0u; i < 8u; i++) k[i] = Words(list.src_b).v[Transposed(idx[i])];
+		} else {
+			for (uint i = 0u; i < 8u; i++) k[i] = V[idx[i]];
+		}
+
+		for (uint l = 0u; l < layers; l++) {
+			const uint word = Words(pc.program).v[pos + 1u + l];
+			const uint s    = word & 3u;
+			const uint mask = word >> 2u;
+			bool       d[8];
+			for (uint i = 0u; i < 8u; i++) d[i] = (mask & idx[i]) != 0u;
+			if (s == 0u) {
+				CX(0, 1) CX(2, 3) CX(4, 5) CX(6, 7)
+			} else if (s == 1u) {
+				CX(0, 2) CX(1, 3) CX(4, 6) CX(5, 7)
+			} else {
+				CX(0, 4) CX(1, 5) CX(2, 6) CX(3, 7)
+			}
+		}
+
+		if ((flags & NoLds) == 0u) {
+			for (uint i = 0u; i < 8u; i++) V[idx[i]] = k[i];
+		}
+		if ((flags & StoreA) != 0u) {
+			for (uint i = 0u; i < 8u; i++) Words(list.dst_a).v[idx[i]] = k[i];
+		}
+		if ((flags & StoreB) != 0u) {
+			for (uint i = 0u; i < 8u; i++) Words(list.dst_b).v[Transposed(idx[i])] = k[i];
+		}
+		pos += 1u + layers;
+		barrier();
+	}
+}

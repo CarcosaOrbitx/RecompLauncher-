@@ -1,0 +1,131 @@
+{
+  "upstream": "35419f3c75ae73354fa551f52415cbd07c9c562c",
+  "kit": "f25530e7f941d69748c2e6ed886af7ba064086ce",
+  "stages": [
+    {
+      "patch": "renderer/patches/00-benchmark-from-upstream.patch",
+      "sha256": "b5d776dbf505545dc3bfb52d4fb8f8fa6087ee07e64a81221dc9bff349194c87",
+      "tree": "d19cb2b14af7aaddb771ce9b213020659dd09a13"
+    },
+    {
+      "patch": "renderer/patches/01-snapshot-from-benchmark.patch",
+      "sha256": "57a924aa29b216dc637c25afdd7bb142b2bd0d537263b0b8ea460679fda3062a",
+      "tree": "8bee5d224f943560fe564236b1b0a61253fa019b"
+    },
+    {
+      "patch": "renderer/patches/02-region-buffer-index.patch",
+      "sha256": "7d7af455c45003673d430bd868b3e9a35b45015c137e1feb6a1a92e12d780ad8",
+      "tree": "7c54ef63df585b3c3341f7f9a7da9316cd0301cd"
+    },
+    {
+      "patch": "experiments/interpolation/renderer.patch",
+      "sha256": "0f267e754b53db792dd3e37d7b4c25cde1aabeb1b8dbe70d851fdfc6321d535f",
+      "tree": "bf0ae38810a7ebe8ecc886798642ac3910b59323"
+    },
+    {
+      "patch": "experiments/optical-flow/exit-readbacks.patch",
+      "sha256": "f6672ceb639312c3e8440f7066ee042ed12ed313679cf90841209cfc93e64989",
+      "tree": "af130c6bde066ee4606dc8053bd3e101affdc0be"
+    },
+    {
+      "patch": "experiments/native-uploads/upload-mode.patch",
+      "sha256": "24c1f9184344a2818e2b73957a72343c10c74ed9132e2fab11f88ba27ad21bfb",
+      "tree": "22a6e5429e7982532cfe30d384f6914dc74c5239"
+    }
+  ],
+  "deps": [
+    {
+      "path": "3rdparty/SPIRV-Headers",
+      "commit": "b824a462d4256d720bebb40e78b9eb8f78bbb305",
+      "url": "https://github.com/KhronosGroup/SPIRV-Headers.git"
+    },
+    {
+      "path": "3rdparty/SPIRV-Tools",
+      "commit": "262bdab48146c937467f826699a40da0fdfc0f1a",
+      "url": "https://github.com/KhronosGroup/SPIRV-Tools.git"
+    },
+    {
+      "path": "3rdparty/Vulkan-Headers",
+      "commit": "2fa203425eb4af9dfc6b03f97ef72b0b5bcb8350",
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers.git"
+    },
+    {
+      "path": "3rdparty/VulkanMemoryAllocator",
+      "commit": "a1d434708c217b2a6c7b365f1fe41fa03a562e59",
+      "url": "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git"
+    },
+    {
+      "path": "3rdparty/ZArchive",
+      "commit": "965b66c8d67b6b7e30fd63b3b75aa91a99ff303b",
+      "url": "https://github.com/Exzap/ZArchive.git"
+    },
+    {
+      "path": "3rdparty/fmt",
+      "commit": "11ddbcb7898d2d3445d431a54814367b21dee6ad",
+      "url": "https://github.com/fmtlib/fmt.git"
+    },
+    {
+      "path": "3rdparty/glslang",
+      "commit": "ba1640446f3826a518721d1f083f3a8cca1120c3",
+      "url": "https://github.com/KhronosGroup/glslang.git"
+    },
+    {
+      "path": "3rdparty/magic_enum",
+      "commit": "1384769c66bd16ec9bb1353f45fe8ec8ccc12dbd",
+      "url": "https://github.com/Neargye/magic_enum.git"
+    },
+    {
+      "path": "3rdparty/stb",
+      "commit": "2c980bb59875b0d32144a71867fbdebb2f77cd20",
+      "url": "https://github.com/nothings/stb.git"
+    },
+    {
+      "path": "3rdparty/tracy",
+      "commit": "30997d5ca6bb632cc10807a1da8a6d3de0aeeb3c",
+      "url": "https://github.com/wolfpld/tracy.git"
+    },
+    {
+      "path": "3rdparty/xbyak",
+      "commit": "44a72f369268f7d552650891b296693e91db86bb",
+      "url": "https://github.com/herumi/xbyak.git"
+    },
+    {
+      "path": "3rdparty/xxHash",
+      "commit": "e573d4d2aaeaba0f3e5a0a9a54144a1f2b4b56e7",
+      "url": "https://github.com/Cyan4973/xxHash.git"
+    },
+    {
+      "path": "3rdparty/zstd",
+      "commit": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "url": "https://github.com/facebook/zstd.git"
+    }
+  ],
+  "upstream_url": "https://github.com/simnJS/AnyPS5",
+  "kit_url": "https://github.com/portingpete/Saros-Recomp",
+  "vendored_trees": [
+    {
+      "path": "3rdparty/FidelityFX-FSR",
+      "tree": "a23ae4b64d1f45d210bbb6aa63926fa8e49487d6"
+    },
+    {
+      "path": "3rdparty/ffx-api",
+      "tree": "612e01b40651c06dbb04ac9385f2f0b8e1daeb31"
+    }
+  ],
+  "additional_file": "windows/renderer/files/core/kyty/graphics/host_gpu/renderer/cache/regionBufferIndex.h",
+  "additional_file_sha256": "6bccc5285cdaee6214a2e41c53d22a79cde33f051f7952d9c3cef08460e3cca6",
+  "runtime_omissions": [
+    "3rdparty/glslang",
+    "3rdparty/SPIRV-Tools",
+    "core/shader/recompiler/PatchSpirvTools.cmake"
+  ],
+  "runtime_dependency_overrides": {
+    "3rdparty/Vulkan-Headers": "b26454f3ccd67e704117a39295fa13935fd3804c"
+  },
+  "public_source_revision": {
+    "date": "2026-11-22",
+    "changes": "source-notices.json",
+    "direct_verification": "evidence/public-source-build.json",
+    "base_source_sha256": "35fa148e49415e36d2b3ae6cf57f111d1c49ac6f3e3c3a1013e8fa485085be3b"
+  }
+}

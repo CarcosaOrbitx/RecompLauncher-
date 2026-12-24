@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/boykopovar/AnyPS5/releases/download/v0.1.5/prx-windows-v0.1.5.zip",
+  "sha256": "d026931807f977d9ce21d07bcecd8dd229e652ec849414ac69cefcab4cc96a57",
+  "entries": 424,
+  "kyty": [],
+  "agcDriver": [
+    "libs/libSceAgcDriver.prx"
+  ]
+}

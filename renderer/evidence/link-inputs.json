@@ -1,0 +1,331 @@
+{
+  "binary_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+  "relink_identical": true,
+  "toolchain_archive_sha256": "552191b5754c49a5a20723276a6fc56541ea1922c4c50b7b669022333fc1b40f",
+  "inputs": [
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/dllcrt2.o",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 17632,
+      "sha256": "19cace4f981d68a8baea2029d782044813866d9766ceb3388238e4b0ac93fa29"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/crtbegin.o",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 628,
+      "sha256": "9d5bc36fdaa414e361bb0b59b424f125794fce897cf4be928e1e78d47aee0855"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Config.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 3110884,
+      "sha256": "98fa22bba0d41c21c0f7e8654a1237308bbbe05784667f9d272b8206ef0ec166"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EmuTls.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 41212,
+      "sha256": "1fa192c21ba572ec73fde74a3cfceec2e3d91b33fe5baf815f1c8c722fbbde84"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryGpu.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1385924,
+      "sha256": "b47e5890d2252e14a75f1ddac8e0dee9d50ad4873c0fb8e58ff9dbfa4cc7ea12"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryHost.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 90932,
+      "sha256": "4521d73fb22e2dd0a6e2b331154795bd784e149976ae3b915e79dce9c12d6540"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPackets.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1228156,
+      "sha256": "5e115e03dba0d2cef17a4d32e22b641ed3706846b21a09fd19c210b803f79480"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPure.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 196528,
+      "sha256": "ba71fc9e6437843549323a1dc1ea31ab007d9272e2ef5e32c35800f3ad049ede"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Events.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1083144,
+      "sha256": "f6179cbb8eefdba15dc96170655b69031f8267cc27ccc284b8e5c8a0b7a80a2e"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Faults.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 234216,
+      "sha256": "f9bf34ad9aeaadff154769595ac28c70cebb6c7d8dc7a29f9a5d4afed20bcded"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Log.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1026064,
+      "sha256": "1902795666ab1d32e1ca7d7ec27046e62d527f2c12d01a6836267484a77715fb"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryPageFree.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 17932,
+      "sha256": "09732b1506c73b6879d0b424623a1653d4c5937aeb7658c8f6874e4563efd645"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryView.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 99584,
+      "sha256": "4ffbec3984e5d464e5341323fc2f8b54df6d02a85fad11c8e6c133e195d7bc9d"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/NativeRt.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 170728,
+      "sha256": "31629ca56db19ecc28d58c7665737ccf1877588bb933caf318e6d241e6b836dc"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/PipelineManifest.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 109492,
+      "sha256": "b65c7bad9b3ee6c91cabf680404a82ce6f2802bb68f330af24117d3620d46ed9"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Replay.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1610832,
+      "sha256": "9978eb6fda37dfee1889f02528943ae06651fbac87cc429faf8617cacb45dff2"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Shaders.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 45312,
+      "sha256": "a07900cb4c8ddfdafc99c2820069d277506483ea7fe8f6265192c394ec72bb4d"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/SystemContent.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 753704,
+      "sha256": "400e86d1292eea9b863b4fcd97711a83227cbea6247c15468812abd361518e33"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Threads.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 784112,
+      "sha256": "7e8152e84ac58690ac03cbdca7b828b0521e7facc953cb35cb4d640e409efd12"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/VideoOut.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 3018640,
+      "sha256": "50b3622801e3ca0d238553c09fb5fafca7e55530f9032818c30a674826e89e01"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/dll/DllBridge.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 1373276,
+      "sha256": "8527dd56562a789dbff32d8bad169dbf1b448989c8e68554bcfe4fd924121645"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/dll/PgoWriter.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 7460,
+      "sha256": "1ea1a1b3db63696d26da0ec75249d1a0edb7ae1c977c5a1c6f510d10dfbd7727"
+    },
+    {
+      "name": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/Execution/src/DisplayFormat.cpp.obj",
+      "origin": "private-source-build",
+      "bytes": 95372,
+      "sha256": "6023e97b05b483386bdb2dbf9e4afd8537ac4cd24badd13af152a0c13242ba6a"
+    },
+    {
+      "name": "build/libkyty_gpu.a",
+      "origin": "private-source-build",
+      "bytes": 317510420,
+      "sha256": "02d759614d0a5b0af38e8ada9a558f5eccf56eae9a1d70d041e34c5b1459124c"
+    },
+    {
+      "name": "build/libzarchive.a",
+      "origin": "private-source-build",
+      "bytes": 1444100,
+      "sha256": "7fcdda9e05e2b1b9a43ae56a09a1496437f8d54b1c4244884a34712013d8d581"
+    },
+    {
+      "name": "build/3rdparty/zstd/lib/libzstd.a",
+      "origin": "private-source-build",
+      "bytes": 3467042,
+      "sha256": "d5f14e65d16bbb1b05d5436afbe3ffd2518603fe8409ad5a59065ce2a7b1b886"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libpsapi.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 7044,
+      "sha256": "076cc8e87fe8ca9011785893c3e11491566da7772f58cc242ba2ded1b87b8170"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libdbghelp.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 49766,
+      "sha256": "f407acff38e12cb5227a6bad5f023f31c3705aca0a5339fc9b25ec433342e3cc"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libws2_32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 171084,
+      "sha256": "5dd6895270e2125e1a7e25d0f5aa4777c75e6b80f81d175c27007faf7b0f79fb"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libsynchronization.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 5702,
+      "sha256": "33f61f9be5e0a375c2a9a88019caf42f99b6a5f39de149422d30e7b28a54cccc"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libsecur32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 26000,
+      "sha256": "dc1af85f55467df50b62485204b0651b1838bb4950a8a16b41312395a6c187a9"
+    },
+    {
+      "name": "build/3rdparty/fmt/libfmt.a",
+      "origin": "private-source-build",
+      "bytes": 1293434,
+      "sha256": "bbdf62e120f72c9f550faf24b0ac4d011b584bafa3ae998104f094cbc6929e86"
+    },
+    {
+      "name": "build/3rdparty/xxHash/libxxhash.a",
+      "origin": "private-source-build",
+      "bytes": 243634,
+      "sha256": "65dab3437f60bd2b14695e9b4637522d99d16e38eb9ead66002a6a700d03ea38"
+    },
+    {
+      "name": "build/3rdparty/tracy/libTracyClient.a",
+      "origin": "private-source-build",
+      "bytes": 1701538,
+      "sha256": "e477857cba7f48a05dfbc86df127558320e0c57392e930e79c8e3217b7d3092b"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libpthread.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 340272,
+      "sha256": "ed46f121f02fd4c7351fdb79a3f025834bd06d5de18119a984ac6d1d4f25ccf0"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libkernel32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 577358,
+      "sha256": "d6847469565ad924b3fabc6b7e2f410ae9b11d9af754b1aa911c088e5acd4bb8"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libuser32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 207984,
+      "sha256": "6b2bea0a02e6a95bcbb684ff4ede16a4a51c8bd0a55e7e15b81255c4467190bb"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libgdi32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 208456,
+      "sha256": "4644a7db189fb5dda4e933803b017a4fe1725d04fe7c2b43540e7f12cbe31e7a"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libwinspool.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 43462,
+      "sha256": "0ac7b643f820b246a638229e2da6e3ec37aacecf2fb5fbfd89a294bd6d28e921"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libshell32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 92214,
+      "sha256": "ba28f3c0aca317c7b585e407d440c353be35a5f085228ff9882b1bc98dcfedef"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libole32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 119320,
+      "sha256": "a708363a6239cdc8c9f1612aa5e80445b15b7777da17226965312b475cf4c639"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/liboleaut32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 81682,
+      "sha256": "f72b6362e8ca709b045157d0e3d196671ccee1757f2a06a2edd2d57ae7177fec"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libuuid.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 1532398,
+      "sha256": "6e7e6afa2e3c54b8fa18f9ba4a41204582459f694bfb7e5c02838f77218944ad"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libcomdlg32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 6196,
+      "sha256": "e0b2f97a3da9d996d6ecf4b9bcb78ad7063398650b7df044bf5d23dd1b60e104"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libadvapi32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 200914,
+      "sha256": "25af7787cd9a365f6485900f0f39ce42b40e90561e41843e3e13cb77a5273270"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libc++.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 3715512,
+      "sha256": "19bdd608075d3d4eff7a97c5026783595ff4f0fe226ee852b5f7af7a1020a9ac"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libmingw32.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 132038,
+      "sha256": "d498791858e43ea2fda69c94c4d408c462f3b1dbf006f868fccca96d975f2275"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 256660,
+      "sha256": "dbfdaa146ab743d06a6262beea2cfbfefc224e0d515a295f43ac8296f31a1207"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libunwind.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 91768,
+      "sha256": "9adc05d37e2ce22e36e33ea2b3d772e71d016a8f3a0356c0d165f902a5594a60"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libmoldname.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 926,
+      "sha256": "d0a627aa05d85ffcc4611092bcea09772ec46fae456352cfbaa7d078021902a0"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libmingwex.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 1886608,
+      "sha256": "4745d24c75dabd5c621053711ff0f7c5694c006a96ee39d17231ad5fadd626f2"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/libmsvcrt.a",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 843338,
+      "sha256": "062960e8846d48e81dcb58057c2bcc4f0c466a3ef8bd94879d8f8061b4f9c5e4"
+    },
+    {
+      "name": "llvm-mingw-20261104-ucrt-x86_64/x86_64-w64-mingw32/lib/crtend.o",
+      "origin": "verified-llvm-mingw-zip",
+      "bytes": 628,
+      "sha256": "c0f54e6ee995f267d95eeed2ff3b874583e77fc0f2fd3746a890d0827dce479b"
+    },
+    {
+      "name": "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/kyty_gpu.def",
+      "origin": "private-source-build",
+      "bytes": 50,
+      "sha256": "3fde5e3d7d8d78a2e2d262ec0457645844a79e04aa0c90fe781f0f478ef798da"
+    }
+  ]
+}

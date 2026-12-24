@@ -1,0 +1,1184 @@
+{
+  "revision": "2026-11-22",
+  "prior_source_zip_sha256": "35fa148e49415e36d2b3ae6cf57f111d1c49ac6f3e3c3a1013e8fa485085be3b",
+  "unchanged_toolchain_pins": true,
+  "base_commit": "35419f3c75ae73354fa551f52415cbd07c9c562c",
+  "public_stages": [
+    {
+      "path": "windows/renderer/patches/00-benchmark-from-upstream.patch",
+      "commit": "babfc7a58da222964ec8e53e36ed33dcaa5e40bb",
+      "date": "2026-11-21",
+      "sha256": "b5d776dbf505545dc3bfb52d4fb8f8fa6087ee07e64a81221dc9bff349194c87"
+    },
+    {
+      "path": "windows/renderer/patches/01-snapshot-from-benchmark.patch",
+      "commit": "babfc7a58da222964ec8e53e36ed33dcaa5e40bb",
+      "date": "2026-11-21",
+      "sha256": "57a924aa29b216dc637c25afdd7bb142b2bd0d537263b0b8ea460679fda3062a"
+    },
+    {
+      "path": "windows/renderer/patches/02-region-buffer-index.patch",
+      "commit": "babfc7a58da222964ec8e53e36ed33dcaa5e40bb",
+      "date": "2026-11-21",
+      "sha256": "7d7af455c45003673d430bd868b3e9a35b45015c137e1feb6a1a92e12d780ad8"
+    },
+    {
+      "path": "windows/experiments/interpolation/renderer.patch",
+      "commit": "70fbc7ecd37961f38047f46db0db7aaf2b5c0c7d",
+      "date": "2026-11-22",
+      "sha256": "0f267e754b53db792dd3e37d7b4c25cde1aabeb1b8dbe70d851fdfc6321d535f"
+    },
+    {
+      "path": "windows/experiments/optical-flow/exit-readbacks.patch",
+      "commit": "6d78411b801c44adcb86eb0a150ccad01c8a4959",
+      "date": "2026-11-22",
+      "sha256": "f6672ceb639312c3e8440f7066ee042ed12ed313679cf90841209cfc93e64989"
+    },
+    {
+      "path": "windows/experiments/native-uploads/upload-mode.patch",
+      "commit": "7ea20e83c3673a4241180beaefd05ed2458799dd",
+      "date": "2026-11-22",
+      "sha256": "24c1f9184344a2818e2b73957a72343c10c74ed9132e2fab11f88ba27ad21bfb"
+    }
+  ],
+  "source_count": 1022,
+  "base_delta_files": 61,
+  "cache_stamp_script": "core/kyty/cmake/shader_store_stamp.cmake",
+  "files": {
+    "source/core/kyty/cmake/KytyBackend.cmake": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "d97a3a95f22b13cb91fcf8e2ad536bdfd16fc41eb5a4b8af4ad6036fb40b4a12",
+      "public_sha256": "61db627465bf3fb2f448cc08529b2c6a35c9cad351123d198efd96d043cf023b",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "86fe37c26d474ea600737f6a3e5fc219d0b8fdff"
+    },
+    "source/core/kyty/cmake/KytyDll.cmake": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "f2b4897e33521cddd52c90b400a9649950eea95a39961d7274ad46dc3e7b30f3",
+      "public_sha256": "546356aa64bc82695cc971d480a49a489e0b3f33819c2e6ca3416f8bc338ae71",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/CMakeLists.txt": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "799303f17be8d762847adba301fe4369d509c9292b383dd3871e02e051afbe2e",
+      "public_sha256": "de4a1f31e8b3b3794ac95014fb1ec999bd807fa89dab3d85769857dbe8b0e62d",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "f5f239cdb7462aecc1534837ee0c68bf5851a309"
+    },
+    "source/core/kyty/common/emulatorConfig.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "ae27b6a959e64d3508e6d5b844629b83cfb1fa36903f5f706b515edc9f4f25c5",
+      "public_sha256": "ddc032e80e562ac5f43ed554e336b3dbe2e9ec08c7e89d929e46d015214f293f",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "1f761a2356cf6a0a41a5f4a3228d387b9df9de51"
+    },
+    "source/core/kyty/common/emulatorConfig.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "c8b45644c94723322f6547910e4618bbf57d7cba4e6cda2e8e65a857afc3611e",
+      "public_sha256": "627a66954d7652e2d905e19b18a0c2c057a33abe483c6a431e44c3d1cb960062",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "06cf553699c5cd4d60b015647fd5d01982d166f0"
+    },
+    "source/core/kyty/common/smallVector.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "732ef7ad6c101e2a9ed51ecebcc2654e26b3a5360c88d907906a6bbb0a75f2ae",
+      "public_sha256": "3a08561345d94687bf50d17a1c0366eb78661b74197e35fb95ef6126635d4575",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "e0d8e736e689cbd01a4cdeda36c6ce9cdc8087fc"
+    },
+    "source/core/kyty/graphics/guest_gpu/graphicsRun.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "59b3dcdb42810ed2f7e0da7c90e3f92853b0258146336c8cd2c3f7a0a03579da",
+      "public_sha256": "95122663842e687e41459271aa1fe9cac6510b365099016fd2ee03aa90acb391",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "d66f067d282036a44abf14b16b8883ba4a21eb90"
+    },
+    "source/core/kyty/graphics/guest_gpu/psrShaders.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ]
+      ],
+      "prior_sha256": "9dd73e3ee07e658060dac7bcaef7a8678ade6bbb475e2faf207cc908d75be434",
+      "public_sha256": "6bfb02c33d0f1da9b2d6119457ea804b6aaa72dbbf2889f60d258a42cc8faf78",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "aa062c9e26b1b189c755470b394af5f97475b3a2"
+    },
+    "source/core/kyty/graphics/host_gpu/bdaSubmissionSync.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "43cb55bfac693308b147bcf3eceef060c9b9a8f8ec9c78e0d1bfd4356ffd388a",
+      "public_sha256": "c56e582769eaf685f4297b58491ba85f9b28f069e33c499236792e04a178dfe2",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/commandBlocks.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "56a96e4b6bb8d730f8b42fc36d04e7265306620ffe4e8720f77c9aff34c0719f",
+      "public_sha256": "fb0e304ab973f2581c2509e3bfcbe9720db5cbd79ff3df60169d3a107d62b177",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/memoryTracker.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "baf6440aca05ea72446fc87dcb4d815a04c53a106540a0f46a91f5e79f98c68b",
+      "public_sha256": "a334bc968829b6eea8c0e096256b87191ade34001a93fe72fee552a94a65da73",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "f6c8686a0bda72152a7cdc49e4d5676a4bcc25ae"
+    },
+    "source/core/kyty/graphics/host_gpu/memoryTracker.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "0a37f0f2db437c5c4a9bcfcd13edec59290bb17bb968def9b9bee5461cff84b9",
+      "public_sha256": "ccbbc3561d175fc14e0ae2069310e14d334d751a1fc30e38512c4fb2035555f2",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "aa5c1fe6289adc1ae7bad0966a839797d6fb5668"
+    },
+    "source/core/kyty/graphics/host_gpu/pageManager.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "51da05dff3fe94ff0ca1cd37bf38cb57d9e5742e6c06c59d807cb30f49a0ff24",
+      "public_sha256": "b5e8b0ba16b17d730e6e309103d5420f945d6a36cf936a24ea52f62b6cae847d",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "1ceb877ab31bdf52625c783576ca3526c85cab2f"
+    },
+    "source/core/kyty/graphics/host_gpu/regionManager.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "aa340441bbaab4da282ee09386e1edde8e82ea1b78fad759f8bb7dc01c747fa7",
+      "public_sha256": "2e18768dcfdff0494d90974625ec202ef5d2ed314e74ee67b15867fb286fd3aa",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "ad0f039027dadc96ec697f6a16e599fd84413475"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/cache/bufferCache.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "108248d781be82fdc8c1137a0ef99dcad381d04b331e8b197fd337e84ffb3d7a",
+      "public_sha256": "520782bcfceb670db13476936af796f101a2681a1d1a9feb465e7325d37f014e",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "2242d38695ba87b94edd23068ae5b417d2a56093"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/cache/bufferCache.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "a37e0cd0cf83a84097a923907e955ef4a664ad5802b8f6f37c0ca38ae4f15405",
+      "public_sha256": "da2572b55fa78b4ffa2ad56587f73b7846ce346e94376c9da1fd3b2f9ebbf542",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "0a740d03f0710d1de83f2a263adf875e0e5201b6"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/cache/regionBufferIndex.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "region index file"
+        ]
+      ],
+      "prior_sha256": "6bccc5285cdaee6214a2e41c53d22a79cde33f051f7952d9c3cef08460e3cca6",
+      "public_sha256": "09b2a94423f2f2abcf9e7b0fbc46be233c49ab0e48cbdb84becc6fa86489b199",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/cache/textureCache.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "2b1f2303e0ded17aab64babcc4219ab16918b7228b06fad22b2aa85561c64866",
+      "public_sha256": "22b78001230dae565ae16d2f89153ca3aa0d3d95af8a633974f7be2c49c9f055",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9657c52bfcbe571eab7f4382710b592b3fe4f76f"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/cache/textureCache.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "659291d42d80bff7712ffca896f460e77c97acc5ee23bbccb3ec105800fb0b1a",
+      "public_sha256": "6eb3096fa6683fcc558581a96ebc2454a078403ac103a19ed6f6d4f2feecf142",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "a3e16daff1ced4571c23c2a758fd36b209d672ff"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/commandRecorder.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "467a50ae8ac8fb5dc459fc7a5689457b267c134fa7749ff0381d9639f4991836",
+      "public_sha256": "a5e0da25b13133ba7e2f17dfba4e2ac0b66700ca175e97c4e27150561cfdb14f",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9662373423a71d12f60620844f1ba9f620cfe8ed"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/commandScheduler.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "73ecdbfdc72c9d9152a001acd78ca3addc4db18334c943d9dd079b7e53e756a2",
+      "public_sha256": "d1d490cd73ca55fe72cb4ba8c8a4ba6d2bdf8859e3912d2f545e24077756447c",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "ade258723ce8103b1d202bb45258eea79bfda68f"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/commandScheduler.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "39d8adb8a652149d7d04700efdf7cc8fc4854673231335d63aed467b861efd99",
+      "public_sha256": "99639a78cd5b2a2a88af6b1eff751cfba5d2f802dc68583cffd0885b088329f0",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "16000158be19ecdac4e737d0781cc097139b6262"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/hostCopyQueue.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "88b1b4cb1181f760d549ae5f78453f8d561c9ea2858510dfa9feca4d02131488",
+      "public_sha256": "36a74bef4f87da3b223f66fff4fd2a35b3cee12daacffb5d6513714bd8037f9d",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "1080d02486feb839541f7f40b408ceacb64a0a9c"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/descriptors.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "9e426d7e516c7cbcabb7c393fc5ade7b2bb1d473c1ed87f34f70723171b7e934",
+      "public_sha256": "bb68917b3a6acf3446eaa7ea606d3c12deebccef2a3ba042c6f813c1c4dbb89f",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "8f49b6244f3a151d34d54f2b3a203a4889f4e2b8"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/ExternalShaderValidation.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "0db55f094a96c0399d0bc5bb8fd7b306d9999f2bc98932f4d628cc5086550c62",
+      "public_sha256": "1adf5850ae12c5fe514fa516cac2c9602424f03259a4a73e220b8bb486b457e4",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/imageHeap.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "583dba81a65f18a9c50d43ca9bf1b48d8632ef86335281a791430b40d0fdf53a",
+      "public_sha256": "ffb33cd05b037bdc37fe15f70a323d9765dc337505fdf17abf4e1192bdbe9b14",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "353c0ba13e56577a9287c6746d4c253e95c50dd7"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/imageHeap.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "9eba382cde1b47037f1b0f2b968beccc767a13c2513e2f69ec022b5f2e745ff0",
+      "public_sha256": "c7e20f1c24e71b37c45e585a07604219efabc80883ed1b9823aa5f68d4cc56d1",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "7f7e683be362bec8bd5020303e03b4cae35af94d"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ],
+        [
+          "2026-11-22",
+          "RC02 dependency remediation"
+        ]
+      ],
+      "prior_sha256": "977257c01c693e7b76da94fe58c70bd7c2d43cf04b9bf04351904351318fc786",
+      "public_sha256": "57f259b63a0007f5c1079c4103d7605bf9dd86b473a74d750c1ddca5d861c9c9",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "f2331d06c10a0d1bc43f792220fc1809174ed1fc"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineSerialization.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "36ffbd405ae40e181c35b8ad74b9993a61f0f0be68b9863c79a2bd7a363b12a6",
+      "public_sha256": "764a7a878fd79af7b179e5fca01a31e1c45203e4e85f4561609a93b7d08d9102",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "51ad1e422aad127e292c7043a8b55c408a857898"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/protectionLane.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "bebfb6f246555f0dde63fbb71eadfc0261da028888b0e85fdc92df11f05fe7b5",
+      "public_sha256": "c89314a9257a59ac4f273b27e18ae1e1e0a2529cecac538a8306e92322332e7f",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/renderCompute.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "fe31c19ed96449386af66e5f2dccb5ab265dab2735076cba9f6c85b7452afb97",
+      "public_sha256": "5d79dbdb6dac9d846853e2243bad7c83ef0d192744e2d9156737b58db55adc91",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "3bf0182e24d21ae0ced9e29b50eda236b54fcb63"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/renderContext.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "600c713e847a1f8c2b107be1e0614e4ec2de69e6bf8b28891f78afd2c8948b03",
+      "public_sha256": "d15ed649f660e798b6faaa6d2c606c96703cc798b0c98532cde2d62593915a5b",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "209748d76e31bc38732a6e43bc1d819bce2e0b9d"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/renderDraw.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "ef57f43c360c34942f719ab97f539804429e55cc7fe798e627680868ea2a1b81",
+      "public_sha256": "ad3a0782e3294de742d71d565142757f77d37f427fc1395d1bd1706245f1955b",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "97a6031037b0e67788f73188fb2a98242559cdf2"
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/SarosDispatchTimer.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ]
+      ],
+      "prior_sha256": "b46dd7dd322cca1d9b86122afb4c07e34b8fe0fdf2dc7de8eaa16133432fd543",
+      "public_sha256": "9fbb64ba1c232d969f507d3d9904f9ef3b39c8e4fb96c69117282e436971330b",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/host_gpu/renderer/tableXpr.inc": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "aacc3a18c9d2896dd68efa35cdb635c890a86364901d0c7d7048fa6e693a0ab6",
+      "public_sha256": "bb7f4267752215f91e6fa9595d701e8d82435d2a46a2539a7e6250c26d7761ed",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "bec1c92ab11cc2696aa1146811f8b7bfc5243420"
+    },
+    "source/core/kyty/graphics/host_gpu/vulkanCommon.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ]
+      ],
+      "prior_sha256": "67edceb24247058ac0418ea9a7c4a65f5fa3a4e29de535e229ae9e3108d54ded",
+      "public_sha256": "903ce5b0cd367aa956e9828fb3728f7d82abd2e1c190f38ecc094076e0c907b3",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "d66f31904d9e980e944422ffb3fda4c84671145b"
+    },
+    "source/core/kyty/graphics/shader/recompiler/backend/spirv/SpirvEmitter.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "fd258fc333eb1ab52cb3a3238797c5adfa04ec05d32dffe94f6c9699d529ec41",
+      "public_sha256": "36d65a77e99d60aeca5bbd396bc55ca3ad1f9eb783ca7a6c84182e8e225474c8",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9e1a799d7b574767995eec75d1cdd1a49a4554f0"
+    },
+    "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterImage.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "c24a7057f73fc32d6cb565b2872584329d1ff50aba8ffbabe91cf59d8f540b6c",
+      "public_sha256": "33866200fcfbfdc7473e583ebc2da61c6ea33260cf43820c3cdd7c58c351e5ce",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "4282bbc5e40990c6b690abd88bd993da45d05264"
+    },
+    "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterInternal.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "2ea11bd1faa1f16179d50bf850b540891f34e16f505de760762de89b9125df00",
+      "public_sha256": "8b93fa9269dca96b5707d679a186f62b2ec5a483722db5af11c1dfc563c111a8",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9d434f524050ac49025d9a99657d3206ba984423"
+    },
+    "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterMemoryHelpers.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "fee0a2d80c8a9faa1711057e937711d9e93cd0d73e71f9d7fd5c5c618438dae4",
+      "public_sha256": "c3b772051812ec60fca9ece842b49ebc8f16f690e83ee3b7b694acd9dd369c2f",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "889bbee7534436a8c9bda1cfef533c67fd83825a"
+    },
+    "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterRayQuery.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "5993643ae870b3daaacd01df781449037c03f2026adf67b885beee75cdc5a02b",
+      "public_sha256": "8fb76cf9c369614677858424ebc4f3e8cd9af110ce8e428dfc0047569b813a3e",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "753a5ec717aa1636eb31044257d2977130fe0797"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/passes/RayQueryTraversal.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ]
+      ],
+      "prior_sha256": "da62e95a4ff299770e9ccb626db52979df9c02a649ba8f14dfb9c2079b44a7c0",
+      "public_sha256": "8aae3b173713d0159563ce15a023752154993bd98116f847e196a833f9e2532b",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "b62684e7553042ed4cebd7f4d879d85f0191f65d"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/passes/ResourceMaterialization.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ],
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "598be2fdab88004b93829e3b5baf570ebce3c410b82b460ec47fd16be4b8f8f9",
+      "public_sha256": "077425132418c02d70279b88aade68ce97eec1a934f3865818b111044bfc57f0",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revisions: 2026-11-21, 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "5e57726302125507a4d4df0b45884c25076249c8"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/passes/ResourceMaterialization.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ],
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "46ac8309c31aef171036bdf177ef494096f77e0706c8053d35519d56e5757459",
+      "public_sha256": "f359a4678e2611df67bd1305e4e5361eeadab7f59f2116a57b96fbe649e0c97d",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "0630d355ac11f5a0cc089a4ce85a48b4eb7b5a0d"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/passes/ResourceTracking.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "RC01/RC02 clean renderer"
+        ]
+      ],
+      "prior_sha256": "def7218956033bf3fa517ca8a84278a67b963608e8af3a60599af16518a68479",
+      "public_sha256": "6e76e9e7330521663c1aa405cb51a28777d42ee15aefa0c09668684ac0bdecc2",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "b53b9cb79486d8e7596f21c6255daee21f0a3060"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/passes/SrtWalker.h": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "d9820a5949a40faed31a50bd1d39917e132a6c7f976cacb3db5ca7ef14a749a5",
+      "public_sha256": "c6a5129fa712415f8ff23656976119b964ee303022fb77548b93a317154449d8",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9508558dcc616d376044fb8f08a2c4b8f8d03e2c"
+    },
+    "source/core/kyty/graphics/shader/recompiler/ir/rgbaSignedStorage.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "cc0c29749cf2de0bb8d4946815cba1be2c14ccb025a71e072351e14114ed0894",
+      "public_sha256": "2b1b0be304f9b402a821520ec68e1ade77d65097b7209e1e69f1f9e7959f3546",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/graphics/shader/SpirvLoopFuel.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "a924165e20b12720e46d09ba9488d6739a79b2af97aefa68e330064063c6762d",
+      "public_sha256": "d34a432ed175d8684a0d9da2c6000af0126963304f584bd4a66ebca52d60d904",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/libs/prx/libSceAgcDriver/Execution/include/Driver.hpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "39c48f64855c6ee9768879dd93dbaa80e716da79eb07bfea486026822a096e37",
+      "public_sha256": "d80ac2fe00b57eb94fd25148e482ce2d02a5d7318122e177977342ae9ecfa1c1",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "e24b7685c310c6dbca16da330b308c2a162c9dd5"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/DllBridge.cpp": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "f74603ba630de66b66af5c79a43fb78824e71759273a207df29a4ed8ab7c5f91",
+      "public_sha256": "5e4616b2f578164ebdf775713ff25844f890c332089ad8b51f7f6d77a21c4cde",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/kyty_gpu.def": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "3fde5e3d7d8d78a2e2d262ec0457645844a79e04aa0c90fe781f0f478ef798da",
+      "public_sha256": "e33ab563a38ee51b1367381506c8e6e3d788dcf9aad855d5a2fa0ea58eac4abf",
+      "notice": "; Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/PgoWriter.cpp": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "ee145b7099248ad51e9aa06759490d8f5c1271621706392a16ddc99bdede568d",
+      "public_sha256": "cc9dc23360e674594bdd29d27bfb199c41b87fbf640164a4b27ec2cfb6276a00",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/include/KytyDll.h": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "5cd0f8d3870458fabbebdfb6cb1498983446fb1d986cbdef855d322a0bf20334",
+      "public_sha256": "233fc8fb64be8a70a49120253ae6c7be28665b2abc7bce9ba839c85ac2117000",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Config.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "3c17c055b00968064dcd201b090e9d8c349f3dc7edeecdc44ee6b5fd9b468902",
+      "public_sha256": "77be0ce21e999c9a09ef7ba7502f84f630569d9f74001b509b1aaa2084570fda",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "4b802a9c42a42e8ada4a53622899a192dab4b7f1"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EmuTls.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "e73746b026bf4a51a709c6e2e850b3d96575bffcbd77767989bffa8281c8c62d",
+      "public_sha256": "041371a41e94b75e50ce6017b60affebf456e0c9db295b18c342f41f531582d3",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "db627edd85f84baa6209cc12bb08768f2b00ca1d"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryGpu.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "6bfe44ed7c75ec030c82d189e0a1f736007bcdf9c4685ae11b56141d7e27e22d",
+      "public_sha256": "26db2ac3baa85a6e985522163a56f9c777a113e1af16e39f3e52198faba0ab9a",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "5fe73f9718454e7211479d78d7d45fb76a2f08b9"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Faults.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "293699ccb90d7b350fb9fc126d42803970155a214aaebe844e5adc2867f8fd9c",
+      "public_sha256": "1b854c23e4f4814d133e839cd2dfc7ab851142bab821f8717cab4ec435351e81",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "586b8eed263a297df477a7c4df73996133a23084"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryBacking.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "d55806aaa2d46aea20b1bf82f596f0704dc3242ec420551169f900caaa6448e8",
+      "public_sha256": "8a3e7f96b21eea042cc3dfa07ee9c194aa338e8cf7f7a1ac496ccbfc68afbca5",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "9d63991342f39fe6d7fc2231f59143c392ffd412"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryGpu.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "experiments/interpolation/renderer.patch"
+        ]
+      ],
+      "prior_sha256": "0275341e63a4c030f1f79d46ae78c09bb616cf8be79507856b617614b2abfdc9",
+      "public_sha256": "2c74b3a1ed01f14fe08d91abdcff862365f7f5ee2455f4c5e07df9a98090dc3d",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "c554fbd5d8d9fabb19ec0eb42b624ddd689c8438"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryView.cpp": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/00-benchmark-from-upstream.patch"
+        ]
+      ],
+      "prior_sha256": "6a32d33e827facd65f236fe081994a4c4c93b30c13b58ed3f78d6d4a671f0d6a",
+      "public_sha256": "919ddbdd99dd59841be97e449aedfb022b02224d6c67a6427eb358546222639b",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": "7b906c30c794538bae6eb557d835bded831984cf"
+    },
+    "source/core/libs/prx/libSceAgcDriver/KytyShim/src/WriteSiteCensus.hpp": {
+      "action": "added",
+      "history": [
+        [
+          "2026-11-21",
+          "renderer/patches/01-snapshot-from-benchmark.patch"
+        ]
+      ],
+      "prior_sha256": "cbe493a37be1ee0275e0d994bc3c52dbd3ca9451a2075002ebb0530da748da09",
+      "public_sha256": "9408e6d4c4fb046bc920eb9b4779e1225800a26d56ee7c84ac2e334c4179d582",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.",
+      "upstream_blob": null
+    },
+    "source/core/kyty/cmake/shader_store_stamp.cmake": {
+      "action": "modified",
+      "history": [
+        [
+          "2026-11-22",
+          "Public source notice compatibility"
+        ]
+      ],
+      "prior_sha256": "98ecf035c3d0f10934e846e94a1c4349b5dcb0961083edbdfac52a6b740ee074",
+      "public_sha256": "274860c8bca3bdc813a85c72affee7536687aed2a95268adc0ea433697809183",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22.",
+      "upstream_blob": "e4bfce1f241d6382d422d274fed9eb04b118874f"
+    },
+    "abi-check.cpp": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "06eca9be49933b150c69b8d4a7aac9d0122b266388b111370081220131375778",
+      "public_sha256": "d5aeba3630c18a7ede0bc4c6759efa13ce91ad6dc830ca1b1c7575b51e802b55",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "audit_pe.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "9338c38733158aaa4db7798838433e32781bb1a126c33bd616f1b2e5533844dc",
+      "public_sha256": "09384bf240a5225d416c4177f42cc75bfee8e20c6608ef4e725009f2e0451c7d",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "build-tools/CMakeLists.txt": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "425b5433344c71497d224076c34096bd522e133a8c8ab1529f0a3bcb6c3b5440",
+      "public_sha256": "370b7f94e6bb06561e79bcd143d60f2184baf2ceaa07e67fad5e2e063886a6b4",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "build-tools/fetch.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "34b2907c5064e777cf19f043f101241a6193fc7f6150a7e464d6fb483fb18ccf",
+      "public_sha256": "859b6d89349572d9bb0c7bc54e005b71319ae1d877f5d3b00763d7a889a832bc",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "build.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "36ddab46a91121fc9530171a22634929f378e0045dfcb5469a6f743f37ebeece",
+      "public_sha256": "5d5edfb9328f0b3673b1cfa83e47e36fbec3f0c1408c346b9ca9888ab3b39830",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "check.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "7be87bc9334f39a3c3c1b8d4d6ea00335a1b783e803893afee2e526ad963abc9",
+      "public_sha256": "fd5802285e3b58719acfafab6d95cf8923dd97bea667b42189726ca54a367e4f",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "check_shader.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "2f5eae662065b5d3d7d9cadaeb0417521ae93bd610fd5b5b67785e6092b6c51c",
+      "public_sha256": "7f5af4371f52622e71dac1f3e88d5c5f6b055ca98f1d6b2da38037ed5c17708d",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "clean_source.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "f707726d13e84e2965d8a083523e31d4d2fd6e3d5757c8640892e059d0f19a33",
+      "public_sha256": "889745a9e74aa35a9a2d4f7e244622b3562883fb8e77940ba792475a4b39e1dc",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "compare_tools.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "1641aa906b54f40ed4cbf8d756c05d38e9df3fd4abf49ca2d5d0d2612ad34d36",
+      "public_sha256": "298e521a58596a35d006e69b8c3efb51cdf80cb8346787b04881c8c0c25351ef",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "module-check.cpp": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "628e741d5456064b6ebbfe54213513a4cd8117a43e7b3970adbd3b21e42e9899",
+      "public_sha256": "de86f75cc91518f71cefa7b4852f294e04b83af5b8113a62d2f42a31e10568a1",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "prepare.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "5c40460b259192892f870d9d4048a47c063048e8eebdf30bcb880730aac8b5a5",
+      "public_sha256": "4044aa783eab351050adb5b9799d24ee74bc913b9ed791cc66e26923744ee5bb",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "shader-fixture.cpp": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "871b61fd744fa149b5cf257b1338bf2dc8cd84f77489371fcd8658cdc43ca26e",
+      "public_sha256": "80d6b14b84486df58e1fbd450d1f374f23afb974ef325759a2d9994f72ec3970",
+      "notice": "// Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "verify_source.py": {
+      "action": "release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Local build or verification source"
+        ]
+      ],
+      "prior_sha256": "0e4a188dc4cd53eb64173807f0210b363d27dc2156448a22fbbcad1eb56f0e23",
+      "public_sha256": "861007a015ca0a3b6c24ace4ed5ab33233ab1af73e014d5652f4989d60642232",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "apply_notice_revision.py": {
+      "action": "new release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Public notice recipe"
+        ]
+      ],
+      "prior_sha256": null,
+      "public_sha256": "860e08e2e7f09abc18d0a8e6051cc0e4b09246a2205d11a5e59aca9a1ac193b8",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "verify_rebuild.py": {
+      "action": "new release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Independent PE and TLS layout verification"
+        ]
+      ],
+      "prior_sha256": null,
+      "public_sha256": "4584f121183f5a4801346b70fbc0f861d4460883e7b6e97428c10a6ce3b42727",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    },
+    "replay_release_layout.py": {
+      "action": "new release helper",
+      "history": [
+        [
+          "2026-11-22",
+          "Corrected-source reference-layout reproduction"
+        ]
+      ],
+      "prior_sha256": null,
+      "public_sha256": "456dfaaefc7dd5634048d3b8aa31dfede6ef1e96b8b6aff98052b26e9ca7c549",
+      "notice": "# Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-22. Public source revision: 2026-11-22."
+    }
+  },
+  "stamp_build_insert": "    # Preserve the release cache identity for the dated source notices alone.\n    # A change to any other byte still contributes to the cache key.\n    string(REGEX REPLACE \"\\n// Saros-Recomp change notice: Saros-Recomp (added|modified) this file for its Windows renderer[.] Recorded source revision(s)?: (2026-11-21(, 2026-11-22)?|2026-11-22)[.] Public source revision: 2026-11-22[.]\\n$\" \"\" text \"${text}\")\n",
+  "coverage": {
+    "shipped": 1022,
+    "unchanged": 961,
+    "unchanged_third_party": 497,
+    "eol_only_within_unchanged": 822,
+    "unchanged_after_public_revision": 960
+  },
+  "date_basis": "Inherited dates are the dated local source-kit revisions containing the changes. The public source-notice revision is 2026-11-22."
+}

@@ -1,0 +1,56 @@
+#version 460
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+// Prediction guard (KYTY_GUARD_PREDICTIONS=1): before a dispatch that was prepared from GPU written words the
+// execution thread answered from history instead of waiting for, compare those words as the GPU now holds them
+// with the answers.  The predicate is 1 when all match; the dispatch runs under conditional rendering on it, so
+// a wrong answer skips the dispatch instead of running it with a stale pointer or count.
+
+layout(local_size_x = 64) in;
+
+struct Check {
+	uint64_t address;
+	uint     expected;
+	uint     mask;
+};
+
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly buffer Checks {
+	Check c[];
+};
+layout(buffer_reference, std430, buffer_reference_align = 4) coherent buffer Word {
+	uint v;
+};
+
+layout(push_constant, std430) uniform Push {
+	uint64_t checks;
+	uint64_t predicate;
+	uint64_t misses;
+	uint     count;
+	uint     pad;
+} pc;
+
+shared uint differ;
+
+void main() {
+	if (gl_LocalInvocationIndex == 0u) {
+		differ = 0u;
+	}
+	barrier();
+	for (uint i = gl_LocalInvocationIndex; i < pc.count; i += gl_WorkGroupSize.x) {
+		const Check k = Checks(pc.checks).c[i];
+		const uint  v = Word(k.address).v;
+		if (((v ^ k.expected) & k.mask) != 0u) {
+			atomicOr(differ, 1u);
+		}
+	}
+	barrier();
+	if (gl_LocalInvocationIndex == 0u) {
+		Word(pc.predicate).v = differ == 0u ? 1u : 0u;
+		if (differ != 0u) {
+			atomicAdd(Word(pc.misses).v, 1u);
+		}
+	}
+}
+
+// Saros-Recomp modified this file for the November 30, 2026 Windows performance profiles.

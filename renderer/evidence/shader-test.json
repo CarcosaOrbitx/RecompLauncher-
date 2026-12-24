@@ -1,0 +1,22 @@
+{
+  "synthetic_only": true,
+  "files": {
+    "synthetic-eight.spv": "6e96a183ac4bd2546358c1e7d0a36d2b44c10162d8591645a2a2365262cd19fb",
+    "synthetic-one.spv": "e0603144e27f973bd5aa048c22702f32160e5b4423c358ab7764c6be8fd98a37"
+  },
+  "validator": "Vulkan 1.3",
+  "groups": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      8,
+      1,
+      1
+    ]
+  ],
+  "invalid_rejected": true,
+  "no_vulkan_loader": true
+}

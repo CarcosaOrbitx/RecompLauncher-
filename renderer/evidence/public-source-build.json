@@ -1,0 +1,79 @@
+{
+  "public_revision": "2026-11-22",
+  "coverage": {
+    "pinned_base": "35419f3c75ae73354fa551f52415cbd07c9c562c",
+    "shipped_source_inputs": 1022,
+    "earlier_local_modified": 47,
+    "earlier_local_added": 14,
+    "newly_annotated_cache_stamp_script": 1,
+    "unchanged_source_files": 960,
+    "release_helpers_with_in_file_notices": 16,
+    "retained_license_files": 34,
+    "scope_by_path": "source-notices.json"
+  },
+  "total_in_file_notices": 78,
+  "clean_build": {
+    "target": "kyty_gpu_dll_bundle",
+    "sha256": "1b29865a4a2488d31c0fafb2f824f2917db410bf9dab9076f1853e10265e90fe",
+    "bytes": 10419712,
+    "toolchain": "LLVM-MinGW 20261104 Clang 23.1.5, CMake 4.3.1, Ninja 1.13.2",
+    "helper_modules_byte_identical": 33,
+    "cache_stamps": {
+      "kytyHostGpuStamp.h": "#define KYTY_HOST_GPU_STAMP 0xf67da6bc36ec5727ULL",
+      "kytyShaderStoreStamp.h": "#define KYTY_SHADER_STORE_STAMP 0x66716d9af17cabadULL"
+    },
+    "abi": "v2; 456-byte host; 312-byte API; 38 populated slots; size/version refusal and mock callbacks passed",
+    "module_forwarding": "original pointer and byte length for two synthetic spans",
+    "synthetic_spirv": {
+      "synthetic-eight.spv": "6e96a183ac4bd2546358c1e7d0a36d2b44c10162d8591645a2a2365262cd19fb",
+      "synthetic-one.spv": "e0603144e27f973bd5aa048c22702f32160e5b4423c358ab7764c6be8fd98a37"
+    },
+    "malformed_module_rejected": true,
+    "gpu_used": false
+  },
+  "normal_layout_comparison": {
+    "disassembled_corresponding_instructions": 64,
+    "only_changed_fields": "TLS guard displacement, independently matched to the same translation unit in each linker map",
+    "reference_digest_after_in_memory_comparison": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+    "details": "normal-public-build-comparison.json"
+  },
+  "reference_layout_relink": {
+    "reference_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+    "actual_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+    "identical": true,
+    "archive_members": 158,
+    "recompiled_members": [
+      "memoryTracker.cpp.obj",
+      "pipelineCache.cpp.obj",
+      "programLock.cpp.obj"
+    ],
+    "all_other_archive_members_byte_identical": true,
+    "objects_from_public_overlay": {
+      "memoryTracker.cpp": {
+        "prior": "65a9bab33f9741b214194ff166db12b45983b5e5bb8a4f0ae983aa437978ef83",
+        "public": "65a9bab33f9741b214194ff166db12b45983b5e5bb8a4f0ae983aa437978ef83",
+        "public_notice_occurrences_in_preprocessor": 5,
+        "object_same": true
+      },
+      "programLock.cpp": {
+        "prior": "12d6eaa1e8f73c0c04f00eea3fd2aa81f14dfe9832e5555f6eff3df6ac72ff2f",
+        "public": "12d6eaa1e8f73c0c04f00eea3fd2aa81f14dfe9832e5555f6eff3df6ac72ff2f",
+        "public_notice_occurrences_in_preprocessor": 0,
+        "object_same": true
+      },
+      "pipelineCache.cpp": {
+        "prior": "0d4df5a01705cfbf990092e3c1ef6d9900dce06c2f48320f99f86ff267dd8b0c",
+        "public": "0d4df5a01705cfbf990092e3c1ef6d9900dce06c2f48320f99f86ff267dd8b0c",
+        "public_notice_occurrences_in_preprocessor": 16,
+        "object_same": true
+      }
+    },
+    "other_inputs": "From the fresh public source build and the pinned standard toolchain."
+  },
+  "archives_verified": {
+    "previous_source": "35fa148e49415e36d2b3ae6cf57f111d1c49ac6f3e3c3a1013e8fa485085be3b",
+    "renderer_distribution": "17a3b1304ac7bed140d9baad03fa74529da7c0afdb66bfbb00046affaa46463c",
+    "release_renderer": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+    "player_zip": "1f7d5346b0f1c6fd478e6134337acb45c6549f0ac018512f61610767a5d83390"
+  }
+}

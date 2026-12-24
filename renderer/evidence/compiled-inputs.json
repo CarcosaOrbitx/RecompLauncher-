@@ -1,0 +1,1298 @@
+[
+  {
+    "source": "source/3rdparty/ZArchive/src/zarchivereader.cpp",
+    "object": "build/CMakeFiles/zarchive.dir/source/3rdparty/ZArchive/src/zarchivereader.cpp.obj",
+    "source_sha256": "acdef8166ae129db723378e3b75d4cc2de5269e0dced9428c39c327b24054016",
+    "object_sha256": "3317065fad20be4f568d688188ba8b03bb6d5675366fea0f9df8e848f3bfb4e6"
+  },
+  {
+    "source": "source/3rdparty/ZArchive/src/zarchivewriter.cpp",
+    "object": "build/CMakeFiles/zarchive.dir/source/3rdparty/ZArchive/src/zarchivewriter.cpp.obj",
+    "source_sha256": "adfe123800414308f9469a3a6448ec28ff7a93b280ebb506add192be72332ca3",
+    "object_sha256": "3dd135686899d8eb50b80b41e66b45d1a98b016d43ce841da766ebb2b1002d66"
+  },
+  {
+    "source": "source/3rdparty/ZArchive/src/sha_256.c",
+    "object": "build/CMakeFiles/zarchive.dir/source/3rdparty/ZArchive/src/sha_256.c.obj",
+    "source_sha256": "121924f4539545d64d004baf2bb014acd22fd4e9c2718d728b41b87c397752f2",
+    "object_sha256": "5189ba64581fcff6f6afb47773d970b3a8461ee44d44673e45aa6f252dc85519"
+  },
+  {
+    "source": "source/core/kyty/common/archive.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/archive.cpp.obj",
+    "source_sha256": "5c3e1b220bca139b83c6e00156d15f2c405a301272c157d2aeece2c6bf75094c",
+    "object_sha256": "46cba16d7baf26159c9798541ada272c7822afaa21ed93af57dbf9b976882350"
+  },
+  {
+    "source": "source/core/kyty/common/archivePack.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/archivePack.cpp.obj",
+    "source_sha256": "16fd38e2f21c48a28df24ab824d40ab5305f95f30c27e396e79449f15cd4e6a8",
+    "object_sha256": "d03897089fe8982eb10a7928a33561bb2282769e889e17532991542cfaf1eae3"
+  },
+  {
+    "source": "source/core/kyty/common/assert.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/assert.cpp.obj",
+    "source_sha256": "a802729bb225905bbf5e1cb06790e071a407dc53d0b4395fc21b207f4065e6ba",
+    "object_sha256": "e94af7c137b710464b338884a3df67f9f3a459e7ace78e1fb62ff4b8a65cd214"
+  },
+  {
+    "source": "source/core/kyty/common/emulatorConfig.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/emulatorConfig.cpp.obj",
+    "source_sha256": "ae27b6a959e64d3508e6d5b844629b83cfb1fa36903f5f706b515edc9f4f25c5",
+    "object_sha256": "663ff21d9a19e15f1e1184732baba014d7cb6fb42abe1cf43488b0d9fc91f609"
+  },
+  {
+    "source": "source/core/kyty/common/fallback.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/fallback.cpp.obj",
+    "source_sha256": "f4ebb544cf51609c764fb68f391629c2b04552b7f3ab3f33a0d82871c766ef8b",
+    "object_sha256": "aac3e814eeb879b5e4c8373ef2cd04c91e8b3383fda71129250b5b5cbd634082"
+  },
+  {
+    "source": "source/core/kyty/common/file.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/file.cpp.obj",
+    "source_sha256": "98802ad6739c5f05fa25cc94201c90515e12b5e1077443a697c874f1444defdd",
+    "object_sha256": "5810aaa8b6e803010843dc223ea6daea5da326d218e49727ad1d8ad63fff0368"
+  },
+  {
+    "source": "source/core/kyty/common/guardedCopy.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/guardedCopy.cpp.obj",
+    "source_sha256": "de2885d79a4d613f88deb266a8d548b73cb3c9f13ecf0767c7bb8c025d704611",
+    "object_sha256": "71bb0897105eedc15b8c1d9cf2633f319000295d8b91f50d62ab0673cb58c4e9"
+  },
+  {
+    "source": "source/core/kyty/common/hackNotice.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/hackNotice.cpp.obj",
+    "source_sha256": "e9816245b0f8f35382e729ee88fc0e725d9a8a886dd4e46238870c2e8789467e",
+    "object_sha256": "7522fbeedb20842d9e1b1162d7c1813c8e582453984b973e7f68f83254472136"
+  },
+  {
+    "source": "source/core/kyty/common/hostException.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/hostException.cpp.obj",
+    "source_sha256": "7815215cbd4777fb4c57447d2e267c6accee12306de64d4af343e85bdf7baeb3",
+    "object_sha256": "23a395b47997850da889d91ef378636e5572289aa8cc5f5066dc0bb84fb2482c"
+  },
+  {
+    "source": "source/core/kyty/common/hostStats.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/hostStats.cpp.obj",
+    "source_sha256": "95231cd27c2e75980b625e296cd158450333bc9ccb2ea7ad5f4938b031963256",
+    "object_sha256": "7093ac948cb7fd64d5d830795089fa2b3c5af2f93d93478c47fe9ee8d525a46c"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysLinuxDbg.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysLinuxDbg.cpp.obj",
+    "source_sha256": "764f5fa57bd3efa343aa3bf79b13ad292db1cf37d632732c21958233e239ff9b",
+    "object_sha256": "e175bad3d94047acf0c1471507680a0546d1e57faee75e13b4ac7a22d5e3b1d2"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysLinuxFileIO.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysLinuxFileIO.cpp.obj",
+    "source_sha256": "961f8d626674adf4b6af82918b0a2ea194b2251e91e52cf8eee46a545f0ef8fb",
+    "object_sha256": "cfe2ddfe2b7c01e36486a838fe57f80227438ecf3cde73ab1a5dfc253c64206c"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysLinuxVirtual.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysLinuxVirtual.cpp.obj",
+    "source_sha256": "6007c246e753aac214b07be9e17830dfc9fd94fc1f70dabf131ed74a2595a888",
+    "object_sha256": "89bfcfc74fb0ec4c5ffbe8edfef376bdf6799ce6e279f6400b8c36490aa8dbbb"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysWindowsDbg.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysWindowsDbg.cpp.obj",
+    "source_sha256": "b75981d1635f0c574872836a5d1faaed2f25c338a901ddf044a752a2b0808476",
+    "object_sha256": "e676c0344b8b3f2b1abad7b5102af25a9574225ac2d93089df1ba3d822390cc7"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysWindowsFileIO.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysWindowsFileIO.cpp.obj",
+    "source_sha256": "610b8055618285ca504d54cd28822e125a510e38b7a16ad0240eae585f99616d",
+    "object_sha256": "6c900e79aafb116b6cdc7ae54ada4fc4b08d53a94cd4002a8e5d7ae5efe5f78b"
+  },
+  {
+    "source": "source/core/kyty/common/platform/sysWindowsVirtual.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/platform/sysWindowsVirtual.cpp.obj",
+    "source_sha256": "734ebb05e2a5ec53ff73722387552e70156f3d1eef221f5757a05de181e39871",
+    "object_sha256": "51fdcb4a26e5d1f7f84385db8fed25e9e974508d217baae12fc6f8932a06cf86"
+  },
+  {
+    "source": "source/core/kyty/common/profiler.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/profiler.cpp.obj",
+    "source_sha256": "c7153f502689952f3a54dff19af9780de47f11ea7c0bed398964bccba2a7785b",
+    "object_sha256": "d32886bf17efb6895cc2107468618671edd8c77ae10f10bce76b7fac4ea42bc6"
+  },
+  {
+    "source": "source/core/kyty/common/subsystems.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/subsystems.cpp.obj",
+    "source_sha256": "74569cea252d68dc2e557ec961c110dcc05db21fe5b39adbda3aa66188a9ac55",
+    "object_sha256": "0da987eb45809afe98475263420c3c1be7a7e74755ec1d4eb90e25d67f8a0701"
+  },
+  {
+    "source": "source/core/kyty/common/threads.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/common/threads.cpp.obj",
+    "source_sha256": "ff9dd18457c1b29f7178bb1376e3b062cf9a4d42ee8982666a6f902e771d847d",
+    "object_sha256": "d19ca0e39e47a497708974a39b40778356322e8a13a6d899a4a0a0bc7f68258c"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/command_processor/pm4Dispatch.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/command_processor/pm4Dispatch.cpp.obj",
+    "source_sha256": "3dbeb7c7648ca4daeef03152eb4acb9a534f592c3b9b9c3ee122b1473a66457c",
+    "object_sha256": "b203018c000d2b13046d657814e828a0d8962e2740ab172eadfd94815f39dd51"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/command_processor/pm4Handlers.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/command_processor/pm4Handlers.cpp.obj",
+    "source_sha256": "3b1ecfd54f13c4a46cd4d3ae989136f31403bd7e5bdefa95ef85e81a6aa1eb23",
+    "object_sha256": "857b9850817d0356cbae6162a544378a1e01c345d4b245e1c53845640efdc9aa"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/gpu_format.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/gpu_format.cpp.obj",
+    "source_sha256": "b9bdffb2668f4ec8405852b19cd62643c320fc7506b13502ca99b6a579bdbe46",
+    "object_sha256": "e1f0fb8bf78c595c7d4dd56a72a5a5bd28384fdaecece666adf15b45bfd4d1a8"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/graphicsRun.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/graphicsRun.cpp.obj",
+    "source_sha256": "59b3dcdb42810ed2f7e0da7c90e3f92853b0258146336c8cd2c3f7a0a03579da",
+    "object_sha256": "777a91229d9f2ef296963c609461bba29822fe37c5bf2ccb34be2ff715412f05"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/pm4.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/pm4.cpp.obj",
+    "source_sha256": "772ce56ebaa3db9878652f37def0c6a35910cca024f6df14f66174f166b080a7",
+    "object_sha256": "d1fc72483f009f5b295609a0f4ed8639b06e7365e6366b4127277d8b13f97121"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/psrShaders.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/psrShaders.cpp.obj",
+    "source_sha256": "9dd73e3ee07e658060dac7bcaef7a8678ade6bbb475e2faf207cc908d75be434",
+    "object_sha256": "7099f28dd133dd304b884b8181f5463b946627ba0630850759bfae0c16c59781"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/scout.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/scout.cpp.obj",
+    "source_sha256": "6307288644e8e6a324cde92986a79b8dfa1a62a828956465998297a78c6289ad",
+    "object_sha256": "65a33fe554acf0fe6a838b4da15c9b4439ca14db61ae3d154e858c90d5bf9df7"
+  },
+  {
+    "source": "source/core/kyty/graphics/guest_gpu/tile.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/guest_gpu/tile.cpp.obj",
+    "source_sha256": "f39e94a88fc65f3ed2377a7b91e9be35d85fecc57d2185c6b994ba762c576490",
+    "object_sha256": "3ce22b95ed42f0c9569fba720bee7357e3d7d97bc09ecb7edf4b1facd544255f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/hostMemory.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/hostMemory.cpp.obj",
+    "source_sha256": "06d37d122b4fe0245d59e4b8865a1737b7ca14f40c4750ac7f7afbca6922a1a9",
+    "object_sha256": "41a783c61f20100921ad92188b2af8566f2f68349b5972c8ee954b0bef9d96d5"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/hotWriteWatch.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/hotWriteWatch.cpp.obj",
+    "source_sha256": "a993a19131aa1082afc46f7ffd4f1cfe7e19f8ce7bf435960cf9f22dbfadbe1a",
+    "object_sha256": "eec38c5a9b79e3f8579e386c92162b559c50ffce271895e8c8daa5bfc670ee84"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/memoryTracker.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/memoryTracker.cpp.obj",
+    "source_sha256": "baf6440aca05ea72446fc87dcb4d815a04c53a106540a0f46a91f5e79f98c68b",
+    "object_sha256": "65a9bab33f9741b214194ff166db12b45983b5e5bb8a4f0ae983aa437978ef83"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/pageManager.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/pageManager.cpp.obj",
+    "source_sha256": "51da05dff3fe94ff0ca1cd37bf38cb57d9e5742e6c06c59d807cb30f49a0ff24",
+    "object_sha256": "26690dc5d639b1472f5ed4462b7f8f10e4aa53bd343fe009cab9c8430cce7d53"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/cache/bufferCache.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/cache/bufferCache.cpp.obj",
+    "source_sha256": "108248d781be82fdc8c1137a0ef99dcad381d04b331e8b197fd337e84ffb3d7a",
+    "object_sha256": "448030f4fc3533f71cd89bdf4ae13c542f336cb4f26537138d4d2ebc7683e211"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/cache/faultManager.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/cache/faultManager.cpp.obj",
+    "source_sha256": "6569904ec42bfa8980237c19f61568e882589892ffa10b14600c1160b269f6ee",
+    "object_sha256": "948cc7c41182e0f5907f555c662c4c80c7b5d35e0b558f7c540b02f120fff765"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/cache/samplerCache.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/cache/samplerCache.cpp.obj",
+    "source_sha256": "8a49f4f882d787319383ac4b97ae1fe14d1dc95defb866e4198a0b06b5fbfcf1",
+    "object_sha256": "1cf1d0f7d585965c85d92fd0a61e3b9b7f9db497d22f54b2b6e5008288c867a7"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/cache/streamBuffer.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/cache/streamBuffer.cpp.obj",
+    "source_sha256": "3f7a14c4a254181ccdf03a3402f8eba8835dc91de65626f35fd102241e1e03db",
+    "object_sha256": "1433070a8bdcc9eba5d32f2df9666a7d9d0372003b46aebe44d10380552ada80"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/cache/textureCache.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/cache/textureCache.cpp.obj",
+    "source_sha256": "2b1f2303e0ded17aab64babcc4219ab16918b7228b06fad22b2aa85561c64866",
+    "object_sha256": "46f54cebc81a04148df4672fd21b4d20b69ca2757ad6ad14bb965fd71850ead6"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/colorRenderTarget.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/colorRenderTarget.cpp.obj",
+    "source_sha256": "8ee5664b7c81f7685647475651ce6937207f6ca796b7a5912eb59582bdde816d",
+    "object_sha256": "140ac8f07fe6626760642633b7d262787d9bf08dccbd3663bec70dd7f7c39794"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/commandRecorder.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/commandRecorder.cpp.obj",
+    "source_sha256": "96cc4f4e433d828bea931d524189f1f86d0a693a007daced4c86b852e4478841",
+    "object_sha256": "f013abb6cc653e6d8ee08fc634eed704859d89d852b85faa829a46b7e1b27e20"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/commandScheduler.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/commandScheduler.cpp.obj",
+    "source_sha256": "73ecdbfdc72c9d9152a001acd78ca3addc4db18334c943d9dd079b7e53e756a2",
+    "object_sha256": "2109a57429eeb435fdbb89bf3a50e2dea79681a114af95a697c960c25861d140"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/context.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/context.cpp.obj",
+    "source_sha256": "b8a64b60906e3e21e0f50cf89337c085acb10a511908daf440e15b3d8ee812c5",
+    "object_sha256": "ca1d291cb1fc9dbd7c848fc108fa9b2ab940682b5a1162793d8b278372f16f95"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/debug.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/debug.cpp.obj",
+    "source_sha256": "c48b0424e9f4c148b321b4a9f98a299e87c002d9dc6bb02ee8914de8817310d5",
+    "object_sha256": "9e9f8546c070315b8c92b2968240ce81247ecb7b0b4e03034e8b7baed3b442f3"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/depthRenderTarget.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/depthRenderTarget.cpp.obj",
+    "source_sha256": "835377411354d0f699461dd4935a96495d51332a5320af1696975c3a6bb01688",
+    "object_sha256": "ec6f3efdf4248b39080c7faed526d41a74795ccd4bf3a0fa4688a32fe5577b0f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/drawTemplates.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/drawTemplates.cpp.obj",
+    "source_sha256": "5afe5998cbfeff4773d8181ad2aeab09ccd7226ac6411cb4ecb67864fa95f315",
+    "object_sha256": "0ea2d811bb46bd8a29979c79144474122ea12d970b2a46cb85986b9a8f128db8"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/dynamicState.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/dynamicState.cpp.obj",
+    "source_sha256": "ffe2eac4664737085a1dd7a883316bba14158c7500986307869e118887274667",
+    "object_sha256": "c678f550e6c98bccef0da8a7acb4ba775d1102bf3c827cd5f04c93e62013193f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/blitHelper.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/blitHelper.cpp.obj",
+    "source_sha256": "db83139232063c97d5d8de0c9e49dd038273ab099306ce2c4e24309ef571a7ae",
+    "object_sha256": "e877e1f892c00581d5b461b242fdca2d47a0cbd4adcd250a5bf8c7e18a9aff3a"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/image.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/image.cpp.obj",
+    "source_sha256": "d2def4aa230c30228829039edfd33b3801f65e6f4d0bf5e55e987f0029b92ccc",
+    "object_sha256": "c1f2435c9a761f8b64eaf4fb4be31fe1a9ffd067cffeeb0b7cdce50836f8316d"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/imageInfo.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/imageInfo.cpp.obj",
+    "source_sha256": "33369f93b31802b2010be74aa865ef13f9d714537794987f6e0b86f6aa6c19a1",
+    "object_sha256": "81bb2b38fd77d8078e6d18a065a47160c5d97fe7eeae62324e4747ad0137c7e2"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/imageView.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/imageView.cpp.obj",
+    "source_sha256": "8a5c16770af80569825d039fbd689e591e49916b8c07dafb474f06a9296d6e36",
+    "object_sha256": "d482e8c027ac340bb8c98c17e5553cba732c4283a9ded62cf4a9541c9eefc7ae"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/textureCommon.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/textureCommon.cpp.obj",
+    "source_sha256": "c9512dda42d7663508721d6143974f7eb8cf718546450a07b7c1b17c7c6ca54f",
+    "object_sha256": "aea6c3be0657e2a6ba9ab071bbee0e101a2a54fff6e12f47361cd73cb782b429"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/image/tiler.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/image/tiler.cpp.obj",
+    "source_sha256": "589ff3d2e449958602d01518e5ac048fceb08f1082ac146ab3f46e13e77f1166",
+    "object_sha256": "553b22c9a4ba1ef82d2909e6c318641840b48ef2f3ba1c79d6308edecc2d732c"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/indirectWriteTables.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/indirectWriteTables.cpp.obj",
+    "source_sha256": "a38c4e49963efe2ffa0176dec32d9456d45223343c1941804f8ad7260e67610e",
+    "object_sha256": "fba78984484138b17a434cb2e2db5f3cbb376ba127608603aded7d34be1760be"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/lodStats.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/lodStats.cpp.obj",
+    "source_sha256": "05a34cd6176ab58e157fa41e817faee8110f55e9b88a3fa6050a8748aff86085",
+    "object_sha256": "ff55f7058b7bd45b3d009542f2330f7f18edb29289722d7068a39091b96d8e8d"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/masterSemaphore.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/masterSemaphore.cpp.obj",
+    "source_sha256": "dad1d4b2fc8a2e9bcc0cb48218e057c5ac260504cf9e2a47e5466f21ffb158ed",
+    "object_sha256": "bdc825d4646823d500bea63eafcbf0dca700172ac2b6e73c78912235da257111"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/occlusionQueries.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/occlusionQueries.cpp.obj",
+    "source_sha256": "7275d8d9c58b633d8de507cae958ab7d188ff6501964d182a4aa94fc42a78d85",
+    "object_sha256": "ce5322c7a274c3173662fdd3e773c18f742c85869de90c2850ee97628e22497e"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/blendMapping.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/blendMapping.cpp.obj",
+    "source_sha256": "7b6a3febbe2bee68fd833091770cbaa4e7152dd7f77c801451b176720e49f4ce",
+    "object_sha256": "431513d42a235ffd9ce595da606c7585ab1adaa48ca812930f957a1a9efe3681"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/descriptorHeap.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/descriptorHeap.cpp.obj",
+    "source_sha256": "0920a81f8fb876444f78f1b68fe964c40121d05343f57d59b4b510e6e16305ab",
+    "object_sha256": "60a81149e64a7ecbbf9a84803f21e16fef8907382157388a2af0cb379b0515ba"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/descriptors.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/descriptors.cpp.obj",
+    "source_sha256": "9e426d7e516c7cbcabb7c393fc5ade7b2bb1d473c1ed87f34f70723171b7e934",
+    "object_sha256": "e2514e194ec6d62ae9615633f03719d3a7933e3dfb0a4166dafa62554686f85b"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/imageHeap.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/imageHeap.cpp.obj",
+    "source_sha256": "583dba81a65f18a9c50d43ca9bf1b48d8632ef86335281a791430b40d0fdf53a",
+    "object_sha256": "6ca4cc28ffdf190bb221786a3c61496eeee040bc65235dcaaed83ccb2ae8e434"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp.obj",
+    "source_sha256": "977257c01c693e7b76da94fe58c70bd7c2d43cf04b9bf04351904351318fc786",
+    "object_sha256": "0d4df5a01705cfbf990092e3c1ef6d9900dce06c2f48320f99f86ff267dd8b0c"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineHelpers.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineHelpers.cpp.obj",
+    "source_sha256": "cbfd24306dbadf007635130afce1a6791c67845a6d00a926cabaf3c238ecdefe",
+    "object_sha256": "72e027053571c93597cb5873446b4d42059fcb23fa48028888d174a0d3879946"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineLibrary.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineLibrary.cpp.obj",
+    "source_sha256": "f73252c5cdaabe13530f1a25df218283ab17502f89c7e9ea7d920ce40fd50eeb",
+    "object_sha256": "2bfcd33e8019f19909e3c3e207d12693238850ccdea0c65fb315d54dfb4f9a54"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineManifest.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineManifest.cpp.obj",
+    "source_sha256": "28b6eb062d261d1fb730252b983ae58501867d846c32f986fdc2c8801f8c9cbd",
+    "object_sha256": "07f57d27d06f45c3d70e3f8d7b7d564fdb98f6e7310ea04c7fe4182ea5a9b0f4"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelinePrecompile.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelinePrecompile.cpp.obj",
+    "source_sha256": "3040f2d6a94ba6640fe737e32a908a4593a8fea368c8259a7630d3ebd9ab1a2b",
+    "object_sha256": "c76f5a3d84ec7d74e042221ce6a8d4801f6e04b1d32fb440ec2472a8ac5aceab"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineSerialization.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineSerialization.cpp.obj",
+    "source_sha256": "36ffbd405ae40e181c35b8ad74b9993a61f0f0be68b9863c79a2bd7a363b12a6",
+    "object_sha256": "fc9a86c25e66761bae2ba8b3fa67333dda6e8240d823e297de11fc422d8c73d9"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineState.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/pipelineState.cpp.obj",
+    "source_sha256": "a620809d986545ece189d3966993e50b1a542cd5557d0ee4ceccc60f1c506c67",
+    "object_sha256": "c35058a434351bda93c37b673e59cd189be4243adf2d9e01fe38cbbce361d681"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/programLock.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/programLock.cpp.obj",
+    "source_sha256": "56d2d53a26d9b0f98457339eab8c982fadbbaaaf15e302e12aad0755596d0bcc",
+    "object_sha256": "12d6eaa1e8f73c0c04f00eea3fd2aa81f14dfe9832e5555f6eff3df6ac72ff2f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/shaderResourceBarrier.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/shaderResourceBarrier.cpp.obj",
+    "source_sha256": "154e5c494a949b9df3658be3b016b7a16a648de2dda61b2b98f56ef3cda633ef",
+    "object_sha256": "112759c68512e059d032ed79e51ad14c062688576565df6dd7e04fcaf68813a4"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/shaders.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/shaders.cpp.obj",
+    "source_sha256": "fdef7de0e36353a42bd06956f3f0b5e0d58b2e0cc6f4fa42b6884e73d0976009",
+    "object_sha256": "ce2d5659545ce6d57a8062544bfca47506d20db3b211a2240fe13c8b2e95e31f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/pipeline/strictWatch.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/pipeline/strictWatch.cpp.obj",
+    "source_sha256": "92e01d0a3653f706fbd608076097ff727e7e54de10e834e03c9dc8f6e8e5d024",
+    "object_sha256": "a3525dd4cd6d5474fd84b5612944066281871065d716b808340983d80e8c2214"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/rayTracing.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/rayTracing.cpp.obj",
+    "source_sha256": "84ce07d880c33099587273d14fcccfe0234360b538cac62081ab68e13838301e",
+    "object_sha256": "a2856bcb652fd208c7c714dbc04ad282bd8f441c73d59072c2fddc957d2c8e43"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/rayTracingCheck.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/rayTracingCheck.cpp.obj",
+    "source_sha256": "d9d54eec73d57ae84c442ca3ff5f0d71b42e14d1405244b7cd34aec05132745c",
+    "object_sha256": "8237d8c3132b321190038d11d2e5342ce416d991b4b0d2b2d7650efb9927cb54"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/rayTracingSlots.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/rayTracingSlots.cpp.obj",
+    "source_sha256": "14bda096b1a23be4badabb81785cfcddd827b1c6d766f59161b09a4509374c4c",
+    "object_sha256": "44e83ed436b34c9b041f53bf8a8d3bb34bdaf657bce5d3f20fa9d0a7a221426f"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/renderCompute.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/renderCompute.cpp.obj",
+    "source_sha256": "fe31c19ed96449386af66e5f2dccb5ab265dab2735076cba9f6c85b7452afb97",
+    "object_sha256": "b57a32e60c5cacc23adef3f26caee2b621c9f54df0a39c2e040ecf259c183957"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/renderContext.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/renderContext.cpp.obj",
+    "source_sha256": "600c713e847a1f8c2b107be1e0614e4ec2de69e6bf8b28891f78afd2c8948b03",
+    "object_sha256": "a20abb0e25494df6b2ff981bff1a64ffed49788c4b635640ffb39f53fc9460f0"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/renderDraw.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/renderDraw.cpp.obj",
+    "source_sha256": "ef57f43c360c34942f719ab97f539804429e55cc7fe798e627680868ea2a1b81",
+    "object_sha256": "7220bbadf880c5ec2f8ba4546fd8d81c87f774b2bfdccb88fc75ad1b78b906a5"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/renderPssr.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/renderPssr.cpp.obj",
+    "source_sha256": "3189732d00385f7d087c5b48552206cd0f293dae2ee4c90f99fed99f236117be",
+    "object_sha256": "622fc9a9117999e62b947d5856c21e531b8f4364555f135e65e8ef325b374931"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/sync.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/sync.cpp.obj",
+    "source_sha256": "ca28514dc70208527a4fce771dd391ec2e19c88a4c240b36d889bbd2828b2102",
+    "object_sha256": "6997b2d56652bc8142b178736ab2ad899ee48f936894bb3e9242713d6531b095"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/upscaler/dlss.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/upscaler/dlss.cpp.obj",
+    "source_sha256": "c1e00d10e5aa50aaf31b4af1380f0aaa618d426e83fce5d57f26368a4a6dc01b",
+    "object_sha256": "7082b0d02f737f2c2747813f34834345408ee9768fe81d9c17dede0d58883a5c"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/upscaler/fsr.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/upscaler/fsr.cpp.obj",
+    "source_sha256": "46d0e2357fc4956584a375b8af34efa2501acc7bee55e271f2bf59faf02fdd92",
+    "object_sha256": "a2751b07fc06db3809e0e00cac2596390f4008e9a8334066ab6bf491fb6f3618"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/renderer/upscaler/upscaler.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/renderer/upscaler/upscaler.cpp.obj",
+    "source_sha256": "59bf6e2aec13f1e7883fe307689d2868dfec318bc5dc498c7223d01e9516c0ff",
+    "object_sha256": "212794de81f49fef055a0066bcf44ab364614a53d4d894dc8053fab0c9edface"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/vma.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/vma.cpp.obj",
+    "source_sha256": "a0cb4e871cc6ba064cf6fefb95f868f4152b35d52985e3035eb70bc2576721ec",
+    "object_sha256": "f63a7cd64c16a9589c594b69b5c32f21633e8e492c483bac7dc8faf316885805"
+  },
+  {
+    "source": "source/core/kyty/graphics/host_gpu/vulkanCommon.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/host_gpu/vulkanCommon.cpp.obj",
+    "source_sha256": "67edceb24247058ac0418ea9a7c4a65f5fa3a4e29de535e229ae9e3108d54ded",
+    "object_sha256": "e2a8080785df117cf8ef61af143a476b94f492603d6758e647dd60c77b1b8d5e"
+  },
+  {
+    "source": "source/core/kyty/graphics/presentation/videoOut.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/presentation/videoOut.cpp.obj",
+    "source_sha256": "76156c19e3857f789a950f82ce8a70a16bd574ecd02d26b42997b1116101d7d8",
+    "object_sha256": "ca3e1bd96c6e8bb4bd7e3cee5bb317c0082d69ba1ddbe122c050425cd09a955e"
+  },
+  {
+    "source": "source/core/kyty/graphics/presentation/window/swapchain.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/presentation/window/swapchain.cpp.obj",
+    "source_sha256": "dfa6d83791e853de852b29efb8692db8ef6ac02c33fb5a95e1a9bbe4ef767845",
+    "object_sha256": "eaef0fc7517f13dc7ae983a9e29860e47701de1a90d294188cb1770debe9f275"
+  },
+  {
+    "source": "source/core/kyty/graphics/presentation/window/vulkanWindow.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/presentation/window/vulkanWindow.cpp.obj",
+    "source_sha256": "eb1e17c4ff27ff6c76ea74da7d9ffa02c0413e5c6d9549a1e4fffc495e8ce12d",
+    "object_sha256": "960e3511cf61fd81ff39da948c0786e593e9647347f1c04273a6531ed9ea93c5"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ShaderCalls.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ShaderCalls.cpp.obj",
+    "source_sha256": "103145208959b1c2e7a0575f79459fff24d638d311050506851e3e8f02c694f0",
+    "object_sha256": "6af97481e48e31fb7b96ad7949d09591189ac162b4e11fd6d1e0e073b3a394f3"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ShaderRecompiler.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ShaderRecompiler.cpp.obj",
+    "source_sha256": "a6a904b5b1096706364d3626bd1ba76f003b5d933707ebae13b28b63ed5d957e",
+    "object_sha256": "346c0dbffc908d2a72bcabd5014dc7b29c7e1feab817e0b512754cf775d56e75"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/Tessellation.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/Tessellation.cpp.obj",
+    "source_sha256": "6e4d9d16c978ac179e58f1d95e75218ed6e09cae68a20c679c3ea6fcc9a0258d",
+    "object_sha256": "f682bce2f202d3057231fb7cae63c39e6637d5412cd3e547c1fc8f61a58c1285"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/SpirvBuilder.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/SpirvBuilder.cpp.obj",
+    "source_sha256": "5ab14e0573b195a8c6995a6a0334f2b62d2a1aa5e73126b8bfb6431c491e42c7",
+    "object_sha256": "98100e6106ccc8362562115ff92f8001f7457bfe6f2e976611da54c94381ddde"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/SpirvEmitter.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/SpirvEmitter.cpp.obj",
+    "source_sha256": "fd258fc333eb1ab52cb3a3238797c5adfa04ec05d32dffe94f6c9699d529ec41",
+    "object_sha256": "3e431a1744fbfe5720936e1dc2342c9a9f1a37ab24dbddc832c1f3efe9e158e7"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/SpirvForwarding.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/SpirvForwarding.cpp.obj",
+    "source_sha256": "7dd836324133253c12611e18d4a0d9983afc4364221976b690f3d0b2be239833",
+    "object_sha256": "06515f94f47be64ce0e734d59bbbd85ab07f0f8d98ded880712f43b260018f5e"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/SpirvWaveSplit.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/SpirvWaveSplit.cpp.obj",
+    "source_sha256": "9ef7ebfb214bd0aa4c3e224c78d11d28389d82194cc4ab46930a8093c9d68de4",
+    "object_sha256": "adb79772a2ba1266f72bc1c4cad97c06f214ab4e70b631f1c4efa63c1ad2e7f9"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterAlu.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterAlu.cpp.obj",
+    "source_sha256": "b122c635d30273e7d8f6beda9e7438f5ebb056e5f2ab876ab6e877d81394a0b0",
+    "object_sha256": "49dc7c8ce9d2270ff2958878570e63d12685a18da43be389d3cadedd10535676"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterAluHelpers.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterAluHelpers.cpp.obj",
+    "source_sha256": "16f8e4cded9d33beaf3d74ab55984726f40ffdc9812f5c46240a7f689fa6f105",
+    "object_sha256": "2166ca0fc3f37d67d71ef1a59e1b2104485d473a8ac573b243b64418b062e38c"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterAnalysis.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterAnalysis.cpp.obj",
+    "source_sha256": "a6d27fb42ec47d62558de92424e9da2a9cdfa470f7477d42e85d3d703b64f06b",
+    "object_sha256": "dfeb4edeb3c1deccaf2082f6d6882ada92c3aa9e1ec65e8fd89b1e530a31e1c5"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterBvh.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterBvh.cpp.obj",
+    "source_sha256": "bea7faca02cdfea469e6a30bfc7f2972e256d2d284ba46c87b788cb7bbf0aa1a",
+    "object_sha256": "ac07b45127ea2576461d527c3db938eb73dd506de0a4f8b7a70d04797ca60b8b"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterFlow.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterFlow.cpp.obj",
+    "source_sha256": "3268fc3e90dcb928239be4bd75af170c1ee5ba551d62fbd8c96229f6814cee6c",
+    "object_sha256": "786181a77260bde3cf3e8fed2e58922416e541579414db1b8f202631523b9e47"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterHelpers.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterHelpers.cpp.obj",
+    "source_sha256": "03338e2471717a8c67ebaa2a2d444420ce836fda074a9e6367b62c89cbb0c134",
+    "object_sha256": "35bf915715d171a3812abe4d4895aca4cd3b2cef7bcc945609af38ea6ac5bc63"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterImage.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterImage.cpp.obj",
+    "source_sha256": "c24a7057f73fc32d6cb565b2872584329d1ff50aba8ffbabe91cf59d8f540b6c",
+    "object_sha256": "ba6cf7a05f4a4c190a43abb2c320c56a0f87d98510992c236429cdeb37ead661"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterMemory.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterMemory.cpp.obj",
+    "source_sha256": "0c86d89c8db05238a832e149e6e8210c6237585a3f667d9f6e2fbb01daf9c7b7",
+    "object_sha256": "a324d4647fdbdc688ac15072f3fa3a2dbf2bbcca6144fd7933f01f0cf000a604"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterMemoryHelpers.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterMemoryHelpers.cpp.obj",
+    "source_sha256": "fee0a2d80c8a9faa1711057e937711d9e93cd0d73e71f9d7fd5c5c618438dae4",
+    "object_sha256": "80487671ba6815334c03735c0a7814a6b95f11054fb772a6718d2fca4c968563"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterMesh.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterMesh.cpp.obj",
+    "source_sha256": "1c0d046e04b0b9fb4c5cdaf060b63c28f083a3694b433dbc7ef6fe817d049bc7",
+    "object_sha256": "d68529d374af5058c3d08379db20f2f81215318d4e4f998b3e4e62ad0f1775c8"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterModule.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterModule.cpp.obj",
+    "source_sha256": "97c57462bb3cca40a7f246171c6b19a7bc33e03511e95b37cf79efd7f9145dee",
+    "object_sha256": "ab47ef6b722c899230f9ed201fc96f33cbe2e62c609359ba723223425f8d8927"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterOracle.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterOracle.cpp.obj",
+    "source_sha256": "00707cc28f460191f5a705ce71f39c549515a6881cd27761efa35ef1030c9700",
+    "object_sha256": "b9c769b29471f3e4953579eeb4486c18bd6c2817b5cb160b9ea3e83edc451122"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterProgram.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterProgram.cpp.obj",
+    "source_sha256": "65271ced2719e3ded6525dc1524ba7495a0e16938ab4cc8e2d1a9e2798708c03",
+    "object_sha256": "16419da5d65fbc2bd42a705224d82b9643dd09eeea5f1a743e091d8cf7477a22"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterRayQuery.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterRayQuery.cpp.obj",
+    "source_sha256": "5993643ae870b3daaacd01df781449037c03f2026adf67b885beee75cdc5a02b",
+    "object_sha256": "6737216718cc172651cf2ee60908792c62ced1a74df5e047687f67562b1a9d41"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterTessellation.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterTessellation.cpp.obj",
+    "source_sha256": "21a444557cff74a39b326c9f8e4785c23f925cfce10ddb66b64a30954fb06f19",
+    "object_sha256": "fa31948cedc89f2dcf1828ababf99343f0e336cd012142e7cea169b777754959"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterTrinity.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterTrinity.cpp.obj",
+    "source_sha256": "744c2f02bc9902136284b412934d869d2886670877241b28d7764b12b251c2c3",
+    "object_sha256": "9c494a4ea77605ea0e5c9bce1c8e8d3c74b9366ef29112ccec1c37fd0fa5c663"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/backend/spirv/spirvEmitterTrinityBvh.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/backend/spirv/spirvEmitterTrinityBvh.cpp.obj",
+    "source_sha256": "25a82089e19930e7ed87adb8bc707971b168f8f2bfb1f4349967f1e2db4d3612",
+    "object_sha256": "7b4aa05a56c4a71dab9e68d323f6e43883ef72bc91c919d3cf28693a2e158b9d"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/cfg/ShaderCFG.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/cfg/ShaderCFG.cpp.obj",
+    "source_sha256": "52ba36dec26ad9ff9591ddf1758981932cbc102a473461b3af5ce49a0df16239",
+    "object_sha256": "2a3d619c0d96a31ad01492a4247eaf3de7a98024f6e5e28f5820d8c55c07289b"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/ExportOps.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/ExportOps.cpp.obj",
+    "source_sha256": "546b65468400b2cc7fdfc5a9a2541640fcb0973ea490e55f67e458b9654d6f22",
+    "object_sha256": "0a2dd6136b36ba41d409505227cd07ae83f9345a41752aee6bac245bf8209b3d"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/ImageOps.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/ImageOps.cpp.obj",
+    "source_sha256": "92a4b4a8f6138af7d464d9e5a931fc1ce2cb53f96bfcc7fbc68299ac3dc6cfb9",
+    "object_sha256": "ebd77134da463b1bb79c217617d7a5cb00f94281366a2fdb5330cb007e8bad2a"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/MemoryOps.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/MemoryOps.cpp.obj",
+    "source_sha256": "3f69e8a9b59b088b1e73d89db118d29d9d8f0788ea8c40262c1d3f9aef8d0bab",
+    "object_sha256": "3d42aee76762696688087c5e40f6edb0ba17a61257109d93fe8986c21db34efd"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/RecordReach.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/RecordReach.cpp.obj",
+    "source_sha256": "a0034bdbace248b352c3a9c7ee3c297c41eb8d09257f202f1b5ff0c73d7bf0b6",
+    "object_sha256": "1b4b20a96a8eefb3978d723cccf502e258b8454a888e58be973e40af0a107b8b"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/ScalarAluOps.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/ScalarAluOps.cpp.obj",
+    "source_sha256": "ea44ed70fa365cacb6bb5e16a2fd0958d0929768c5fab92f2017c594a0de6424",
+    "object_sha256": "62bb995fd10926bda6121152333fe870b1299b6f9acc4e529ff39aa4207c6ef4"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/ShaderDecoder.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/ShaderDecoder.cpp.obj",
+    "source_sha256": "c0453b8298c3fc77e690ee64d451eae22431b62b33282663e2b38cefca036f76",
+    "object_sha256": "156acefeba027db9df39eb89ba31e578bee970c3135d29f109a9ab58212d0ecb"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/ShaderFunctions.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/ShaderFunctions.cpp.obj",
+    "source_sha256": "1cb5b79faddbc6e1cbcc98e9b7a9b16f10d0cea9f210834c3fbbfe6cb260615f",
+    "object_sha256": "902f642fe11ac33ce14d1a906c8558724beabfda29965dda1ed95594200eb137"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/decode/VectorAluOps.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/decode/VectorAluOps.cpp.obj",
+    "source_sha256": "884c69aafb0ee95cf00ae78004ae0cb5736edeeae49c436f5d9f28e9114484d2",
+    "object_sha256": "f07b2928c8101e6434428570f11e177940bd193d0afb605afa92b56e446ca0c7"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Attribute.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Attribute.cpp.obj",
+    "source_sha256": "2239c2218a68cddb8833590c1ce54547241718d26b49c4696db6d552cec18a09",
+    "object_sha256": "6e0497726baece6d749daf98bc1d3896d4d4cd629c801488e3c03bea3bd3ec2a"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Compare.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Compare.cpp.obj",
+    "source_sha256": "7659a894eab2bcd78d22a58f157011b9eee5d667565f7a08124b336d66ff7dde",
+    "object_sha256": "392d7442de8cb2eb62542f62fdcc539474ed444249573d2d84990694c020b66a"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Control.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Control.cpp.obj",
+    "source_sha256": "f48fac147f89f020d3831649df142cf7fefd48940531fb965e65c69ae6a301f8",
+    "object_sha256": "070deafc496ad5211c12f57974de674df35f33984a672507142f3dca7cad30d7"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Convert.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Convert.cpp.obj",
+    "source_sha256": "0fb21c177fedc216ae9959b1bae42f4905f09d0615bfe673da4e17a2dbcaf1d1",
+    "object_sha256": "b2e1d7d8ceb0cbce3c4f40b403e7a9ef96720be221b9ae02cf27ea443c192d78"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Dispatch.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Dispatch.cpp.obj",
+    "source_sha256": "0f9e5eb1bec3f1a4e21720678ae91ba975fe02e7e18b5ea834d35dd72936ee82",
+    "object_sha256": "231f47c8f1efe9d0f4b7a1fe1f575f8a774edffdfa87e1f3033d7c3708d61744"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Float.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Float.cpp.obj",
+    "source_sha256": "fa78dfd453ff6dd17464636bcdf15c593394668c5ab67c5332470266e307338d",
+    "object_sha256": "868bfe2099388eb285a39cbe742d1f1cf1bf9f3d416a345872b82435f6bc12db"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Integer.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Integer.cpp.obj",
+    "source_sha256": "91a2d855d046803663e0c28f21786d53f8f36beaa8315058e7569c6d6500bff5",
+    "object_sha256": "eda3947bb68eb279167d26cfd4e4dcc74644aadce6c356611d40ea9372e8ce29"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/LaneLocal.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/LaneLocal.cpp.obj",
+    "source_sha256": "7335c90cd5d206a6b54ad0791dc6e374112f5c81a04d280eee5924b313877209",
+    "object_sha256": "9d61b969488f5f278aec00c4147aa95db1d937143a140a3c7ba388cb0238c9f0"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Memory.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Memory.cpp.obj",
+    "source_sha256": "bd9f5a2ccc23119faa6a15c1bce5c5760cadda188d51afc6ca24e43b2b769391",
+    "object_sha256": "88416514c109cb2d42f99bf77b9a2938222dd1dc12bce9b907f9445299a0dcdc"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Scalar.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Scalar.cpp.obj",
+    "source_sha256": "e76936d3b73e6d36fec0208c33334b7b3d46554d5ade9bc104c93ca033027a99",
+    "object_sha256": "4765ef7e8f0e52630bce965a62e6a9a1b27bea8914774c99073bdc025b97ab1b"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Translate.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Translate.cpp.obj",
+    "source_sha256": "73c9b2b7c063e8da6bc822c25bd5176e7c161343b68de3542b485452554ef17d",
+    "object_sha256": "0944a54bdbc840607fcc40cff80354ec1f363ecdae63570d62c8e94a4fac106a"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/frontend/translate/Vector.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/frontend/translate/Vector.cpp.obj",
+    "source_sha256": "c1d29647133f09421e5c23570ffb9709645e2dc5c8b5dede4179887d5c43d4e4",
+    "object_sha256": "8ef87b928eff609e7be97d1414aa0570553f39d35995580dda40bb18478d05c1"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/BdaReadPlan.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/BdaReadPlan.cpp.obj",
+    "source_sha256": "cb574278a06a4007eb490227f12be7087ed3760bc022fc47d331f32e52522283",
+    "object_sha256": "31b112863b8fd792c40f1737e800dccc3fa4784b8c64807f290da53617c61526"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/Block.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/Block.cpp.obj",
+    "source_sha256": "66f27463bee474e9a71af82277500d72ede2b4fcba5e97f37726d7c3c97147a6",
+    "object_sha256": "73d42d2afffe6394cc2b9c1060d94ae365da743458d6f259e7a5ee66f5c83408"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/IREmitter.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/IREmitter.cpp.obj",
+    "source_sha256": "999e613dfe567cab5469d4fcccbe7de8d120174f7a1bdeda2d4087ccf0beb702",
+    "object_sha256": "2728639997fd64d8fda204d0d8cedb0dbb6e94000ade2ab185673388ba35d724"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/Program.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/Program.cpp.obj",
+    "source_sha256": "c9f04c075383ec41250d2bde10b9b27d4a3719ba188fd5b46411503558e95c27",
+    "object_sha256": "7431e5bdcca357821cb5e9ab8efff408ae9a43a9cafc3caae713fcb6331f25da"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/Type.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/Type.cpp.obj",
+    "source_sha256": "bbeb3f9affd43f0cfa2d285e872bed6f88108c564fdfa73c1dd9b27c7dbf45ae",
+    "object_sha256": "b2176039bc2c955757693e4ff8653b242e65642adecded4aa7e6ea082af13572"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/Value.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/Value.cpp.obj",
+    "source_sha256": "64fb8b473fc5a48296b0473a98d0209d6be9ae4a640e78b30f5a133f9d0aebad",
+    "object_sha256": "099df9a25620ef0dfef7abb0053411bc41416df5c9204c7bfd2c9c453074c653"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/opcodes/ValueOpcodes.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/opcodes/ValueOpcodes.cpp.obj",
+    "source_sha256": "9dc50f089083abcc5ccceabcaac1642d5acce60712e118bad4c508461db13ddc",
+    "object_sha256": "666831e5f5a72fbaad699c58ce2ee532cf78d1bda19728fd082a05e58d49a11c"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/ConstantPropagation.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/ConstantPropagation.cpp.obj",
+    "source_sha256": "fa47efdff59c4eec54f2c742bf291464032b10c83f73d63844abc557e55c10cc",
+    "object_sha256": "de6137c9bb2d2d7dbfbfab49ac1750e4c6d371ee000b8123afda1a07ac1a5e74"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/DeadCodeElimination.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/DeadCodeElimination.cpp.obj",
+    "source_sha256": "06ddd433711d9770566c723f266d83385a0e858fe74ed5b4a6006052f27d30f7",
+    "object_sha256": "1de1f05f1a0489f2632d345eb1709b27ad38cf2361075b71c9ef3b1df9deea8d"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/RayQueryOracle.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/RayQueryOracle.cpp.obj",
+    "source_sha256": "0044d58672442e00d37fabf1f81ea1fcfbf54ca655b7e3e25ca1511c2e1f85fc",
+    "object_sha256": "d4e53fb00649dfe6d63aa88ea9179f4617ce8a28840e768562207338b7afe118"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/RayQueryResults.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/RayQueryResults.cpp.obj",
+    "source_sha256": "90ab8fccdcdb7a0460657199a520826739931d002325b8531b80db11d091fa70",
+    "object_sha256": "9849cff78ae2432d7479e933e62569acbb35086f4034531c090135d2f9357e2e"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/RayQuerySource.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/RayQuerySource.cpp.obj",
+    "source_sha256": "e37973377c42fb8964014e9aaad4540f4542fa34de322d3eb7781ab090b81043",
+    "object_sha256": "e5aa7556c6eff40ad80a9b1fc926e95f7a5445339b4e42ae52f407e4fa9e761c"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/RayQueryTraversal.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/RayQueryTraversal.cpp.obj",
+    "source_sha256": "da62e95a4ff299770e9ccb626db52979df9c02a649ba8f14dfb9c2079b44a7c0",
+    "object_sha256": "8be8988488c3959dbc911af6493198a0df6b7fb479a9144ae5f4b538fc38bfb3"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/ReadLaneElimination.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/ReadLaneElimination.cpp.obj",
+    "source_sha256": "cfe7cc2ddfae61208459943c4c97db555a476fe32504c5586de66c07643b47d2",
+    "object_sha256": "88c35b4ce96853d34ef6833177253881243004f9eb34e7efd6c39848d85c026c"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/RelativeVgprLowering.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/RelativeVgprLowering.cpp.obj",
+    "source_sha256": "3ed9928acf1edc95a878928f998f3507232125b6e50524ea229fe5772a55720d",
+    "object_sha256": "db174d373c4542dbc85e450b6232ee2a1e861dec691694659518162892b61097"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/ResourceMaterialization.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/ResourceMaterialization.cpp.obj",
+    "source_sha256": "598be2fdab88004b93829e3b5baf570ebce3c410b82b460ec47fd16be4b8f8f9",
+    "object_sha256": "a28a07b401b85881f6f245ef649424e20d41db95bf18c0fe2693d8bbe062c32b"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/ResourceTracking.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/ResourceTracking.cpp.obj",
+    "source_sha256": "def7218956033bf3fa517ca8a84278a67b963608e8af3a60599af16518a68479",
+    "object_sha256": "6c0b0b8b6d26eceb4859eedbbf4f397223097ab2e7853d71f90bc6aa992fbd64"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/ShaderInfoCollection.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/ShaderInfoCollection.cpp.obj",
+    "source_sha256": "b729dda5808e880beebbb2660550f9211031d823503c69de53d845fbeaa15b9c",
+    "object_sha256": "09ee928717f3beba33cf36bb6baf25e88ac126e427ab8eba631730313d0d0614"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/SrtWalker.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/SrtWalker.cpp.obj",
+    "source_sha256": "e0636a33772aaa5e72c707205671bae2131b93ecae72e11a09de8dfbf426a26a",
+    "object_sha256": "da9d531a1b06400ab0e0da08f9158a8f68318f145aad6d2ec9e5e27f63f96807"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/SsaRewrite.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/SsaRewrite.cpp.obj",
+    "source_sha256": "cb9217621daa143f2936b571aa5df7fcb9b12ee7ffa0179c087d72ff4422d4db",
+    "object_sha256": "aac1e6c3804bf02d65510c438cf06112cbfca966ea4b9916e83e493502bb1059"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/recompiler/ir/passes/TableMode.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/recompiler/ir/passes/TableMode.cpp.obj",
+    "source_sha256": "71054214422cbe232e13cf470a4f8c961ffb94e57f6159cde66e8c5726297914",
+    "object_sha256": "291a94e59a1538d8331960e52ba3518b6d7e3270cbb50dc7b1717438546343d4"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/rectListShader.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/rectListShader.cpp.obj",
+    "source_sha256": "7f5b30d994ffc810af561169b92396ea63ecf640edcabecc7c0c32de6f948eff",
+    "object_sha256": "64291d2feceb5baadb9cbf91ebb0708a95567edfe482bc55c0163eeb062bb55f"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/shader.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/shader.cpp.obj",
+    "source_sha256": "7c07dae272021ed6aed7d793b67899033f089c08f2935e0a8afb45e16245bdc1",
+    "object_sha256": "edfa06af26e07833a5b9b8b7e426d32387410e35c89e3bc3a7d052f54364c588"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/shaderPixelParameter.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/shaderPixelParameter.cpp.obj",
+    "source_sha256": "3896bbd76c97bf2f8bfa02d25cb28bd1126c1842ce243170b2fd811376835539",
+    "object_sha256": "477b1083484f0663a56aebe071485fa849ddaa4ba91b937f5e3600a68d782145"
+  },
+  {
+    "source": "source/core/kyty/graphics/shader/shaderVertexMetadata.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/graphics/shader/shaderVertexMetadata.cpp.obj",
+    "source_sha256": "6b314f450a27fb5c6ae6449a9f456257854de23bfee98bf1c6e40842bf6f66bd",
+    "object_sha256": "04d86044f24fc578ebb8337e21114ab753a4168e06bac49464f76682e7947cd9"
+  },
+  {
+    "source": "build/generated/stb_image.c",
+    "object": "build/CMakeFiles/kyty_gpu.dir/generated/stb_image.c.obj",
+    "source_sha256": "c59cd1ea6b4cb3cc5fab280276b7a6d335c3859eb3a5bea5dbe0c414c8d2a29f",
+    "object_sha256": "8ae3c9885942428df76c0c8335580eee36adfdee051a04c82a2f4f2894f760a0"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryBacking.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryBacking.cpp.obj",
+    "source_sha256": "d55806aaa2d46aea20b1bf82f596f0704dc3242ec420551169f900caaa6448e8",
+    "object_sha256": "3594c6c1961d455cf6c7322f0bef38ff93c58641d1c6fd2c41184376109b41a1"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryGpu.cpp",
+    "object": "build/CMakeFiles/kyty_gpu.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryGpu.cpp.obj",
+    "source_sha256": "0275341e63a4c030f1f79d46ae78c09bb616cf8be79507856b617614b2abfdc9",
+    "object_sha256": "a0ec9345cf6ead234205a9ab393d0bc0e42067c34fd3dfedc260f938ad4ad876"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Config.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Config.cpp.obj",
+    "source_sha256": "3c17c055b00968064dcd201b090e9d8c349f3dc7edeecdc44ee6b5fd9b468902",
+    "object_sha256": "98fa22bba0d41c21c0f7e8654a1237308bbbe05784667f9d272b8206ef0ec166"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EmuTls.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EmuTls.cpp.obj",
+    "source_sha256": "e73746b026bf4a51a709c6e2e850b3d96575bffcbd77767989bffa8281c8c62d",
+    "object_sha256": "1fa192c21ba572ec73fde74a3cfceec2e3d91b33fe5baf815f1c8c722fbbde84"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryGpu.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryGpu.cpp.obj",
+    "source_sha256": "6bfe44ed7c75ec030c82d189e0a1f736007bcdf9c4685ae11b56141d7e27e22d",
+    "object_sha256": "b47e5890d2252e14a75f1ddac8e0dee9d50ad4873c0fb8e58ff9dbfa4cc7ea12"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryHost.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryHost.cpp.obj",
+    "source_sha256": "2c08eac2988893c4110c8bd3152611696e89909d6f9055c184119559ae0b18d1",
+    "object_sha256": "4521d73fb22e2dd0a6e2b331154795bd784e149976ae3b915e79dce9c12d6540"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPackets.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPackets.cpp.obj",
+    "source_sha256": "ceb913bdb02670b84a2feee6b6b72f561eb217865d4451758d9b46eab3bde856",
+    "object_sha256": "5e115e03dba0d2cef17a4d32e22b641ed3706846b21a09fd19c210b803f79480"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPure.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/EntryPure.cpp.obj",
+    "source_sha256": "882b84417622c5647ab164537718108885970b76947936479e156b87deeb0462",
+    "object_sha256": "ba71fc9e6437843549323a1dc1ea31ab007d9272e2ef5e32c35800f3ad049ede"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Events.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Events.cpp.obj",
+    "source_sha256": "8e4f4619c2b4ab82172e2834a40ba4fb39f85a916c7692e545cbdc95322a4e83",
+    "object_sha256": "f6179cbb8eefdba15dc96170655b69031f8267cc27ccc284b8e5c8a0b7a80a2e"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Faults.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Faults.cpp.obj",
+    "source_sha256": "293699ccb90d7b350fb9fc126d42803970155a214aaebe844e5adc2867f8fd9c",
+    "object_sha256": "f9bf34ad9aeaadff154769595ac28c70cebb6c7d8dc7a29f9a5d4afed20bcded"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Log.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Log.cpp.obj",
+    "source_sha256": "222d6bad9bb848fe5e66783c2fd7d005b42d646a8f4e0276886d43acb594ed4c",
+    "object_sha256": "1902795666ab1d32e1ca7d7ec27046e62d527f2c12d01a6836267484a77715fb"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryPageFree.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryPageFree.cpp.obj",
+    "source_sha256": "dff1c3d7e783e7642ed83774d62fd43dfe3911088a3c63cadefd0add4c1a1e82",
+    "object_sha256": "09732b1506c73b6879d0b424623a1653d4c5937aeb7658c8f6874e4563efd645"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryView.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/MemoryView.cpp.obj",
+    "source_sha256": "6a32d33e827facd65f236fe081994a4c4c93b30c13b58ed3f78d6d4a671f0d6a",
+    "object_sha256": "4ffbec3984e5d464e5341323fc2f8b54df6d02a85fad11c8e6c133e195d7bc9d"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/NativeRt.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/NativeRt.cpp.obj",
+    "source_sha256": "1fe0eb3c6dc6e3b77b59b16e037eff904f2ee0ab8568f180ce218d3191285345",
+    "object_sha256": "31629ca56db19ecc28d58c7665737ccf1877588bb933caf318e6d241e6b836dc"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/PipelineManifest.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/PipelineManifest.cpp.obj",
+    "source_sha256": "57ac87964034f759261f25b27ced12fc2c73b7aa1ce5dbd17d4a726d728b7691",
+    "object_sha256": "b65c7bad9b3ee6c91cabf680404a82ce6f2802bb68f330af24117d3620d46ed9"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Replay.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Replay.cpp.obj",
+    "source_sha256": "59fce6f792724324412d1c578cb05f73f7b20b4b2644a26fa3a9b6d9a768cfac",
+    "object_sha256": "9978eb6fda37dfee1889f02528943ae06651fbac87cc429faf8617cacb45dff2"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Shaders.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Shaders.cpp.obj",
+    "source_sha256": "3f1c4ea53660f9b580cf7fea7c423b40d30250325c9e6408eec193bf8a013f48",
+    "object_sha256": "a07900cb4c8ddfdafc99c2820069d277506483ea7fe8f6265192c394ec72bb4d"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/SystemContent.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/SystemContent.cpp.obj",
+    "source_sha256": "603567d3b32bc3f6cdf5d70a435355c6ba6533dea42b81ae985ee3d1f6d6a4bc",
+    "object_sha256": "400e86d1292eea9b863b4fcd97711a83227cbea6247c15468812abd361518e33"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/Threads.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/Threads.cpp.obj",
+    "source_sha256": "a3ce38699130154eee55bff9b7cc55b8f74fc37816d8f900a919515bb1a0ada8",
+    "object_sha256": "7e8152e84ac58690ac03cbdca7b828b0521e7facc953cb35cb4d640e409efd12"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/src/VideoOut.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/src/VideoOut.cpp.obj",
+    "source_sha256": "5bb36bf09b924e3a7c5ab8ce8f58e47dba37e1db24064d370a0a9d6d55ad7942",
+    "object_sha256": "50b3622801e3ca0d238553c09fb5fafca7e55530f9032818c30a674826e89e01"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/DllBridge.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/dll/DllBridge.cpp.obj",
+    "source_sha256": "f74603ba630de66b66af5c79a43fb78824e71759273a207df29a4ed8ab7c5f91",
+    "object_sha256": "8527dd56562a789dbff32d8bad169dbf1b448989c8e68554bcfe4fd924121645"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/KytyShim/dll/PgoWriter.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/KytyShim/dll/PgoWriter.cpp.obj",
+    "source_sha256": "ee145b7099248ad51e9aa06759490d8f5c1271621706392a16ddc99bdede568d",
+    "object_sha256": "1ea1a1b3db63696d26da0ec75249d1a0edb7ae1c977c5a1c6f510d10dfbd7727"
+  },
+  {
+    "source": "source/core/libs/prx/libSceAgcDriver/Execution/src/DisplayFormat.cpp",
+    "object": "build/CMakeFiles/kyty_gpu_dll.dir/source/core/libs/prx/libSceAgcDriver/Execution/src/DisplayFormat.cpp.obj",
+    "source_sha256": "1e3cdf49b5aca00e9b5a1d5b7e153c7b8623f5d8511f17d2f068bafb42104a03",
+    "object_sha256": "6023e97b05b483386bdb2dbf9e4afd8537ac4cd24badd13af152a0c13242ba6a"
+  },
+  {
+    "source": "source/3rdparty/fmt/src/format.cc",
+    "object": "build/3rdparty/fmt/CMakeFiles/fmt.dir/src/format.cc.obj",
+    "source_sha256": "d40f9d9069904926d1f3e18913fe62eaafdfeebd141ed6707ec169780fe912cc",
+    "object_sha256": "7482061a6315b9f462e2bcbc8fd313eff28b1029d9f51a48653a03434e4ac5b9"
+  },
+  {
+    "source": "source/3rdparty/fmt/src/os.cc",
+    "object": "build/3rdparty/fmt/CMakeFiles/fmt.dir/src/os.cc.obj",
+    "source_sha256": "7a8f6915126bff32f21ba4db42519c53003e6c7885f5ba11b13b6aa993c68b4f",
+    "object_sha256": "5a528bd21d776bfaa8ed638f073885fa62c691d99ec04b8ee3a881b7c5f0d30f"
+  },
+  {
+    "source": "source/3rdparty/xxHash/xxhash.c",
+    "object": "build/3rdparty/xxHash/CMakeFiles/xxhash.dir/source/3rdparty/xxHash/xxhash.c.obj",
+    "source_sha256": "5c3591fe6e6c86a619eb26760e9520e37a6fd5152882ab5ad93f912e2a855966",
+    "object_sha256": "799206a1786f652f7e04e5a499a61e3c960dbe66a586df855796d171b609152b"
+  },
+  {
+    "source": "source/3rdparty/tracy/public/TracyClient.cpp",
+    "object": "build/3rdparty/tracy/CMakeFiles/TracyClient.dir/public/TracyClient.cpp.obj",
+    "source_sha256": "5c123e8b7143dd28afb7a407fa9f6045619b4ba1a7517d62278a877243efc224",
+    "object_sha256": "6b7022df8f22e7a54eae15b0b98c186d44f81693114dbe8b6bb20207c0782734"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/debug.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/debug.c.obj",
+    "source_sha256": "7ab1ea104acf3243fc1cd4e6d2514046f1dfc1101c7c676145c8da080e8c24ca",
+    "object_sha256": "30c69cf4c13ff2ab0f98efc91637fa16aa680eb4b1dc107af8dd948775493199"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/entropy_common.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/entropy_common.c.obj",
+    "source_sha256": "7dfce29c6bc807645b1f0c373dad94bbb49603b175a84e72d1739bf9df65feb8",
+    "object_sha256": "88dbd1d4496cc760363ffd70aebc04f86ddd26e55c132553e359991b3b9b9feb"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/error_private.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/error_private.c.obj",
+    "source_sha256": "3f5873b2626ca1cdf554b7ec7b04ea0ef296fd0f6882d7fad42448b7e2dbb41c",
+    "object_sha256": "f5cde070108099811ec22b9ac5bca5ddc34bbff5dfaa3066919f7c429bd8716f"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/fse_decompress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/fse_decompress.c.obj",
+    "source_sha256": "84eba7030a036b36363a5108e760428ce549f1a833bec6464dc755f6ed51a6fb",
+    "object_sha256": "003010088613749a4b861b46c84e1ea2646b2193e6af3d12f54e08238a02fc5c"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/pool.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/pool.c.obj",
+    "source_sha256": "9431e26cf7ca46ffb878f17df31198046664d592ae208dfbe3715e82b87af79d",
+    "object_sha256": "a31fdfbea9e9ae0988ba995d1116cce6fe62807182c098611d90e0e5fd8cacbb"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/threading.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/threading.c.obj",
+    "source_sha256": "50448323b46a8e1bde042ee88ec44fcfc646f3d4aeba8a06be54d26a710ed78d",
+    "object_sha256": "9df91d39aa3629b55c30293767c1d2850c9d1dea4ed6ddfb246a088876388af5"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/xxhash.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/xxhash.c.obj",
+    "source_sha256": "8444d064922f434b67b708a987981aa21dfeece735b48c82d31f7027d0ccef03",
+    "object_sha256": "91eedeb02c7c9adbc58eb3a1f00f4f3e6d5a4239c370ed6509edb0b1a7372dcf"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/common/zstd_common.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/common/zstd_common.c.obj",
+    "source_sha256": "f49eb8023a90d3de925373bd9ee0d36ed46b26c529840b64220397446cd73795",
+    "object_sha256": "c11db9e0dfe0705fe9e9f54478ddf17000addeddef72c67ef3db374c5be90b0b"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/fse_compress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/fse_compress.c.obj",
+    "source_sha256": "5070807a489757b87c1e1f50332b099e8ffe22971228218111eef64d3321ae82",
+    "object_sha256": "dc6f63e8c5420140f6e5b629893e1a1522920442fdbe54f63d0284ff5d9850e7"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/hist.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/hist.c.obj",
+    "source_sha256": "1a613082642b9cabdeecd3b5929f7230cbb2f8344a28f5010f3aec12cb647ab8",
+    "object_sha256": "32eacbfb622a609d5b4e1b8920d9c183f5d9af57bf1a990b209f5e733d875190"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/huf_compress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/huf_compress.c.obj",
+    "source_sha256": "0be78471f5175e49bbacb898d8b107bb8f7e13adc84780e0625be5861f016086",
+    "object_sha256": "f81c320dd01e19e820bc9ec70e80918cbdcc9a312e1a7a99950c98e13b7c131b"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_compress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_compress.c.obj",
+    "source_sha256": "10c315ae609d49b2fc431521aa95908086e69fd917991c5ed9a875af3d1208e8",
+    "object_sha256": "46fe2867a85aee21133b793985c615ecf94c71b2a5caee088680c5be1a6af3af"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_compress_literals.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_compress_literals.c.obj",
+    "source_sha256": "a8f25f1bd4c0d2d9dda3355d2103c9dfbd0b7056bfd373e29e923662bfea5596",
+    "object_sha256": "b6b9e77acd85750c9b55082c354f9920cb771e9f518c253b8ad7888851aa121d"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_compress_sequences.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_compress_sequences.c.obj",
+    "source_sha256": "3f4334c19ed770c4007bc12df4098026d4eb1a6fbebfbf36df58054e7babc3e9",
+    "object_sha256": "64b6146067a3eb78f1317ebf96cbed7d04f04ad3cca09b3b51be90fa9d3ed1a4"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_compress_superblock.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_compress_superblock.c.obj",
+    "source_sha256": "dd62ed79ee1feec78b2e5bfc63417ccbdcda426f4220d112b0fcd8a9d0c7e667",
+    "object_sha256": "a994fc68f2fd70b19a8cfe9a9ba105753d485a536331c40328fac11bb9e03f5b"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_double_fast.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_double_fast.c.obj",
+    "source_sha256": "9f6d003c2fe1208737bec685910324220424ba47d0323fa30d9d5f53c50e91da",
+    "object_sha256": "d1fdd28af6332b3eca1bbcb87128c0816768dc50b26324f886481a513fa0b354"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_fast.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_fast.c.obj",
+    "source_sha256": "8037320f321836652e73ab6cbf7b8f1f4c97cef38835ac6b4aaf0af716aa398d",
+    "object_sha256": "78e5c37b74288a4c722e21fd3efb5e8abe16b91dec27dcde0beaf9b9ef873630"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_lazy.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_lazy.c.obj",
+    "source_sha256": "dd6ccf357165dc8cb574ea56a34ff1db57b7b31728b32103d0c6b72319fd45b1",
+    "object_sha256": "4c21fdfe826ae5fc65cedc833b44a861fc605ac76d4de60b0e8ca2020894cf35"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_ldm.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_ldm.c.obj",
+    "source_sha256": "4a2bef3612ae4a9e15a78a55541a152091fa8ba160410db24d495bd6dd57249e",
+    "object_sha256": "781fe58c0c8f806d31f152fb696b2da340f90ffca61ce192a53b12dcba4bf2d5"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_opt.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_opt.c.obj",
+    "source_sha256": "625936ee3fb02d789abb894c1fbc2918ee47582434094c963b630da13532c876",
+    "object_sha256": "11987a3eac260cd31bd233fd8a1f225ba1b158d08dec27298b79f711458d25aa"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstd_preSplit.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstd_preSplit.c.obj",
+    "source_sha256": "8d7da15de31318ebb7dfe2f2e2c79f05b0d0563dcb92d4525814d05a279d0d64",
+    "object_sha256": "6a363c735ff0dac8df9e51edacdcc96e1d049b4528ca1d13a0900a65050a26a9"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/compress/zstdmt_compress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/compress/zstdmt_compress.c.obj",
+    "source_sha256": "c83db699b4041bf4db89c5558db490dd295635f1eeefd60b643fbc862bbac7b5",
+    "object_sha256": "d65ae1e2b57261d9779445e0501c5cd46c8e5a2156c94bf2ef2185c9b53bcfec"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/decompress/huf_decompress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/decompress/huf_decompress.c.obj",
+    "source_sha256": "710a88d877d5dc5c83a4f839392996f337ec81cf38006c4a5be6042de5b54828",
+    "object_sha256": "6c997e124d2db1dbb091794bd74b58d8ad070a8b51fb0dab029672d0b912bda0"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/decompress/zstd_ddict.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/decompress/zstd_ddict.c.obj",
+    "source_sha256": "38bf812283d61f4cd1f6aea30f84b43317418257c4e6fc198b09b436bd484397",
+    "object_sha256": "2bd2db80dc5cef084b5af9e5284e82a04e0302b31227c93537b514b10020e5c0"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/decompress/zstd_decompress.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/decompress/zstd_decompress.c.obj",
+    "source_sha256": "029580818b7e9cd38d9d07c63516b00ceaa943ffcfbd099fc5ccbe3628fa362f",
+    "object_sha256": "9695018e367d08606d6d8e266be604497fb9ec06945cf6bb7054db6e79e2663b"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/decompress/zstd_decompress_block.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/decompress/zstd_decompress_block.c.obj",
+    "source_sha256": "9cb8bcb07aeb87e4717a9c8a86d20832dc525dde2c1b72efdaaab7c937f43b87",
+    "object_sha256": "5730a978f84ca76d09b8e5b8d0c80e3a963d8481b49267ed1cd40bbaaa545530"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/dictBuilder/cover.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/dictBuilder/cover.c.obj",
+    "source_sha256": "2419631b20b0f4867d0f3c178fc4a3006d05f58e8ce3ce6657133f85ed40d683",
+    "object_sha256": "a2dce46866af1ea246b3e532f8450b4febfed3162dfb61a4d7ce8ffad14cdcc7"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/dictBuilder/divsufsort.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/dictBuilder/divsufsort.c.obj",
+    "source_sha256": "2081acb08865f623857d2c0dcb0e79fce9489f01416528c30cfee7097915c616",
+    "object_sha256": "0b6cb3a47e3b71d72815660f2331c18795521df0a9f56aa7f92a39230bbf969b"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/dictBuilder/fastcover.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/dictBuilder/fastcover.c.obj",
+    "source_sha256": "0b8b511e6370e89cb257d1a4b4d8e77add5537ffb999cfe5e7e59e454c93f38f",
+    "object_sha256": "0fe8dc443925031abc209ef917aab81bea3c429dcc225c154932e6f9a355759a"
+  },
+  {
+    "source": "source/3rdparty/zstd/lib/dictBuilder/zdict.c",
+    "object": "build/3rdparty/zstd/lib/CMakeFiles/libzstd_static.dir/source/3rdparty/zstd/lib/dictBuilder/zdict.c.obj",
+    "source_sha256": "dbe57910c9d446bbf2195f31bdba5cffef2c80b93c0325e9df8c9ffa744b0aa3",
+    "object_sha256": "0e9f1d79f89bbe180a3e4c4aea7a40b3f6d0fc93ed2c139613d3a92f80691201"
+  }
+]

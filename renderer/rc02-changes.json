@@ -1,0 +1,30 @@
+{
+  "core/kyty/CMakeLists.txt": [
+    "d378c8747bb6dbb6e1b7d2dc4e39658dc627d398984ed3a1f4b0f2e4d11e104a",
+    "799303f17be8d762847adba301fe4369d509c9292b383dd3871e02e051afbe2e"
+  ],
+  "core/kyty/cmake/KytyBackend.cmake": [
+    "e2f1f951ef14761e67073dc2600e5740e723efa7811bb587cd4b93d98ab06e83",
+    "d97a3a95f22b13cb91fcf8e2ad536bdfd16fc41eb5a4b8af4ad6036fb40b4a12"
+  ],
+  "core/kyty/common/smallVector.h": [
+    "37d216b68c8f04f2707cb18c864c1592517773f8cf8c16d4bc36fc1d1760894d",
+    "732ef7ad6c101e2a9ed51ecebcc2654e26b3a5360c88d907906a6bbb0a75f2ae"
+  ],
+  "core/kyty/graphics/host_gpu/memoryTracker.h": [
+    "010bf72d6c4c41548d7aa0b2352cf9b083a29e3ea8c03629d1f20d670ab2f585",
+    "0a37f0f2db437c5c4a9bcfcd13edec59290bb17bb968def9b9bee5461cff84b9"
+  ],
+  "core/kyty/graphics/host_gpu/renderer/cache/bufferCache.cpp": [
+    "e0c6a24851c8a5a7b44779cd3f767bdf300cea18d427f412a34f6bef8a21b9a8",
+    "108248d781be82fdc8c1137a0ef99dcad381d04b331e8b197fd337e84ffb3d7a"
+  ],
+  "core/kyty/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp": [
+    "ce07edf825ea9fa4c95b9105c385de643a53c311448d038ed6c5cf1f610e5a34",
+    "977257c01c693e7b76da94fe58c70bd7c2d43cf04b9bf04351904351318fc786"
+  ],
+  "core/kyty/graphics/host_gpu/renderer/pipeline/ExternalShaderValidation.h": [
+    null,
+    "0db55f094a96c0399d0bc5bb8fd7b306d9999f2bc98932f4d628cc5086550c62"
+  ]
+}

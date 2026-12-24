@@ -1,0 +1,14 @@
+🎄 Merry Christmas! 🎄
+
+It's time: SAROS Launcher 2.10.0 is here.
+
+Does it work yet? Mostly – and sometimes not.
+It's an early fan build, so expect a few rough edges.
+
+The renderer source is in this repository. If something bothers you, fix it with us:
+what still needs to be done is listed in TODO.md.
+
+Happy holidays!
+CarcosaOrbitx
+
+(Unofficial fan project. No game files included – bring your own copy.)

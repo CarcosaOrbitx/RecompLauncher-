@@ -1,0 +1,5 @@
+LIBRARY kyty_gpu.prx
+EXPORTS
+    KytyDllCreate
+
+; Saros-Recomp change notice: Saros-Recomp added this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.

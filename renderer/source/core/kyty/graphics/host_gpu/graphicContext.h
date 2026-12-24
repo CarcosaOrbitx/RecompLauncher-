@@ -1,0 +1,229 @@
+#ifndef EMULATOR_INCLUDE_EMULATOR_GRAPHICS_GRAPHICCONTEXT_H_
+#define EMULATOR_INCLUDE_EMULATOR_GRAPHICS_GRAPHICCONTEXT_H_
+
+#include "common/abi.h"
+#include "common/common.h"
+#include "common/threads.h"
+#include "graphics/host_gpu/vulkanCommon.h"
+
+#include <map>
+#include <mutex>
+#include <span>
+#include <tuple>
+#include <vector>
+#include <vk_mem_alloc.h>
+
+namespace Libs::Graphics {
+
+struct VulkanImage;
+
+inline constexpr uint32_t VULKAN_TARGET_API_VERSION = VK_API_VERSION_1_3;
+
+struct GraphicContext {
+	vk::Instance                       instance                              = nullptr;
+	vk::DebugUtilsMessengerEXT         debug_messenger                       = nullptr;
+	vk::PhysicalDevice                 physical_device                       = nullptr;
+	vk::PhysicalDeviceProperties       physical_device_properties            = {};
+	vk::PhysicalDeviceMemoryProperties physical_device_memory_properties     = {};
+	vk::Device                         device                                = nullptr;
+	VmaAllocator                       allocator                             = nullptr;
+	bool                               memory_budget_ext_enabled             = false;
+	bool                               gpu_trail_enabled                     = false;
+	bool                               device_fault_enabled                  = false;
+	bool                               external_memory_host_enabled          = false;
+	vk::DeviceSize                     host_pointer_alignment                = 4096;
+	vk::DriverId                       driver_id                             = {};
+	bool                               compute_subgroup_size_control_enabled = false;
+	bool                               mesh_subgroup_size_control_enabled    = false;
+	bool                               fragment_subgroup_size_control_enabled = false;
+	vk::ShaderStageFlags               subgroup_size_control_stages          = {};
+	vk::SubgroupFeatureFlags           subgroup_supported_operations         = {};
+	bool                               shader_image_int64_atomics_enabled    = false;
+	bool                               attachment_feedback_loop_enabled      = false;
+	bool                               provoking_vertex_last_enabled         = false;
+	bool                               maintenance8_enabled                  = false;
+	bool                               robust_buffer_access_enabled          = false;
+	bool                               ray_query_enabled                     = false;
+	bool                               r8_srgb_views                         = false;
+	bool                               r8g8_srgb_views                       = false;
+	bool                               r4g4b4a4_render_targets               = false;
+	bool                               conditional_rendering_enabled         = false;
+	bool                               sampler_filter_minmax_enabled         = false;
+	bool                               occlusion_queries_enabled             = false;
+	bool                               occlusion_query_precise_enabled       = false;
+	bool                               indirect_draws_enabled                = false;
+	bool                               supports_block_texel_view              = false;
+	bool                               pipeline_cache_lookup_enabled          = false;
+	// Set while new pipelines are compiled into a cache of their own (PipelineCache::InitializeDriverCache).
+	vk::PipelineCache                  loaded_pipeline_cache                  = nullptr;
+	vk::PipelineCache                  new_pipeline_cache                     = nullptr;
+#if defined(ANYPS5_KYTY)
+	bool                               pipeline_library_enabled               = false;
+	bool                               pipeline_cache_persistent              = true;
+#endif
+	bool                                      mesh_shader_enabled                   = false;
+	bool                                      native_ray_tracing_enabled            = false;
+	bool                                      workgroup_explicit_layout_8bit        = false;
+	bool                                      workgroup_explicit_layout_16bit       = false;
+	vk::PhysicalDeviceMeshShaderPropertiesEXT mesh_shader_properties                = {};
+	bool                                      amd_shader_info_enabled               = false;
+	PFN_vkGetShaderInfoAMD                    fn_get_shader_info                    = nullptr;
+	uint32_t                           subgroup_size                         = 0;
+	uint32_t                           min_subgroup_size                     = 0;
+	uint32_t                           max_subgroup_size                     = 0;
+	uint32_t                           max_push_descriptors                  = 0;
+	uint32_t                           device_clock_period_ps                = 0;
+	vk::DescriptorSetLayout            image_heap_layout                     = nullptr;
+	vk::DescriptorSetLayout            ray_query_layout                      = nullptr;
+	Common::Mutex                      queue_mutex;
+	uint32_t                           queue_family = static_cast<uint32_t>(-1);
+	vk::Queue                          queue        = nullptr;
+	vk::Queue                          readback_queue  = nullptr;
+	uint32_t                           readback_family = static_cast<uint32_t>(-1);
+
+	[[nodiscard]] const vk::PhysicalDeviceProperties& GetPhysicalDeviceProperties() const {
+		return physical_device_properties;
+	}
+
+	[[nodiscard]] vk::FormatProperties GetFormatProperties(vk::Format format) const {
+		std::scoped_lock lock(m_format_properties_mutex);
+		auto [it, inserted] = m_format_properties.try_emplace(format);
+		if (inserted) {
+			physical_device.getFormatProperties(format, &it->second);
+		}
+		return it->second;
+	}
+
+	[[nodiscard]] bool SamplesFiltered(vk::Format format) const {
+		constexpr vk::FormatFeatureFlags features =
+		    vk::FormatFeatureFlagBits::eSampledImage |
+		    vk::FormatFeatureFlagBits::eSampledImageFilterLinear;
+		return (GetFormatProperties(format).optimalTilingFeatures & features) == features;
+	}
+
+	[[nodiscard]] vk::Result GetImageFormatProperties(vk::Format format, vk::ImageType type,
+	                                                  vk::ImageTiling            tiling,
+	                                                  vk::ImageUsageFlags        usage,
+	                                                  vk::ImageCreateFlags       flags,
+	                                                  vk::ImageFormatProperties* properties) const {
+		using Key = std::tuple<vk::Format, vk::ImageType, vk::ImageTiling, vk::ImageUsageFlags,
+		                       vk::ImageCreateFlags>;
+		std::scoped_lock lock(m_image_format_properties_mutex);
+		auto [it, inserted] =
+		    m_image_format_properties.try_emplace(Key {format, type, tiling, usage, flags});
+		if (inserted) {
+			it->second.first = physical_device.getImageFormatProperties(format, type, tiling, usage,
+			                                                            flags, &it->second.second);
+		}
+		if (properties != nullptr) {
+			*properties = it->second.second;
+		}
+		return it->second.first;
+	}
+
+	[[nodiscard]] bool SupportsComputeWave64() const noexcept {
+		return subgroup_size == 64u || compute_subgroup_size_control_enabled;
+	}
+
+	[[nodiscard]] uint32_t ComputeHostSubgroupSize() const noexcept {
+		return SupportsComputeWave64() ? 64u : subgroup_size;
+	}
+
+	[[nodiscard]] uint32_t MeshHostSubgroupSize(uint32_t wave_size) const noexcept {
+		if (mesh_subgroup_size_control_enabled && wave_size >= min_subgroup_size &&
+		    wave_size <= max_subgroup_size) {
+			return wave_size;
+		}
+		return subgroup_size;
+	}
+
+	[[nodiscard]] uint32_t StageSubgroupSize(vk::ShaderStageFlagBits stage, uint32_t wave_size) const noexcept {
+		if ((subgroup_size_control_stages & stage) && wave_size >= min_subgroup_size &&
+		    wave_size <= max_subgroup_size) {
+			return wave_size;
+		}
+		return 0u;
+	}
+
+	[[nodiscard]] vk::DeviceSize StorageMinAlignment() const {
+		const auto alignment = physical_device_properties.limits.minStorageBufferOffsetAlignment;
+		return alignment != 0 ? alignment : 1;
+	}
+
+	struct DeviceMemoryStatus {
+		uint64_t usage            = 0;
+		uint64_t budget           = 0;
+		uint64_t raw_budget       = 0;
+		uint64_t heap_size        = 0;
+		uint64_t allocation_bytes = 0;
+		uint64_t block_bytes      = 0;
+	};
+
+	[[nodiscard]] bool               CreateAllocator();
+	void                             DestroyAllocator();
+	void                             AdvanceAllocatorFrame(uint32_t frame) const;
+	void                             TrimRecycledImages() const;
+	void                             LogMemoryBudget() const;
+	// Diagnosis: every block and allocation of the allocator, as JSON, into a file (KYTY_VMA_DUMP).
+	void                             DumpAllocations(const char* path) const;
+	[[nodiscard]] bool               CanReportMemoryUsage() const noexcept { return memory_budget_ext_enabled; }
+	[[nodiscard]] DeviceMemoryStatus GetDeviceMemoryStatus() const;
+	[[nodiscard]] uint64_t           GetDeviceMemoryUsage() const;
+	[[nodiscard]] uint64_t           GetTotalMemoryBudget() const;
+
+	struct HeapUsage {
+		uint64_t usage        = 0;
+		uint64_t budget       = 0;
+		uint32_t allocations  = 0;
+		bool     device_local = false;
+	};
+	[[nodiscard]] uint32_t GetHeapUsage(std::span<HeapUsage, VK_MAX_MEMORY_HEAPS> heaps) const;
+	[[nodiscard]] bool     CreateImage(const vk::ImageCreateInfo& info, VulkanImage& image);
+	void                   DeleteImage(VulkanImage& image);
+
+	uint32_t screen_width  = 0;
+	uint32_t screen_height = 0;
+
+private:
+	mutable std::mutex                                 m_format_properties_mutex;
+	mutable std::map<vk::Format, vk::FormatProperties> m_format_properties;
+	mutable std::mutex                                 m_image_format_properties_mutex;
+	mutable std::map<std::tuple<vk::Format, vk::ImageType, vk::ImageTiling, vk::ImageUsageFlags,
+	                            vk::ImageCreateFlags>,
+	                 std::pair<vk::Result, vk::ImageFormatProperties>>
+	    m_image_format_properties;
+};
+
+struct VulkanImageState {
+	vk::PipelineStageFlags2 pl_stage    = vk::PipelineStageFlagBits2::eAllCommands;
+	vk::AccessFlags2        access_mask = vk::AccessFlagBits2::eNone;
+	vk::ImageLayout         layout      = vk::ImageLayout::eUndefined;
+};
+
+struct VulkanImage {
+	VulkanImage() = default;
+	KYTY_CLASS_NO_COPY(VulkanImage);
+
+	vk::Format                    format      = vk::Format::eUndefined;
+	vk::ImageType                 image_type  = vk::ImageType::e2D;
+	vk::Extent3D                  extent      = {1, 1, 1};
+	uint32_t                      layers      = 1;
+	uint32_t                      mip_levels  = 1;
+	uint32_t                      samples     = 1;
+	vk::ImageUsageFlags           usage       = {};
+	vk::ImageCreateFlags          flags       = {};
+	vk::Image                     image       = nullptr;
+	VulkanImageState              state;
+	std::vector<VulkanImageState> subresource_states;
+	VmaAllocation                allocation = nullptr;
+	bool recyclable = false;
+};
+
+
+
+}
+
+#endif
+
+// Saros-Recomp modified this file for the November 30, 2026 Windows performance profiles.
+// Modified for the SAROS Launcher project (CarcosaOrbitx), December 2026.

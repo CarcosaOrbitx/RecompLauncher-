@@ -1,0 +1,8 @@
+{
+  "abi-compile": "",
+  "abi-reference": "[kyty] second view of guest memory at 00007ff7b2a07000: guest range 0x10000 bytes, direct memory after it, 0x10000 bytes in all\r\nABI 2 host=456 api=312 entries=38. Two mismatches refused. All three mock memory callbacks observed. Vulkan loader absent.",
+  "abi-release": "[kyty] second view of guest memory at 00007ff7b2a07000: guest range 0x10000 bytes, direct memory after it, 0x10000 bytes in all\r\nABI 2 host=456 api=312 entries=38. Two mismatches refused. All three mock memory callbacks observed. Vulkan loader absent.",
+  "module-compile": "",
+  "module-link": "",
+  "module-forward": "Two synthetic spans, including legacy replacement length, reached mocked vkCreateShaderModule with identical pointer and byte length. Vulkan loader absent."
+}

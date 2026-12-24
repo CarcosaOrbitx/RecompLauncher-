@@ -1,0 +1,273 @@
+--- a/core/kyty/CMakeLists.txt
++++ b/core/kyty/CMakeLists.txt
+@@ -67,22 +67,7 @@
+     endif()
+ endif()
+ 
+-set(SPIRV-Headers_SOURCE_DIR "${KYTY_THIRD_PARTY_DIR}/SPIRV-Headers")
+-set(SPIRV_SKIP_EXECUTABLES ON)
+-set(SPIRV_SKIP_TESTS ON)
+-set(SPIRV_TOOLS_BUILD_STATIC ON)
+-set(SPIRV_WERROR OFF)
+-add_subdirectory("${KYTY_THIRD_PARTY_DIR}/SPIRV-Tools" "${CMAKE_BINARY_DIR}/3rdparty/SPIRV-Tools" EXCLUDE_FROM_ALL)
+-include("${ANYPS5_SOURCE_DIR}/core/shader/recompiler/PatchSpirvTools.cmake")
+-set(BUILD_EXTERNAL OFF)
+-set(GLSLANG_TESTS OFF)
+-set(GLSLANG_ENABLE_INSTALL OFF)
+-set(ENABLE_GLSLANG_BINARIES ON)
+-set(ENABLE_SPIRV ON)
+-set(ENABLE_SPVREMAPPER OFF)
+-set(ENABLE_OPT ON)
+-set(ALLOW_EXTERNAL_SPIRV_TOOLS OFF)
+-add_subdirectory("${KYTY_THIRD_PARTY_DIR}/glslang" "${CMAKE_BINARY_DIR}/3rdparty/glslang" EXCLUDE_FROM_ALL)
++find_program(KYTY_GLSLANG NAMES glslang glslangValidator REQUIRED)
+ 
+ set(KYTY_FLAGS "-fno-rtti -fno-exceptions -fcolor-diagnostics -finput-charset=UTF-8 -fexec-charset=UTF-8 -g -fno-strict-aliasing -fno-omit-frame-pointer -Wall -fmessage-length=0 -march=x86-64-v3 -ffp-contract=off")
+ if(WIN32)
+@@ -209,11 +194,11 @@
+     add_custom_command(
+         OUTPUT "${header}"
+         COMMAND ${CMAKE_COMMAND} -E make_directory "${KYTY_GENERATED_DIR}/${directory}"
+-        COMMAND "$<TARGET_FILE:glslang-standalone>" -V --target-env vulkan1.3 -Os ${ARGN}
++        COMMAND "${KYTY_GLSLANG}" -V --target-env vulkan1.3 -Os ${ARGN}
+                 "-I${KYTY_SHADER_DIR}" -o "${spv}" "${KYTY_SHADER_DIR}/${source}"
+         COMMAND ${CMAKE_COMMAND} -DINPUT=${spv} -DOUTPUT=${header} -DSYMBOL=${symbol}
+                 -P "${KYTY_DIR}/cmake/embed_spirv.cmake"
+-        DEPENDS "${KYTY_SHADER_DIR}/${source}" ${KYTY_SHADER_INCLUDES} glslang-standalone
++        DEPENDS "${KYTY_SHADER_DIR}/${source}" ${KYTY_SHADER_INCLUDES} "${KYTY_GLSLANG}"
+         VERBATIM
+     )
+     set(KYTY_SHADER_HEADERS ${KYTY_SHADER_HEADERS} "${header}" PARENT_SCOPE)
+@@ -280,7 +265,6 @@
+         "${KYTY_THIRD_PARTY_DIR}/Vulkan-Headers/include"
+         "${KYTY_THIRD_PARTY_DIR}/VulkanMemoryAllocator/include"
+         "${KYTY_THIRD_PARTY_DIR}/SPIRV-Headers/include"
+-        "${KYTY_THIRD_PARTY_DIR}/SPIRV-Tools"
+     PRIVATE
+         "${KYTY_THIRD_PARTY_DIR}/stb"
+         "${KYTY_THIRD_PARTY_DIR}/zstd/lib"
+@@ -289,7 +273,7 @@
+ )
+ target_link_libraries(kyty_gpu
+     PUBLIC fmt::fmt xxhash xbyak::xbyak kyty_magic_enum TracyClient
+-    PRIVATE zarchive libzstd_static SPIRV-Tools-opt SPIRV-Tools-static)
++    PRIVATE zarchive libzstd_static)
+ target_compile_features(kyty_gpu PUBLIC cxx_std_20)
+ target_compile_definitions(kyty_gpu PUBLIC ANYPS5_KYTY=1)
+ 
+@@ -337,7 +321,7 @@
+ 
+ option(KYTY_THIN_LTO "Optimize kyty_gpu across translation units with ThinLTO and pre-link it with lld into one native object" ON)
+ set(KYTY_THIN_LTO_JOBS "0" CACHE STRING "Parallel ThinLTO back-end jobs of the lld pre-link, 0 for lld's default")
+-set(KYTY_BUNDLE_TARGETS kyty_gpu fmt xxhash TracyClient zarchive libzstd_static SPIRV-Tools-opt SPIRV-Tools-static)
++set(KYTY_BUNDLE_TARGETS kyty_gpu fmt xxhash TracyClient zarchive libzstd_static)
+ if(KYTY_THIN_LTO AND WIN32 AND NOT KYTY_DLL)
+     message(FATAL_ERROR "KYTY_THIN_LTO pre-links kyty_gpu with lld -r, which lld cannot do for Windows (COFF) objects: configure AnyPS5 with -DANYPS5_KYTY_THIN_LTO=OFF")
+ endif()
+@@ -373,7 +357,7 @@
+         OUTPUT "${kytyPrelinkArchive}"
+         COMMAND "${CMAKE_CXX_COMPILER}" ${kytyPrelinkFlags} ${kytyPrelinkOptions} -o "${kytyPrelinkObject}"
+                 -Wl,--whole-archive "$<TARGET_FILE:kyty_gpu>" "$<TARGET_FILE:fmt>" "$<TARGET_FILE:xxhash>" "$<TARGET_FILE:TracyClient>" -Wl,--no-whole-archive
+-                "$<TARGET_FILE:zarchive>" "$<TARGET_FILE:libzstd_static>" "$<TARGET_FILE:SPIRV-Tools-opt>" "$<TARGET_FILE:SPIRV-Tools-static>"
++                "$<TARGET_FILE:zarchive>" "$<TARGET_FILE:libzstd_static>"
+         COMMAND "${CMAKE_COMMAND}" -E rm -f "${kytyPrelinkArchive}"
+         COMMAND "${CMAKE_AR}" qcD "${kytyPrelinkArchive}" "${kytyPrelinkObject}"
+         COMMAND "${CMAKE_RANLIB}" -D "${kytyPrelinkArchive}"
+@@ -408,7 +392,7 @@
+     if(KYTY_DLL_PGO STREQUAL "GEN")
+         target_compile_definitions(kyty_gpu_dll PRIVATE KYTY_PGO_GENERATE=1 "KYTY_PGO_DEFAULT_DIR=\"${kytyPgoDir}\"")
+     endif()
+-    target_link_libraries(kyty_gpu_dll PRIVATE kyty_gpu zarchive libzstd_static SPIRV-Tools-opt SPIRV-Tools-static psapi dbghelp ws2_32 synchronization secur32)
++    target_link_libraries(kyty_gpu_dll PRIVATE kyty_gpu zarchive libzstd_static psapi dbghelp ws2_32 synchronization secur32)
+     target_link_options(kyty_gpu_dll PRIVATE -static "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/kyty_gpu.map")
+     if(NOT kytyPgoCompileOptions STREQUAL "")
+         target_compile_options(kyty_gpu_dll PRIVATE ${kytyPgoCompileOptions})
+--- a/core/kyty/cmake/KytyBackend.cmake
++++ b/core/kyty/cmake/KytyBackend.cmake
+@@ -71,8 +71,6 @@
+         "${ANYPS5_KYTY_BINARY_DIR}/3rdparty/xxHash/libxxhash.a"
+         "${ANYPS5_KYTY_BINARY_DIR}/3rdparty/tracy/libTracyClient.a"
+         "${ANYPS5_KYTY_BINARY_DIR}/3rdparty/zstd/lib/libzstd.a"
+-        "${ANYPS5_KYTY_BINARY_DIR}/3rdparty/SPIRV-Tools/source/opt/libSPIRV-Tools-opt.a"
+-        "${ANYPS5_KYTY_BINARY_DIR}/3rdparty/SPIRV-Tools/source/libSPIRV-Tools.a"
+     )
+ endif()
+ ExternalProject_Add(kyty_gpu
+--- a/core/kyty/common/smallVector.h
++++ b/core/kyty/common/smallVector.h
+@@ -17,6 +17,9 @@
+ public:
+ 	using size_type      = SizeType;
+ 	using const_iterator = const T*;
++	[[nodiscard]] bool empty() const noexcept { return m_size == 0; }
++	[[nodiscard]] T* data() noexcept { return m_data; }
++	[[nodiscard]] T& back() noexcept { return m_data[m_size - 1]; }
+ 
+ 	SmallVector() noexcept                     = default;
+ 	SmallVector(const SmallVector&)            = delete;
+--- a/core/kyty/graphics/host_gpu/memoryTracker.h
++++ b/core/kyty/graphics/host_gpu/memoryTracker.h
+@@ -7,7 +7,7 @@
+ #include "graphics/host_gpu/rangeSet.h"
+ #include "graphics/host_gpu/regionManager.h"
+ 
+-#include "source/util/small_vector.h"
++#include "common/smallVector.h"
+ #include <algorithm>
+ #include <atomic>
+ #include <memory>
+@@ -167,17 +167,18 @@
+ 	void ForEachCpuDirtySpan(uint64_t vaddr, uint64_t size, uint64_t max_gap, Func&& func) {
+ 		ValidateRange(vaddr, size);
+ 		const auto                                  end = vaddr + size;
+-		spvtools::utils::SmallVector<std::pair<uint64_t, uint64_t>, 8> spans;
++		struct DirtySpan { uint64_t begin; uint64_t end; };
++		Common::SmallVector<DirtySpan, 8> spans;
+ 		const auto add = [&](uint64_t begin, uint64_t finish) {
+ 			begin  = std::max(begin, vaddr);
+ 			finish = std::min(finish, end);
+ 			if (begin >= finish) {
+ 				return;
+ 			}
+-			if (!spans.empty() && begin <= spans[spans.size() - 1].second + max_gap) {
+-				spans[spans.size() - 1].second = finish;
++			if (!spans.empty() && begin <= spans.back().end + max_gap) {
++				spans.back().end = finish;
+ 			} else {
+-				spans.emplace_back(begin, finish);
++				spans.push_back({begin, finish});
+ 			}
+ 		};
+ 		for (uint64_t index = vaddr / TRACKER_REGION_SIZE; index * TRACKER_REGION_SIZE < end;
+--- a/core/kyty/graphics/host_gpu/renderer/cache/bufferCache.cpp
++++ b/core/kyty/graphics/host_gpu/renderer/cache/bufferCache.cpp
+@@ -1488,14 +1488,14 @@
+ 		}
+ 		return false;
+ 	}
+-	spvtools::utils::SmallVector<vk::BufferCopy, 8> copies;
++	Common::SmallVector<vk::BufferCopy, 8> copies;
+ 	uint64_t                    total_size = 0;
+ 	vk::Buffer                  source;
+ 	const MemoryTracker::UploadScope upload_scope;
+ 	m_memory_tracker.ForEachUploadRange(
+ 	    vaddr, size, is_written,
+ 	    [&](uint64_t address, uint64_t bytes) noexcept {
+-		    copies.emplace_back(total_size, buffer.Offset(address), bytes);
++		    copies.push_back(vk::BufferCopy{total_size, buffer.Offset(address), bytes});
+ 		    total_size += bytes;
+ 		    NoteUpload(address, bytes);
+ 	    },
+--- a/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp
++++ b/core/kyty/graphics/host_gpu/renderer/pipeline/pipelineCache.cpp
+@@ -54,7 +54,7 @@
+ #include <optional>
+ #include <ranges>
+ #include <span>
+-#include <spirv-tools/libspirv.hpp>
++#include "ExternalShaderValidation.h"
+ #include <string_view>
+ #include <utility>
+ #include <vector>
+@@ -449,30 +449,10 @@
+ 	if (!Config::ShaderValidationEnabled()) {
+ 		return;
+ 	}
+-	spvtools::SpirvTools tools(SPV_ENV_VULKAN_1_3);
+-	std::string          messages;
+-	tools.SetMessageConsumer([&messages](spv_message_level_t, const char*,
+-	                                     const spv_position_t& position, const char* message) {
+-		messages += fmt::format("{}: {} ({}) {}\n", static_cast<int>(position.line),
+-		                        static_cast<int>(position.column), static_cast<int>(position.index),
+-		                        message);
+-	});
+-	spvtools::ValidatorOptions validator_options;
+-	validator_options.SetAllowOffsetTextureOperand(maintenance8_enabled);
+-	if (tools.Validate(spirv.data(), spirv.size(), validator_options)) {
+-		return;
+-	}
+-	spvtools::SpirvTools disassembler(SPV_ENV_VULKAN_1_2);
+-	std::string          text;
+-	disassembler.Disassemble(spirv, &text,
+-	                         static_cast<uint32_t>(SPV_BINARY_TO_TEXT_OPTION_NO_HEADER) |
+-	                             static_cast<uint32_t>(SPV_BINARY_TO_TEXT_OPTION_FRIENDLY_NAMES) |
+-	                             static_cast<uint32_t>(SPV_BINARY_TO_TEXT_OPTION_COMMENT) |
+-	                             static_cast<uint32_t>(SPV_BINARY_TO_TEXT_OPTION_INDENT) |
+-	                             static_cast<uint32_t>(SPV_BINARY_TO_TEXT_OPTION_COLOR));
+-	LOGF("%s\n", text.c_str());
+-	EXIT("ShaderRecompiler %s SPIR-V validation failed hash=0x%016" PRIx64 ":\n%s", stage,
+-	     shader_hash, messages.c_str());
++	const auto status = ExternalShaderValidation::Validate(spirv, maintenance8_enabled);
++    if (status != 0) {
++        EXIT("ShaderRecompiler %s SPIR-V validation failed hash=0x%016" PRIx64 " (external validator status %d)", stage, shader_hash, status);
++    }
+ }
+ 
+ vk::Format NarrowInputFormat(vk::Format format, uint32_t used_components) {
+--- /dev/null
++++ b/core/kyty/graphics/host_gpu/renderer/pipeline/ExternalShaderValidation.h
+@@ -0,0 +1,64 @@
++#pragma once
++#include <windows.h>
++#include <atomic>
++#include <cstdio>
++#include <cstdlib>
++#include <filesystem>
++#include <fstream>
++#include <span>
++#include <string>
++#include <cstdint>
++
++namespace ExternalShaderValidation {
++namespace fs = std::filesystem;
++
++inline int Run(const fs::path& program, const std::wstring& options, const fs::path& input) {
++    if (!program.is_absolute()) return -1;
++    std::wstring line = L"\"" + program.wstring() + L"\" " + options + L" \"" + input.wstring() + L"\"";
++    STARTUPINFOW startup{};
++    startup.cb = sizeof(startup);
++    PROCESS_INFORMATION child{};
++    if (!CreateProcessW(program.c_str(), line.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup, &child)) return -2;
++    CloseHandle(child.hThread);
++    DWORD code = 0;
++    const bool ok = WaitForSingleObject(child.hProcess, INFINITE) == WAIT_OBJECT_0 &&
++                    GetExitCodeProcess(child.hProcess, &code);
++    CloseHandle(child.hProcess);
++    return ok ? static_cast<int>(code) : -3;
++}
++
++inline int Validate(std::span<const uint32_t> words, bool maintenance8) {
++    fs::path tool;
++    if (const auto* custom = _wgetenv(L"KYTY_SPIRV_VAL")) tool = custom;
++    else if (const auto* sdk = _wgetenv(L"VULKAN_SDK")) tool = fs::path(sdk) / L"Bin" / L"spirv-val.exe";
++    if (!tool.is_absolute()) {
++        std::fputs("Shader validation requires KYTY_SPIRV_VAL or VULKAN_SDK with an absolute path.\n", stderr);
++        return -4;
++    }
++    std::error_code ec;
++    const auto temp = fs::temp_directory_path(ec);
++    if (ec) return -5;
++    static std::atomic<uint64_t> count{0};
++    fs::path dir;
++    for (unsigned attempt = 0; attempt != 32; ++attempt) {
++        dir = temp / (L"kyty-validate-" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(count.fetch_add(1, std::memory_order_relaxed)));
++        if (fs::create_directory(dir, ec)) break;
++        if (ec || attempt == 31) return -6;
++    }
++    const auto input = dir / L"module.spv";
++    int status = -7;
++    {
++        std::ofstream stream(input, std::ios::binary);
++        stream.write(reinterpret_cast<const char*>(words.data()), static_cast<std::streamsize>(words.size_bytes()));
++        stream.close();
++        if (stream) {
++            status = Run(tool, maintenance8 ? L"--target-env vulkan1.3 --allow-offset-texture-operand" : L"--target-env vulkan1.3", input);
++            const auto dis = tool.parent_path() / L"spirv-dis.exe";
++            if (status > 0 && fs::is_regular_file(dis, ec)) Run(dis, L"--no-header --comment", input);
++        }
++    }
++    fs::remove(input, ec);
++    fs::remove(dir, ec);
++    return status;
++}
++}

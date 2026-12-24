@@ -1,0 +1,571 @@
+{
+  "reference_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba",
+  "rebuild_sha256": "1b29865a4a2488d31c0fafb2f824f2917db410bf9dab9076f1853e10265e90fe",
+  "sizes_equal": true,
+  "sections": [
+    {
+      "name": ".text",
+      "reference_sha256": "75b943b03c93ed7d3ef2ff5b22ac6269b3dbd076fb044a47da1b91a79c9fda40",
+      "rebuild_sha256": "2cf7a6dae868d84ec5a094e0abc738da3ef6d507327ef0466d3f011c3398225f",
+      "different_bytes": 64
+    },
+    {
+      "name": ".rdata",
+      "reference_sha256": "f183ab7cfea00669f0f4bdc22ca5748ee280aa5808ad7b5d368f20d305b26c1d",
+      "rebuild_sha256": "f183ab7cfea00669f0f4bdc22ca5748ee280aa5808ad7b5d368f20d305b26c1d",
+      "different_bytes": 0
+    },
+    {
+      "name": ".data",
+      "reference_sha256": "a941e5b95118e9b7b374fc8bc316a2ae044932174ab5071c08b0a7978a2dc4c7",
+      "rebuild_sha256": "a941e5b95118e9b7b374fc8bc316a2ae044932174ab5071c08b0a7978a2dc4c7",
+      "different_bytes": 0
+    },
+    {
+      "name": ".pdata",
+      "reference_sha256": "3f8fe9b99bbe3c29bad4e93a4ffd24e9a50c36bb615096a51b1d3f1b0d1a2693",
+      "rebuild_sha256": "3f8fe9b99bbe3c29bad4e93a4ffd24e9a50c36bb615096a51b1d3f1b0d1a2693",
+      "different_bytes": 0
+    },
+    {
+      "name": ".tls",
+      "reference_sha256": "db9705083dab8c1926be2775c7bc50be57e876b9bf8968b6e5dab4287d8606da",
+      "rebuild_sha256": "db9705083dab8c1926be2775c7bc50be57e876b9bf8968b6e5dab4287d8606da",
+      "different_bytes": 0
+    },
+    {
+      "name": ".reloc",
+      "reference_sha256": "a5fcaa589392b7bf66e116ef98323d65b66cfaf47b95566a2b1f113a0715b9ca",
+      "rebuild_sha256": "a5fcaa589392b7bf66e116ef98323d65b66cfaf47b95566a2b1f113a0715b9ca",
+      "different_bytes": 0
+    }
+  ],
+  "tls_guard_offsets": [
+    {
+      "memoryTracker.cpp.obj": 136034,
+      "programLock.cpp.obj": 136035,
+      "pipelineCache.cpp.obj": 136036
+    },
+    {
+      "programLock.cpp.obj": 136034,
+      "pipelineCache.cpp.obj": 136035,
+      "memoryTracker.cpp.obj": 136036
+    }
+  ],
+  "confirmed_instructions": [
+    {
+      "rva": "0x178eca",
+      "function_start": "0x178de0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1790a4",
+      "function_start": "0x178de0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x184920",
+      "function_start": "0x184750",
+      "opcode": "cmp",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x184a2c",
+      "function_start": "0x184750",
+      "opcode": "mov",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x190347",
+      "function_start": "0x18dfc0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x190906",
+      "function_start": "0x18dfc0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x190e8e",
+      "function_start": "0x18dfc0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x191c60",
+      "function_start": "0x18dfc0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19205b",
+      "function_start": "0x192030",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1920bc",
+      "function_start": "0x192030",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x192142",
+      "function_start": "0x192030",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x192182",
+      "function_start": "0x192030",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1921f0",
+      "function_start": "0x192030",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x192255",
+      "function_start": "0x192030",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x199a0b",
+      "function_start": "0x1999c0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19a04f",
+      "function_start": "0x1999c0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19a85f",
+      "function_start": "0x19a840",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19a8a1",
+      "function_start": "0x19a840",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19aa5b",
+      "function_start": "0x19aa30",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19abd6",
+      "function_start": "0x19aa30",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19b0a9",
+      "function_start": "0x19ac30",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x19b6c8",
+      "function_start": "0x19ac30",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b18ee",
+      "function_start": "0x1b18c0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b1adb",
+      "function_start": "0x1b18c0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b28c2",
+      "function_start": "0x1b28a0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2906",
+      "function_start": "0x1b28a0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b292a",
+      "function_start": "0x1b28a0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2a82",
+      "function_start": "0x1b28a0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2c1f",
+      "function_start": "0x1b2ae0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2c4b",
+      "function_start": "0x1b2ae0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2c80",
+      "function_start": "0x1b2ae0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1b2d7b",
+      "function_start": "0x1b2ae0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbd6a",
+      "function_start": "0x1db890",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbdb0",
+      "function_start": "0x1db890",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbe02",
+      "function_start": "0x1db890",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbe43",
+      "function_start": "0x1db890",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbedc",
+      "function_start": "0x1db890",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1dbf4f",
+      "function_start": "0x1db890",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1e07c1",
+      "function_start": "0x1dfaf0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1e0ad2",
+      "function_start": "0x1dfaf0",
+      "opcode": "cmp",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1e1322",
+      "function_start": "0x1dfaf0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x1e13bf",
+      "function_start": "0x1dfaf0",
+      "opcode": "mov",
+      "owner": "pipelineCache.cpp.obj",
+      "reference_tls_offset": "0x21364",
+      "rebuild_tls_offset": "0x21363"
+    },
+    {
+      "rva": "0x24ad12",
+      "function_start": "0x248450",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x24ad9a",
+      "function_start": "0x248450",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x24b036",
+      "function_start": "0x248450",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x24b06f",
+      "function_start": "0x248450",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x25b1a2",
+      "function_start": "0x2576a0",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x25b238",
+      "function_start": "0x2576a0",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x25b327",
+      "function_start": "0x2576a0",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x25b363",
+      "function_start": "0x2576a0",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x274d8d",
+      "function_start": "0x274ce0",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x274e00",
+      "function_start": "0x274ce0",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x275fdb",
+      "function_start": "0x275f70",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x276823",
+      "function_start": "0x275f70",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x2c52a7",
+      "function_start": "0x2c5290",
+      "opcode": "cmp",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x2c52c5",
+      "function_start": "0x2c5290",
+      "opcode": "mov",
+      "owner": "memoryTracker.cpp.obj",
+      "reference_tls_offset": "0x21362",
+      "rebuild_tls_offset": "0x21364"
+    },
+    {
+      "rva": "0x327dae",
+      "function_start": "0x327d90",
+      "opcode": "cmp",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x327e0e",
+      "function_start": "0x327d90",
+      "opcode": "mov",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x32865f",
+      "function_start": "0x328590",
+      "opcode": "cmp",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x3286be",
+      "function_start": "0x328590",
+      "opcode": "cmp",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x3286e4",
+      "function_start": "0x328590",
+      "opcode": "mov",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x32871d",
+      "function_start": "0x328590",
+      "opcode": "mov",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x328772",
+      "function_start": "0x328590",
+      "opcode": "cmp",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    },
+    {
+      "rva": "0x3287a4",
+      "function_start": "0x328590",
+      "opcode": "mov",
+      "owner": "programLock.cpp.obj",
+      "reference_tls_offset": "0x21363",
+      "rebuild_tls_offset": "0x21362"
+    }
+  ],
+  "identical": false,
+  "normalized_in_memory_sha256": "74e317db63a28e20ad3ed38a03ee510c5f363bba28dc7fd48cca2772f836e0ba"
+}

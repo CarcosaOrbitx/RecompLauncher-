@@ -1,0 +1,1528 @@
+#include "common/writeJournal.h"
+#include "common/releaseLabelHistory.h"
+#include "kernel/memory.h"
+
+#include "common/assert.h"
+#include "common/hackNotice.h"
+
+#include "MemoryShim.hpp"
+#include "prx/libc/include/GuestArena.hpp"
+#ifdef _WIN32
+#include "prx/libc/include/RedZoneGate.hpp"
+#endif
+#include "prx/libkernel/DirectMemory/DirectMemory.hpp"
+#include "prx/libkernel/Pthread/include/Pthread.hpp"
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cerrno>
+#include <chrono>
+#include <cinttypes>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <mutex>
+#include <optional>
+#include <set>
+#include <shared_mutex>
+#include <string_view>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <sys/mman.h>
+#include <sys/uio.h>
+#include <unistd.h>
+#endif
+
+namespace Libs::LibKernel::Memory {
+
+namespace {
+
+#ifdef _WIN32
+constexpr int PROT_NONE = 0;
+constexpr int PROT_READ = 1;
+constexpr int PROT_WRITE = 2;
+constexpr int PROT_EXEC = 4;
+#endif
+
+constexpr uint64_t PageBits = 14;
+constexpr uint64_t PageSize = uint64_t {1} << PageBits;
+constexpr uint64_t PageMask = PageSize - 1u;
+constexpr uint64_t BucketPages = uint64_t {1} << 16u;
+constexpr uint64_t BucketCount = ((kExtendedMemoryBase + kExtendedMemorySize) >> PageBits) / BucketPages;
+constexpr uint32_t PrivateEntry = ~uint32_t {0};
+constexpr uint64_t HostPageSize = 0x1000;
+constexpr uint64_t HostPageMask = HostPageSize - 1u;
+constexpr size_t ProbeBatch = 512;
+#ifndef _WIN32
+constexpr uint64_t SeekMinBytes = uint64_t {64} << 10u;
+constexpr uint64_t SeekFirstChunk = uint64_t {64} << 10u;
+constexpr uint64_t SeekLastChunk = uint64_t {1} << 20u;
+#endif
+
+#if defined(__linux__)
+template <class Mutex>
+class GuestDeliveryLock {
+public:
+	explicit GuestDeliveryLock(Mutex& mutex) : m_lock(mutex) {}
+	GuestDeliveryLock(const GuestDeliveryLock&) = delete;
+	GuestDeliveryLock& operator=(const GuestDeliveryLock&) = delete;
+
+private:
+	struct Hold {
+		Hold() { GuestDeliveryHold_nid_no_patch(); }
+		~Hold() { GuestDeliveryRelease_nid_no_patch(); }
+		Hold(const Hold&) = delete;
+		Hold& operator=(const Hold&) = delete;
+	};
+
+	Hold m_hold;
+	std::lock_guard<Mutex> m_lock;
+};
+#else
+template <class Mutex>
+class GuestDeliveryLock {
+public:
+	explicit GuestDeliveryLock(Mutex& mutex) : m_lock(mutex) {}
+	GuestDeliveryLock(const GuestDeliveryLock&) = delete;
+	GuestDeliveryLock& operator=(const GuestDeliveryLock&) = delete;
+
+private:
+	std::lock_guard<Mutex> m_lock;
+};
+#endif
+
+bool GroupLookupEnabled() {
+	static const bool enabled = [] {
+		const char* value = std::getenv("KYTY_PAGE_GROUP_LOOKUP");
+		const bool on = value != nullptr && std::string_view(value) == "1";
+		if (on) std::fprintf(stderr, "[kyty] registered page group lookup enabled\n");
+		return on;
+	}();
+	return enabled;
+}
+
+class PageTable {
+	static constexpr uint64_t GroupPages = 64;
+	static constexpr uint8_t Reported = 1;
+	static constexpr uint8_t Direct = 3;
+	struct Bucket {
+		std::atomic<uint32_t> entries[BucketPages] {};
+		std::atomic<uint8_t> coverage[BucketPages / GroupPages] {};
+	};
+public:
+	[[nodiscard]] uint32_t Load(uint64_t page) const {
+		if (page / BucketPages >= BucketCount) return 0;
+		const auto* entries = m_buckets[page / BucketPages].load(std::memory_order_acquire);
+		return entries != nullptr ? entries->entries[page % BucketPages].load(std::memory_order_relaxed) : 0;
+	}
+
+	// Return the first page requiring an OS probe (or lacking direct backing).
+	// A mixed group always falls back to the individual entries.
+	[[nodiscard]] uint64_t EndOfReportedRun(uint64_t page, uint64_t limit, bool require_direct) const {
+		const uint8_t required = require_direct ? Direct : Reported;
+		while (page < limit && page / BucketPages < BucketCount) {
+			const auto* bucket = m_buckets[page / BucketPages].load(std::memory_order_acquire);
+			if (bucket == nullptr) break;
+			const auto group_end = std::min(limit, (page | (GroupPages - 1)) + 1);
+			const auto mask = bucket->coverage[(page % BucketPages) / GroupPages].load(std::memory_order_acquire);
+			if ((mask & required) == required) {
+				page = group_end;
+				continue;
+			}
+			while (page < group_end) {
+				const auto entry = bucket->entries[page % BucketPages].load(std::memory_order_relaxed);
+				if (entry == 0 || (require_direct && entry == PrivateEntry)) return page;
+				++page;
+			}
+		}
+		return page;
+	}
+
+	[[nodiscard]] uint32_t LoadBacking(uint64_t page) const {
+		const auto entry = Load(page);
+		return entry == PrivateEntry ? 0 : entry;
+	}
+
+	void CountRegisteredAliases(const std::array<uint64_t, 3>& addresses, BackingAliasSnapshot& out) const {
+		std::array<uint32_t, 3> keys{};
+		for (size_t i = 0; i < keys.size(); ++i) {
+			const auto va = addresses[i];
+			const uint64_t bytes = i == 2 ? 8 : 4;
+			if (va && !(va & 3) && (va & PageMask) <= PageSize - bytes)
+				keys[i] = LoadBacking(va >> PageBits);
+		}
+		for (size_t b = 0; b < m_buckets.size(); ++b) {
+			const auto* bucket = m_buckets[b].load(std::memory_order_acquire);
+			if (!bucket) continue;
+			for (size_t p = 0; p < BucketPages; ++p) {
+				const auto key = bucket->entries[p].load(std::memory_order_relaxed);
+				if (!key || key == PrivateEntry) continue;
+				for (size_t i = 0; i < keys.size(); ++i) {
+					if (key != keys[i]) continue;
+					const uint64_t va = ((b * BucketPages + p) << PageBits) | (addresses[i] & PageMask);
+					if (va != addresses[i] && !out.first_alternate[i]) out.first_alternate[i] = va;
+					++out.counts[i];
+				}
+			}
+		}
+	}
+
+	void Store(uint64_t vaddr, uint64_t size, uint32_t first, bool step) {
+		const auto end = vaddr + size;
+		auto entry = first;
+		for (auto page = vaddr >> PageBits; page < end >> PageBits;) {
+			auto& bucket = m_buckets[page / BucketPages];
+			auto* entries = bucket.load(std::memory_order_acquire);
+			if (entries == nullptr) {
+				if (first == 0) {
+					page = (page / BucketPages + 1u) * BucketPages;
+					continue;
+				}
+				auto* created = new Bucket {};
+				if (bucket.compare_exchange_strong(entries, created, std::memory_order_acq_rel)) {
+					entries = created;
+				} else {
+					delete created;
+				}
+			}
+			const auto group_begin = page & ~(GroupPages - 1);
+			const auto stop = std::min(end >> PageBits, group_begin + GroupPages);
+			auto& coverage = entries->coverage[(group_begin % BucketPages) / GroupPages];
+			const bool summarize = GroupLookupEnabled();
+			// OnViewChange serializes writers. Withdraw the old guarantee before
+			// changing entries, and publish the replacement only after the writes.
+			if (summarize) coverage.exchange(0, std::memory_order_acq_rel);
+			const bool whole_group = page == group_begin && stop == group_begin + GroupPages;
+			for (; page < stop; ++page) {
+				entries->entries[page % BucketPages].store(entry, std::memory_order_relaxed);
+				if (step) ++entry;
+			}
+			if (summarize && first != 0) {
+				uint8_t mask = first == PrivateEntry ? Reported : Direct;
+				if (!whole_group) {
+					for (auto i = group_begin; i < group_begin + GroupPages && mask != 0; ++i) {
+						const auto value = entries->entries[i % BucketPages].load(std::memory_order_relaxed);
+						mask &= value == 0 ? 0 : (value == PrivateEntry ? Reported : Direct);
+					}
+				}
+				coverage.store(mask, std::memory_order_release);
+			}
+		}
+	}
+
+	[[nodiscard]] bool AnyMapped(uint64_t vaddr, uint64_t size) const {
+		for (auto page = vaddr >> PageBits; page < (vaddr + size + PageMask) >> PageBits; ++page) {
+			if (page / BucketPages >= BucketCount) return false;
+			if (m_buckets[page / BucketPages].load(std::memory_order_acquire) == nullptr) {
+				page = (page / BucketPages + 1u) * BucketPages - 1u;
+				continue;
+			}
+			if (Load(page) != 0) return true;
+		}
+		return false;
+	}
+
+	void StoreExecutable(uint64_t start, uint64_t end, bool executable) {
+		for (auto host = start & ~HostPageMask; host < end; host += HostPageSize) {
+			const auto page = host >> PageBits;
+			if (page / BucketPages >= BucketCount) return;
+			auto& bucket = m_exec[page / BucketPages];
+			auto* bits = bucket.load(std::memory_order_acquire);
+			if (bits == nullptr) {
+				if (!executable) {
+					host = (((page / BucketPages + 1u) * BucketPages) << PageBits) - HostPageSize;
+					continue;
+				}
+				auto* created = new std::atomic<uint8_t>[BucketPages] {};
+				if (bucket.compare_exchange_strong(bits, created, std::memory_order_acq_rel)) {
+					bits = created;
+				} else {
+					delete[] created;
+				}
+			}
+			const auto bit = static_cast<uint8_t>(1u << ((host >> 12u) & 3u));
+			if (executable) {
+				bits[page % BucketPages].fetch_or(bit, std::memory_order_relaxed);
+			} else {
+				bits[page % BucketPages].fetch_and(static_cast<uint8_t>(~bit), std::memory_order_relaxed);
+			}
+		}
+	}
+
+	[[nodiscard]] bool Executable(uint64_t vaddr) const {
+		const auto page = vaddr >> PageBits;
+		if (page / BucketPages >= BucketCount) return false;
+		const auto* bits = m_exec[page / BucketPages].load(std::memory_order_acquire);
+		return bits != nullptr && (bits[page % BucketPages].load(std::memory_order_relaxed) & (1u << ((vaddr >> 12u) & 3u))) != 0;
+	}
+
+	[[nodiscard]] uint8_t Probed(uint64_t host) const {
+		const auto page = host >> PageBits;
+		if (page / BucketPages >= BucketCount) return ProbeUnknown;
+		const auto* bits = m_probe[page / BucketPages].load(std::memory_order_acquire);
+		if (bits == nullptr) return ProbeUnknown;
+		return static_cast<uint8_t>((bits[page % BucketPages].load(std::memory_order_acquire) >> ProbeShift(host)) & ProbeMask);
+	}
+
+	void StoreProbe(uint64_t host, bool readable) {
+		const auto page = host >> PageBits;
+		if (page / BucketPages >= BucketCount) return;
+		auto& bucket = m_probe[page / BucketPages];
+		auto* bits = bucket.load(std::memory_order_acquire);
+		if (bits == nullptr) {
+			auto* created = new std::atomic<uint8_t>[BucketPages] {};
+			if (bucket.compare_exchange_strong(bits, created, std::memory_order_acq_rel)) {
+				bits = created;
+			} else {
+				delete[] created;
+			}
+		}
+		const auto shift = ProbeShift(host);
+		const auto value = static_cast<uint8_t>((readable ? ProbeReadable : ProbeUnreadable) << shift);
+		auto& slot = bits[page % BucketPages];
+		auto current = slot.load(std::memory_order_relaxed);
+		while (!slot.compare_exchange_weak(current, static_cast<uint8_t>((current & ~(ProbeMask << shift)) | value), std::memory_order_acq_rel)) {}
+	}
+
+	void ClearProbes(uint64_t start, uint64_t end) {
+		for (auto host = start & ~HostPageMask; host < end; host += HostPageSize) {
+			const auto page = host >> PageBits;
+			if (page / BucketPages >= BucketCount) return;
+			auto* bits = m_probe[page / BucketPages].load(std::memory_order_acquire);
+			if (bits == nullptr) {
+				host = (((page / BucketPages + 1u) * BucketPages) << PageBits) - HostPageSize;
+				continue;
+			}
+			if ((host & PageMask) == 0 && end - host >= PageSize) {
+				bits[page % BucketPages].store(0, std::memory_order_release);
+				host += PageSize - HostPageSize;
+				continue;
+			}
+			bits[page % BucketPages].fetch_and(static_cast<uint8_t>(~(ProbeMask << ProbeShift(host))), std::memory_order_acq_rel);
+		}
+	}
+
+	static constexpr uint8_t ProbeUnknown = 0;
+	static constexpr uint8_t ProbeUnreadable = 1;
+	static constexpr uint8_t ProbeReadable = 3;
+
+	template <typename Run>
+	void ForEachMappedRun(Run&& run) const {
+		uint64_t start = 0;
+		bool open = false;
+		for (uint64_t bucket = 0; bucket < BucketCount; ++bucket) {
+			const auto* entries = m_buckets[bucket].load(std::memory_order_acquire);
+			for (uint64_t index = 0; index < BucketPages; ++index) {
+				const bool mapped = entries != nullptr && entries->entries[index].load(std::memory_order_relaxed) != 0;
+				const auto address = (bucket * BucketPages + index) << PageBits;
+				if (mapped && !open) {
+					start = address;
+					open = true;
+				} else if (!mapped && open) {
+					run(start, address - start);
+					open = false;
+				}
+				if (entries == nullptr && !open) break;
+			}
+		}
+		if (open) run(start, (BucketCount * BucketPages << PageBits) - start);
+	}
+
+private:
+	static constexpr uint8_t ProbeMask = 3;
+
+	[[nodiscard]] static unsigned ProbeShift(uint64_t host) {
+		return static_cast<unsigned>(((host >> 12u) & 3u) * 2u);
+	}
+
+	std::array<std::atomic<Bucket*>, BucketCount> m_buckets {};
+	std::array<std::atomic<std::atomic<uint8_t>*>, BucketCount> m_exec {};
+	std::array<std::atomic<std::atomic<uint8_t>*>, BucketCount> m_probe {};
+};
+
+struct ViewState {
+	uint8_t* base = nullptr;
+	uint64_t guest_bytes = 0;
+	uint64_t view_bytes = 0;
+	uint64_t arena_start = 0;
+	uint64_t arena_end = 0;
+#ifndef _WIN32
+	pid_t pid = 0;
+	int guest_file = -1;
+	int direct_file = -1;
+#endif
+	std::atomic<bool> enabled {false};
+};
+
+PageTable& Pages() {
+	static auto* pages = new PageTable;
+	return *pages;
+}
+
+ViewState& State() {
+	static auto* state = new ViewState;
+	return *state;
+}
+
+std::atomic<uint64_t> g_probe_epoch {0};
+std::atomic<uint64_t> g_probe_calls {0};
+std::atomic<bool> g_any_probe {false};
+
+void ForgetProbes(uint64_t start, uint64_t size) {
+	g_probe_epoch.fetch_add(1, std::memory_order_seq_cst);
+	if (g_any_probe.load(std::memory_order_seq_cst)) Pages().ClearProbes(start, start + size);
+}
+
+std::atomic<uint64_t> g_backing_epoch {0};
+constexpr uint64_t BackingChangeHistory = 4096;
+std::mutex g_backing_changes_mutex;
+std::array<std::pair<uint64_t, uint64_t>, BackingChangeHistory> g_backing_changes {};
+
+void BumpBackingEpoch(uint64_t start, uint64_t size) noexcept {
+	GuestDeliveryLock lock(g_backing_changes_mutex);
+	const auto epoch = g_backing_epoch.load(std::memory_order_relaxed) + 1;
+	g_backing_changes[epoch % BackingChangeHistory] = {start, size};
+	g_backing_epoch.store(epoch, std::memory_order_release);
+}
+
+bool FirstClamp(uint64_t vaddr, uint64_t size, uint64_t clamped) {
+	static std::mutex mutex;
+	static std::set<std::tuple<uint64_t, uint64_t, uint64_t>> reported;
+	GuestDeliveryLock lock(mutex);
+	return reported.emplace(vaddr, size, clamped).second;
+}
+
+#ifndef _WIN32
+constexpr uint64_t HostPage = 0x1000;
+
+struct HostRange {
+	uint64_t first = 0;
+	uint64_t end = 0;
+};
+
+HostRange HostPages(uint64_t address, uint64_t bytes) {
+	return {address & ~(HostPage - 1u), (address + bytes + HostPage - 1u) & ~(HostPage - 1u)};
+}
+
+struct HostWriteHold {
+	HostRange pages;
+	bool overridden = false;
+};
+
+std::mutex g_host_write_holds_mutex;
+std::vector<HostWriteHold> g_host_write_holds;
+
+enum class PageKeep : uint8_t { Writable, Untouched };
+
+struct KeptRange {
+	HostRange pages;
+	PageKeep keep = PageKeep::Writable;
+};
+
+#if defined(__linux__)
+void KeepThreadStack(void* context, std::uintptr_t first, std::uintptr_t end) {
+	static_cast<std::vector<KeptRange>*>(context)->push_back({HostPages(first, end - first), PageKeep::Untouched});
+}
+#endif
+
+bool ProtectHostPages(uint64_t start, uint64_t stop, int protection, const std::vector<KeptRange>& kept) {
+	if (kept.empty()) return ::mprotect(reinterpret_cast<void*>(start), stop - start, protection) == 0;
+	std::vector<uint64_t> bounds {start, stop};
+	for (const auto& range : kept) {
+		if (range.pages.first > start && range.pages.first < stop) bounds.push_back(range.pages.first);
+		if (range.pages.end > start && range.pages.end < stop) bounds.push_back(range.pages.end);
+	}
+	std::sort(bounds.begin(), bounds.end());
+	bounds.erase(std::unique(bounds.begin(), bounds.end()), bounds.end());
+	const auto protection_at = [&](uint64_t page) {
+		auto applied = protection;
+		for (const auto& range : kept) {
+			if (page < range.pages.first || page >= range.pages.end) continue;
+			if (range.keep == PageKeep::Untouched) return -1;
+			applied = protection | PROT_READ | PROT_WRITE;
+		}
+		return applied;
+	};
+	for (std::size_t index = 0; index + 1 < bounds.size();) {
+		const auto applied = protection_at(bounds[index]);
+		auto next = index + 1;
+		while (next + 1 < bounds.size() && protection_at(bounds[next]) == applied) ++next;
+		if (applied >= 0 && ::mprotect(reinterpret_cast<void*>(bounds[index]), bounds[next] - bounds[index], applied) != 0) return false;
+		index = next;
+	}
+	return true;
+}
+#endif
+
+std::recursive_mutex& HookMutex() {
+	static auto* mutex = new std::recursive_mutex;
+	return *mutex;
+}
+
+Shim::RangeHook g_map_hook = nullptr;
+Shim::RangeHook g_unmap_hook = nullptr;
+
+bool ValidRange(uint64_t vaddr, uint64_t size) {
+	return size != 0 && UINT64_MAX - vaddr >= size;
+}
+
+#ifndef _WIN32
+bool SparseReadsEnabled() {
+	const char* value = std::getenv("ANYPS5_KYTY_SPARSE_READS");
+	if (value == nullptr || *value == '\0') return true;
+	const std::string_view text(value);
+	if (text != "0" && text != "1") Shim::Fail("KytyShim memory: ANYPS5_KYTY_SPARSE_READS=%s is neither 0 nor 1\n", value);
+	return text == "1";
+}
+#endif
+
+void CopyFromView(uint8_t* destination, uint64_t offset, uint64_t bytes) {
+	const auto& state = State();
+#ifdef _WIN32
+	std::memcpy(destination, state.base + offset, bytes);
+#else
+	if (bytes < SeekMinBytes || state.guest_file < 0) {
+		std::memcpy(destination, state.base + offset, bytes);
+		return;
+	}
+	const auto end = offset + bytes;
+	auto chunk = SeekFirstChunk;
+	for (auto cursor = offset; cursor < end;) {
+		const bool guest = cursor < state.guest_bytes;
+		const auto file = guest ? state.guest_file : state.direct_file;
+		const auto file_start = guest ? 0 : state.guest_bytes;
+		const auto file_stop = guest ? std::min(end, state.guest_bytes) : end;
+		auto* out = destination + (cursor - offset);
+		const auto data = ::lseek(file, static_cast<off_t>(cursor - file_start), SEEK_DATA);
+		if (data < 0 && errno != ENXIO) {
+			std::memcpy(out, state.base + cursor, file_stop - cursor);
+			cursor = file_stop;
+			continue;
+		}
+		const auto hole_end = data < 0 ? file_stop : std::min(file_stop, file_start + static_cast<uint64_t>(data));
+		if (hole_end > cursor) {
+			std::memset(out, 0, hole_end - cursor);
+			cursor = hole_end;
+			chunk = SeekFirstChunk;
+			continue;
+		}
+		const auto copy_end = std::min(file_stop, (cursor & ~(chunk - 1u)) + chunk);
+		std::memcpy(out, state.base + cursor, copy_end - cursor);
+		cursor = copy_end;
+		chunk = std::min(chunk * 2u, SeekLastChunk);
+	}
+#endif
+}
+
+template <typename Region, typename Gap>
+void ForEachRun(uint64_t vaddr, uint64_t size, Region&& region, Gap&& gap) {
+	const auto& pages = Pages();
+	const auto end = vaddr + size;
+	for (auto start = vaddr; start < end;) {
+		const auto entry = pages.LoadBacking(start >> PageBits);
+		const uint32_t step = entry != 0 ? 1 : 0;
+		auto expected = entry + step;
+		auto stop = (start | PageMask) + 1u;
+		while (stop < end && pages.LoadBacking(stop >> PageBits) == expected) {
+			stop += PageSize;
+			expected += step;
+		}
+		stop = std::min(stop, end);
+		if (entry != 0) {
+			region((uint64_t {entry - 1u} << PageBits) + (start & PageMask), start, stop - start);
+		} else {
+			gap(start, stop - start);
+		}
+		start = stop;
+	}
+}
+
+#ifdef _WIN32
+bool HostReadable(const MEMORY_BASIC_INFORMATION& memory) {
+	constexpr DWORD Readable = PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+	return memory.State == MEM_COMMIT && (memory.Protect & PAGE_GUARD) == 0 && (memory.Protect & Readable) != 0;
+}
+
+// KYTY_READABLE_CACHE_US=n: host regions VirtualQuery found readable are believed for n microseconds, per thread.
+// Buffer bindings ask about the same few regions thousands of times a frame; a stale answer could only matter for
+// memory the game unmaps and binds again within that time.
+struct ReadableRegion {
+	uint64_t begin = 0;
+	uint64_t end   = 0;
+	int64_t  until = 0;
+};
+
+static int64_t ReadableCacheNs() {
+	static const int64_t ns = [] {
+		const char* value = std::getenv("KYTY_READABLE_CACHE_US");
+		return value != nullptr ? std::strtoll(value, nullptr, 10) * 1000 : 0;
+	}();
+	return ns;
+}
+
+static int64_t ReadableNowNs() {
+	return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+uint64_t ReadablePrefix(uint64_t start, uint64_t end) {
+	const auto ttl = ReadableCacheNs();
+	thread_local std::array<ReadableRegion, 64> cache {};
+	thread_local uint32_t                       next = 0;
+	const int64_t                               now  = ttl != 0 ? ReadableNowNs() : 0;
+	for (auto cursor = start; cursor < end;) {
+		if (ttl != 0) {
+			bool hit = false;
+			for (const auto& region: cache) {
+				if (region.until > now && region.begin <= cursor && cursor < region.end) {
+					cursor = region.end;
+					hit    = true;
+					break;
+				}
+			}
+			if (hit) continue;
+		}
+		MEMORY_BASIC_INFORMATION memory {};
+		if (VirtualQuery(reinterpret_cast<const void*>(static_cast<std::uintptr_t>(cursor)), &memory, sizeof(memory)) != sizeof(memory) || !HostReadable(memory)) {
+			return cursor - start;
+		}
+		cursor = reinterpret_cast<std::uintptr_t>(memory.BaseAddress) + memory.RegionSize;
+		if (ttl != 0) {
+			cache[next] = {reinterpret_cast<std::uintptr_t>(memory.BaseAddress), cursor, now + ttl};
+			next        = (next + 1) % cache.size();
+		}
+	}
+	return end - start;
+}
+
+void CopyReadable(uint64_t start, uint8_t* destination, uint64_t bytes) {
+	const auto end = start + bytes;
+	const HANDLE process = GetCurrentProcess();
+	for (auto cursor = start; cursor < end;) {
+		SIZE_T read = 0;
+		const bool complete = ReadProcessMemory(process, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(cursor)), destination + (cursor - start), end - cursor, &read) != 0;
+		if (complete) return;
+		cursor += read;
+		if (cursor < end) {
+			const auto page_end = std::min(end, (cursor | HostPageMask) + 1u);
+			SIZE_T page_read = 0;
+			if (ReadProcessMemory(process, reinterpret_cast<const void*>(static_cast<std::uintptr_t>(cursor)), destination + (cursor - start), page_end - cursor, &page_read) == 0) {
+				std::memset(destination + (cursor - start), 0, page_end - cursor);
+			}
+			cursor = page_end;
+		}
+	}
+}
+#else
+size_t ReadOwnMemory(const iovec& local, const iovec* remote, size_t count) {
+	const auto read = ::process_vm_readv(State().pid, &local, 1, remote, count, 0);
+	if (read >= 0) return static_cast<size_t>(read);
+	if (errno != EFAULT) Shim::Fail("KytyShim memory: process_vm_readv on guest memory failed: %s\n", std::strerror(errno));
+	return 0;
+}
+
+uint64_t ReadablePrefix(uint64_t start, uint64_t end) {
+	auto& pages = Pages();
+	for (auto cursor = start; cursor < end;) {
+		const auto known = pages.Probed(cursor);
+		if (known == PageTable::ProbeUnreadable) return cursor - start;
+		if (known == PageTable::ProbeReadable) {
+			cursor = (cursor | HostPageMask) + 1u;
+			continue;
+		}
+		std::array<iovec, ProbeBatch> remote {};
+		std::array<char, ProbeBatch> sink {};
+		size_t count = 0;
+		for (auto page = cursor; page < end && count < ProbeBatch && (count == 0 || pages.Probed(page) == PageTable::ProbeUnknown); page = (page | HostPageMask) + 1u) {
+			remote[count++] = {reinterpret_cast<void*>(static_cast<std::uintptr_t>(page)), 1};
+		}
+		const auto epoch = g_probe_epoch.load(std::memory_order_seq_cst);
+		g_any_probe.store(true, std::memory_order_seq_cst);
+		g_probe_calls.fetch_add(1, std::memory_order_relaxed);
+		const iovec local {sink.data(), count};
+		const auto read = ReadOwnMemory(local, remote.data(), count);
+		const auto known_end = std::min(read + 1u, count);
+		for (size_t i = 0; i < known_end; ++i) pages.StoreProbe(reinterpret_cast<std::uintptr_t>(remote[i].iov_base), i < read);
+		const auto probed_end = (reinterpret_cast<std::uintptr_t>(remote[known_end - 1u].iov_base) | HostPageMask) + 1u;
+		if (g_probe_epoch.load(std::memory_order_seq_cst) != epoch) pages.ClearProbes(cursor, probed_end);
+		if (read < count) return reinterpret_cast<std::uintptr_t>(remote[read].iov_base) - start;
+		cursor = probed_end;
+	}
+	return end - start;
+}
+#endif
+
+uint64_t UnreportedMappedPrefix(uint64_t start, uint64_t end) {
+	const auto& state = State();
+	if (start < state.arena_start || start >= state.arena_end) return 0;
+	return ReadablePrefix(start, std::min(end, state.arena_end));
+}
+
+bool AnyUnreportedMapped(uint64_t start, uint64_t end) {
+	const auto& state = State();
+	end = std::min(end, state.arena_end);
+	for (auto cursor = std::max(start, state.arena_start); cursor < end; cursor = (cursor | HostPageMask) + 1u) {
+		if (ReadablePrefix(cursor, end) != 0) return true;
+	}
+	return false;
+}
+
+#ifndef _WIN32
+void CopyReadable(uint64_t start, uint8_t* destination, uint64_t bytes) {
+	const auto end = start + bytes;
+	for (auto cursor = start; cursor < end;) {
+		std::array<iovec, ProbeBatch> remote {};
+		size_t count = 0;
+		auto stop = cursor;
+		while (stop < end && count < ProbeBatch) {
+			const auto next = std::min(end, (stop | HostPageMask) + 1u);
+			remote[count++] = {reinterpret_cast<void*>(static_cast<std::uintptr_t>(stop)), next - stop};
+			stop = next;
+		}
+		const iovec local {destination + (cursor - start), stop - cursor};
+		cursor += ReadOwnMemory(local, remote.data(), count);
+		if (cursor < stop) {
+			const auto skipped = std::min(end, (cursor | HostPageMask) + 1u);
+			std::memset(destination + (cursor - start), 0, skipped - cursor);
+			cursor = skipped;
+		}
+	}
+}
+#endif
+
+void CopyUnreported(uint64_t start, uint8_t* destination, uint64_t bytes) {
+	const auto& state = State();
+	const auto end = start + bytes;
+	const auto low = std::max(start, state.arena_start);
+	const auto high = std::min(end, state.arena_end);
+	if (low >= high) {
+		std::memset(destination, 0, bytes);
+		return;
+	}
+	std::memset(destination, 0, low - start);
+	CopyReadable(low, destination + (low - start), high - low);
+	std::memset(destination + (high - start), 0, end - high);
+}
+
+void CopyGuestPages(uint64_t start, uint8_t* destination, uint64_t bytes) {
+	const auto& pages = Pages();
+	const auto end = start + bytes;
+	for (auto cursor = start; cursor < end;) {
+		const bool reported = pages.Load(cursor >> PageBits) == PrivateEntry;
+		auto stop = std::min(end, (cursor | PageMask) + 1u);
+		while (stop < end && (pages.Load(stop >> PageBits) == PrivateEntry) == reported) stop = std::min(end, stop + PageSize);
+		if (reported) {
+			std::memcpy(destination + (cursor - start), reinterpret_cast<const void*>(cursor), stop - cursor);
+		} else {
+			CopyUnreported(cursor, destination + (cursor - start), stop - cursor);
+		}
+		cursor = stop;
+	}
+}
+
+uint64_t MappedPrefix(uint64_t vaddr, uint64_t size) {
+	const auto& pages = Pages();
+	const auto end = vaddr + size;
+#ifdef _WIN32
+	static const bool use_host_regions = [] {
+		const char* value = std::getenv("KYTY_WINDOWS_REGION_PREFIX");
+		const bool enabled = value != nullptr && std::string_view(value) == "1";
+		std::fprintf(stderr, "[kyty] Windows host-region prefix lookup: %s\n", enabled ? "enabled" : "disabled");
+		return enabled;
+	}();
+	if (use_host_regions) {
+		auto cursor = vaddr;
+		while (cursor < end) {
+			if (GroupLookupEnabled()) {
+				const auto first = cursor >> PageBits;
+				const auto limit = ((end - 1) >> PageBits) + 1;
+				const auto stop = pages.EndOfReportedRun(first, limit, false);
+				if (stop == limit) return size;
+				if (stop != first) cursor = stop << PageBits;
+			} else if (pages.Load(cursor >> PageBits) != 0) {
+				cursor = std::min(end, (cursor | PageMask) + 1u);
+				continue;
+			}
+			// A readable host region inside the guest arena satisfies both
+			// reported and unreported pages. Recheck the guest page table at
+			// the first protection boundary that the host cannot read.
+			const auto readable = UnreportedMappedPrefix(cursor, end);
+			if (readable == 0) break;
+			cursor += readable;
+		}
+		return cursor - vaddr;
+	}
+#endif
+	auto cursor = vaddr;
+	while (cursor < end) {
+		if (pages.Load(cursor >> PageBits) != 0) {
+			cursor = std::min(end, (cursor | PageMask) + 1u);
+			continue;
+		}
+		auto stop = std::min(end, (cursor | PageMask) + 1u);
+		while (stop < end && pages.Load(stop >> PageBits) == 0) stop = std::min(end, stop + PageSize);
+		cursor += UnreportedMappedPrefix(cursor, stop);
+		if (cursor < stop) break;
+	}
+	return cursor - vaddr;
+}
+
+int HostProtection(Common::VirtualMemory::Mode mode) {
+	switch (mode) {
+		case Common::VirtualMemory::Mode::Read: return PROT_READ;
+		case Common::VirtualMemory::Mode::Write:
+		case Common::VirtualMemory::Mode::ReadWrite: return PROT_READ | PROT_WRITE;
+		case Common::VirtualMemory::Mode::Execute: return PROT_EXEC;
+		case Common::VirtualMemory::Mode::ExecuteRead: return PROT_EXEC | PROT_READ;
+		case Common::VirtualMemory::Mode::ExecuteWrite:
+		case Common::VirtualMemory::Mode::ExecuteReadWrite: return PROT_EXEC | PROT_READ | PROT_WRITE;
+		case Common::VirtualMemory::Mode::NoAccess:
+		default: return PROT_NONE;
+	}
+}
+
+int GuestProtectionBits(Common::VirtualMemory::Mode mode) {
+	const auto host = HostProtection(mode);
+	return ((host & PROT_READ) != 0 ? 0x01 : 0) | ((host & PROT_WRITE) != 0 ? 0x02 : 0) | ((host & PROT_EXEC) != 0 ? 0x04 : 0);
+}
+
+void OnViewChange(std::uintptr_t address, std::size_t bytes, std::uint64_t offset) {
+	if (((address | bytes) & PageMask) != 0) {
+		Shim::Fail("KytyShim memory: libkernel reported a view change 0x%016" PRIx64 "+0x%zx that is not 16 KiB aligned\n", static_cast<uint64_t>(address), bytes);
+	}
+	GuestDeliveryLock lock(HookMutex());
+	auto& pages = Pages();
+	ForgetProbes(address, bytes);
+	if (offset == DirectMemoryViewReplacing) {
+		if (pages.AnyMapped(address, bytes)) {
+			if (g_unmap_hook != nullptr) g_unmap_hook(address, bytes);
+			pages.Store(address, bytes, 0, false);
+			BumpBackingEpoch(address, bytes);
+		}
+		GuestArena::GuestArenaNoteHostProtection_nid_no_patch(address, bytes, true);
+		return;
+	}
+	if (offset == DirectMemoryViewUnmapped) {
+		const bool mapped = pages.AnyMapped(address, bytes);
+		if (mapped && g_unmap_hook != nullptr) g_unmap_hook(address, bytes);
+		pages.Store(address, bytes, 0, false);
+		BumpBackingEpoch(address, bytes);
+		GuestArena::GuestArenaNoteHostProtection_nid_no_patch(address, bytes, true);
+		return;
+	}
+	uint32_t first = PrivateEntry;
+	bool step = false;
+	if (offset != DirectMemoryViewPrivate) {
+		if ((offset & PageMask) != 0 || (offset >> PageBits) + (bytes >> PageBits) >= PrivateEntry) {
+			Shim::Fail("KytyShim memory: libkernel reported view offset 0x%016" PRIx64 " for 0x%016" PRIx64 "+0x%zx\n", offset, static_cast<uint64_t>(address), bytes);
+		}
+		first = static_cast<uint32_t>(offset >> PageBits) + 1u;
+		step = true;
+	}
+	pages.Store(address, bytes, first, step);
+	BumpBackingEpoch(address, bytes);
+	if (g_map_hook != nullptr) g_map_hook(address, bytes);
+}
+
+void OnProtectionChange(std::uintptr_t address, std::size_t bytes, int protection) {
+	if (UINT64_MAX - address < bytes) {
+		Shim::Fail("KytyShim memory: libkernel reported a protection change 0x%016" PRIx64 "+0x%zx past the address space\n", static_cast<uint64_t>(address), bytes);
+	}
+	Pages().StoreExecutable(address, address + bytes, protection >= 0 && (protection & 0x04) != 0);
+	ForgetProbes(address, bytes);
+}
+
+void EnableViewOnce() {
+	auto& state = State();
+	uint8_t* view = nullptr;
+	std::size_t guest_bytes = 0;
+	std::size_t view_bytes = 0;
+	try {
+		if (!DirectMemoryEnableView_nid_no_patch(&OnViewChange, &view, &guest_bytes, &view_bytes)) {
+			Shim::Fail("KytyShim memory: the guest arena is not available, so guest memory has no second view\n");
+		}
+	} catch (const std::exception& error) {
+		Shim::Fail("KytyShim memory: enabling the second view of guest memory failed: %s\n", error.what());
+	}
+	std::uintptr_t arena_base = 0;
+	std::size_t arena_bytes = 0;
+	GuestArena::GuestArenaRange_nid_postfix(&arena_base, &arena_bytes);
+	state.arena_start = arena_base;
+	state.arena_end = arena_base + arena_bytes;
+#ifndef _WIN32
+	state.pid = ::getpid();
+#endif
+	state.base = view;
+	state.guest_bytes = guest_bytes;
+	state.view_bytes = view_bytes;
+	std::fprintf(stderr, "[kyty] second view of guest memory at %p: guest range 0x%zx bytes, direct memory after it, 0x%zx bytes in all\n", static_cast<void*>(view), guest_bytes, view_bytes);
+#ifndef _WIN32
+	if (SparseReadsEnabled()) {
+		int guest_file = -1;
+		int direct_file = -1;
+		if (!DirectMemoryViewFiles_nid_no_patch(&guest_file, &direct_file) || guest_file < 0 || direct_file < 0) {
+			Shim::Fail("KytyShim memory: libkernel did not give the files behind the second view of guest memory\n");
+		}
+		state.guest_file = guest_file;
+		state.direct_file = direct_file;
+	}
+#endif
+	DirectMemoryWatchProtections_nid_no_patch(&OnProtectionChange);
+	state.enabled.store(true, std::memory_order_release);
+}
+
+}
+
+namespace Shim {
+
+void Fail(const char* format, ...) {
+	va_list args;
+	va_start(args, format);
+	std::vfprintf(stderr, format, args);
+	va_end(args);
+	std::fflush(stderr);
+	std::abort();
+}
+
+bool ViewEnabled() {
+	return State().enabled.load(std::memory_order_acquire);
+}
+
+#ifndef _WIN32
+void HoldHostWrite(std::uintptr_t address, std::size_t bytes) {
+	GuestDeliveryLock lock(g_host_write_holds_mutex);
+	g_host_write_holds.push_back({HostPages(address, bytes)});
+}
+
+bool ReleaseHostWrite(std::uintptr_t address, std::size_t bytes) {
+	const auto pages = HostPages(address, bytes);
+	GuestDeliveryLock lock(g_host_write_holds_mutex);
+	const auto hold = std::find_if(g_host_write_holds.begin(), g_host_write_holds.end(), [&pages](const auto& held) { return held.pages.first == pages.first && held.pages.end == pages.end; });
+	if (hold == g_host_write_holds.end()) return false;
+	const bool overridden = hold->overridden;
+	*hold = g_host_write_holds.back();
+	g_host_write_holds.pop_back();
+	return overridden;
+}
+#endif
+
+bool IsBacked(uint64_t vaddr, uint64_t size) {
+	if (!ValidRange(vaddr, size)) return false;
+	const auto& pages = Pages();
+	if (GroupLookupEnabled() && size > PageSize) {
+		const auto limit = ((vaddr + size - 1) >> PageBits) + 1;
+		return pages.EndOfReportedRun(vaddr >> PageBits, limit, true) == limit;
+	}
+	for (auto page = vaddr >> PageBits; page <= (vaddr + size - 1u) >> PageBits; ++page) {
+		if (pages.LoadBacking(page) == 0) return false;
+	}
+	return true;
+}
+
+bool InGuestSpace(uint64_t vaddr, uint64_t size) {
+	return ValidRange(vaddr, size) && ViewEnabled() && vaddr < State().guest_bytes && size <= State().guest_bytes - vaddr;
+}
+
+bool OverlapsPrivate(uint64_t vaddr, uint64_t size) {
+	const auto& pages = Pages();
+	const auto end = vaddr + size;
+	for (auto page = vaddr & ~PageMask; page < end; page += PageSize) {
+		const auto entry = pages.Load(page >> PageBits);
+		if (entry == PrivateEntry) return true;
+		if (entry == 0 && AnyUnreportedMapped(std::max(page, vaddr & ~HostPageMask), std::min(page + PageSize, (end + HostPageMask) & ~HostPageMask))) return true;
+	}
+	return false;
+}
+
+bool TryWriteBackedRuns(uint64_t vaddr, const void* data, uint64_t size) {
+	if (data == nullptr || !InGuestSpace(vaddr, size) || OverlapsPrivate(vaddr, size)) return false;
+	const auto* source = static_cast<const uint8_t*>(data);
+	auto* base = State().base;
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t start, uint64_t bytes) {
+		    const auto* src = source + (start - vaddr);
+		    std::memcpy(base + offset, src, bytes);
+		    Common::ReleaseLabelHistory::Scope::Copied(start, src, bytes);
+	    },
+	    [](uint64_t, uint64_t) {});
+	return true;
+}
+
+bool TryWriteBackedQwords(uint64_t vaddr, const uint64_t* values, uint32_t count, uint64_t stride) {
+	if (count == 0 || values == nullptr) return false;
+	const auto size = uint64_t {count - 1u} * stride + sizeof(uint64_t);
+	if (!InGuestSpace(vaddr, size) || OverlapsPrivate(vaddr, size)) return false;
+	if (const auto* backing = static_cast<const uint8_t*>(FindBackingPointer(vaddr, size)); backing != nullptr) {
+		auto* target = const_cast<uint8_t*>(backing);
+		for (uint32_t i = count; i-- > 0;) {
+			*reinterpret_cast<volatile uint64_t*>(target + i * stride) = values[i];
+		}
+		return true;
+	}
+	for (uint32_t i = count; i-- > 0;) {
+		(void)TryWriteBackedRuns(vaddr + i * stride, &values[i], sizeof(uint64_t));
+	}
+	return true;
+}
+
+void SetGpuRangeHooks(RangeHook map, RangeHook unmap) {
+	std::lock_guard lock(HookMutex());
+	g_map_hook = map;
+	g_unmap_hook = unmap;
+	if (map != nullptr) Pages().ForEachMappedRun([&](uint64_t start, uint64_t size) { map(start, size); });
+}
+
+uint64_t ProbeCalls() {
+	return g_probe_calls.load(std::memory_order_relaxed);
+}
+
+void EnableView() {
+	EnableViewOnce();
+}
+
+uint64_t DirectMappedBytes() {
+	uint64_t bytes = 0;
+	const auto guest_bytes = State().guest_bytes;
+	Pages().ForEachMappedRun([&](uint64_t run_start, uint64_t run_size) {
+		for (auto page = run_start; page < run_start + run_size; page += PageSize) {
+			const auto entry = Pages().LoadBacking(page >> PageBits);
+			if (entry != 0 && (uint64_t {entry - 1u} << PageBits) >= guest_bytes) bytes += PageSize;
+		}
+	});
+	return bytes;
+}
+
+}
+
+bool TryReadBacking(uint64_t vaddr, void* data, uint64_t size) {
+	if (data == nullptr || !Shim::IsBacked(vaddr, size)) return false;
+	auto* destination = static_cast<uint8_t*>(data);
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t start, uint64_t bytes) { CopyFromView(destination + (start - vaddr), offset, bytes); },
+	    [&](uint64_t start, uint64_t bytes) { std::memset(destination + (start - vaddr), 0, bytes); });
+	return true;
+}
+
+bool BackingViewRange(const void** base, uint64_t* guest_bytes, uint64_t* view_bytes) {
+	if (!Shim::ViewEnabled()) return false;
+	*base        = State().base;
+	*guest_bytes = State().guest_bytes;
+	*view_bytes  = State().view_bytes;
+	return true;
+}
+
+#ifdef _WIN32
+namespace {
+
+// Exclusive over an import, shared over a change of page protection by the renderer.
+std::shared_mutex g_import_gate;
+// The pages of the second view that the import in flight covers (page numbers of the view; end 0: none), and the
+// protection changes that go on beside it because they touch none of those pages. The import publishes its pages
+// and then waits for that count to reach zero; a protection change counts itself and then reads the pages. One of
+// the two always sees the other.
+std::atomic<uint64_t> g_import_first {0};
+std::atomic<uint64_t> g_import_end {0};
+std::atomic<uint32_t> g_beside_import {0};
+
+[[nodiscard]] bool TouchesImport(uint64_t vaddr, uint64_t size) {
+	const auto end = g_import_end.load();
+	if (end == 0) return false;
+	const auto  first = g_import_first.load();
+	const auto& pages = Pages();
+	for (auto page = vaddr >> PageBits, last = (vaddr + size - 1) >> PageBits; page <= last; ++page) {
+		const uint64_t entry = pages.Load(page);
+		if (entry != 0 && entry != PrivateEntry && entry - 1 >= first && entry - 1 < end) return true;
+	}
+	return false;
+}
+
+// Held by a change of page protection: the shared side of the gate, or a count beside an import it does not touch.
+class ProtectionPass {
+public:
+	ProtectionPass(uint64_t vaddr, uint64_t size) {
+		if (g_import_gate.try_lock_shared()) {
+			m_shared = true;
+			return;
+		}
+		g_beside_import.fetch_add(1);
+		if (!TouchesImport(vaddr, size)) {
+			m_beside = true;
+			return;
+		}
+		g_beside_import.fetch_sub(1);
+		g_import_gate.lock_shared();
+		m_shared = true;
+	}
+	~ProtectionPass() {
+		if (m_shared) g_import_gate.unlock_shared();
+		if (m_beside) g_beside_import.fetch_sub(1);
+	}
+	ProtectionPass(const ProtectionPass&)            = delete;
+	ProtectionPass& operator=(const ProtectionPass&) = delete;
+
+private:
+	bool m_shared = false;
+	bool m_beside = false;
+};
+
+struct ImportGuardCalls {
+	bool (*begin)(std::uint64_t view_offset, std::size_t bytes)                                     = nullptr;
+	void (*end)()                                                                                   = nullptr;
+	void (*counts)(std::uint64_t* guards, std::uint64_t* guarded_subpages, std::uint64_t* waits)    = nullptr;
+};
+
+// Looked up by name, so that this renderer also loads beside a runtime that does not have the guard.
+const ImportGuardCalls& GuardCalls() {
+	static const ImportGuardCalls calls = [] {
+		ImportGuardCalls found {};
+		const char* value = std::getenv("KYTY_IMPORT_GUARD");
+		if (value != nullptr && value[0] == '0') {
+			std::fprintf(stderr, "[alias-import] guard off (KYTY_IMPORT_GUARD=0)\n");
+			return found;
+		}
+		HMODULE kernel = GetModuleHandleW(L"libkernel.prx");
+		if (kernel == nullptr) kernel = GetModuleHandleW(L"libkernel");
+		if (kernel != nullptr) {
+			found.begin  = reinterpret_cast<decltype(found.begin)>(reinterpret_cast<void*>(GetProcAddress(kernel, "DirectMemoryGuardImport_nid_no_patch")));
+			found.end    = reinterpret_cast<decltype(found.end)>(reinterpret_cast<void*>(GetProcAddress(kernel, "DirectMemoryReleaseImport_nid_no_patch")));
+			found.counts = reinterpret_cast<decltype(found.counts)>(reinterpret_cast<void*>(GetProcAddress(kernel, "DirectMemoryImportGuardCounts_nid_no_patch")));
+		}
+		if (found.begin == nullptr || found.end == nullptr) {
+			found = {};
+			std::fprintf(stderr, "[alias-import] guard off: this runtime's libkernel does not have it (%s)\n", kernel == nullptr ? "module not found" : "no export");
+		} else {
+			std::fprintf(stderr, "[alias-import] guard on: guest writes to a block wait while it is imported\n");
+		}
+		return found;
+	}();
+	return calls;
+}
+
+} // namespace
+
+ImportGuard::ImportGuard(const uint8_t* host, uint64_t size) noexcept {
+	const auto& calls = GuardCalls();
+	if (calls.begin == nullptr || !Shim::ViewEnabled() || host == nullptr || size == 0) return;
+	const auto& state = State();
+	if (host < state.base || static_cast<uint64_t>(host - state.base) >= state.view_bytes) return;
+	g_import_gate.lock();
+	const auto offset = static_cast<uint64_t>(host - state.base);
+	g_import_first.store(offset >> PageBits);
+	g_import_end.store((offset + size + PageMask) >> PageBits);
+	while (g_beside_import.load() != 0) {
+		SwitchToThread();
+	}
+	m_held = calls.begin(offset, static_cast<std::size_t>(size));
+	if (!m_held) {
+		g_import_end.store(0);
+		g_import_first.store(0);
+		g_import_gate.unlock();
+	}
+}
+
+ImportGuard::~ImportGuard() {
+	if (!m_held) return;
+	GuardCalls().end();
+	g_import_end.store(0);
+	g_import_first.store(0);
+	g_import_gate.unlock();
+}
+
+void ImportGuard::Counts(uint64_t* guards, uint64_t* pages, uint64_t* waits) noexcept {
+	*guards = *pages = *waits = 0;
+	std::uint64_t counted[3] {};
+	if (const auto& calls = GuardCalls(); calls.counts != nullptr) {
+		calls.counts(&counted[0], &counted[1], &counted[2]);
+		*guards = counted[0];
+		*pages  = counted[1];
+		*waits  = counted[2];
+	}
+}
+#else
+ImportGuard::ImportGuard(const uint8_t*, uint64_t) noexcept {}
+ImportGuard::~ImportGuard() = default;
+void ImportGuard::Counts(uint64_t* guards, uint64_t* pages, uint64_t* waits) noexcept {
+	*guards = *pages = *waits = 0;
+}
+#endif
+
+const void* FindBackingPointer(uint64_t vaddr, uint64_t size) {
+	if (!ValidRange(vaddr, size) || !Shim::ViewEnabled()) return nullptr;
+	const uint8_t* result = nullptr;
+	bool split = false;
+	const auto* base = State().base;
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t start, uint64_t) {
+		    if (start == vaddr) {
+			    result = base + offset;
+		    } else {
+			    split = true;
+		    }
+	    },
+	    [&](uint64_t, uint64_t) { split = true; });
+	return split ? nullptr : result;
+}
+
+void* FindWritableBackingPointer(uint64_t vaddr, uint64_t size) {
+	if (!Shim::InGuestSpace(vaddr, size) || Shim::OverlapsPrivate(vaddr, size)) return nullptr;
+	return const_cast<void*>(FindBackingPointer(vaddr, size));
+}
+
+bool TryGetBackingPieces(uint64_t vaddr, uint64_t size, std::vector<std::pair<const uint8_t*, uint64_t>>& pieces) {
+	pieces.clear();
+	if (!ValidRange(vaddr, size) || !Shim::ViewEnabled()) return false;
+	bool complete = true;
+	const auto* base = State().base;
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t, uint64_t bytes) { pieces.emplace_back(base + offset, bytes); },
+	    [&](uint64_t, uint64_t) { complete = false; });
+	return complete && !pieces.empty();
+}
+
+bool TryGetSparseBackingPieces(uint64_t vaddr, uint64_t size, std::vector<std::pair<const uint8_t*, uint64_t>>& pieces) {
+	if (TryGetBackingPieces(vaddr, size, pieces)) return true;
+	pieces.clear();
+	if (!Shim::InGuestSpace(vaddr, size) || Shim::OverlapsPrivate(vaddr, size)) return false;
+	const auto* base = State().base;
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t, uint64_t bytes) { pieces.emplace_back(base + offset, bytes); },
+	    [&](uint64_t, uint64_t bytes) { pieces.emplace_back(nullptr, bytes); });
+	return true;
+}
+
+bool IsBackingReadable(uint64_t vaddr, uint64_t size) {
+	return Shim::IsBacked(vaddr, size);
+}
+
+uint64_t BackingEpoch() noexcept {
+	return g_backing_epoch.load(std::memory_order_acquire);
+}
+
+bool SnapshotBackingAliases(const std::array<uint64_t, 3>& addresses, BackingAliasSnapshot& out) {
+	out = {};
+	if (!Shim::ViewEnabled()) return false;
+	// A map callback may need the renderer mutex already held by this caller.
+	std::unique_lock lock(HookMutex(), std::try_to_lock);
+	if (!lock) return false;
+	const auto epoch = BackingEpoch();
+	struct Cached {
+		bool valid{};
+		std::array<uint64_t, 3> addresses{};
+		BackingAliasSnapshot result{};
+	};
+	static thread_local std::array<Cached, 8> cached{};
+	static thread_local size_t next = 0;
+	for (const auto& row: cached) {
+		if (row.valid && row.result.epoch == epoch && row.addresses == addresses) {
+			out = row.result;
+			return true;
+		}
+	}
+	out.epoch = epoch;
+	Pages().CountRegisteredAliases(addresses, out);
+	cached[next++ % cached.size()] = {true, addresses, out};
+	return true;
+}
+
+bool BackingChangesSince(uint64_t epoch, std::vector<std::pair<uint64_t, uint64_t>>& changes) {
+	GuestDeliveryLock lock(g_backing_changes_mutex);
+	const auto current = g_backing_epoch.load(std::memory_order_relaxed);
+	if (current - epoch > BackingChangeHistory) return false;
+	for (auto change = epoch + 1; change <= current; ++change) {
+		changes.push_back(g_backing_changes[change % BackingChangeHistory]);
+	}
+	return true;
+}
+
+bool IsFullyMapped(uint64_t vaddr, uint64_t size) {
+	if (!ValidRange(vaddr, size)) return size == 0;
+	if (GroupLookupEnabled()) return MappedPrefix(vaddr, size) == size;
+	return Shim::IsBacked(vaddr, size) || MappedPrefix(vaddr, size) == size;
+}
+
+uint64_t ClampRangeSize(uint64_t vaddr, uint64_t size) {
+	if (!ValidRange(vaddr, size)) {
+		Shim::Fail("KytyShim memory: attempted to access invalid address 0x%016" PRIx64 " with size 0x%016" PRIx64 "\n", vaddr, size);
+	}
+	if (!GroupLookupEnabled() && IsFullyMapped(vaddr, size)) return size;
+	const auto clamped = MappedPrefix(vaddr, size);
+	if (clamped == size) return size;
+	if (clamped == 0) {
+		Shim::Fail("KytyShim memory: attempted to access invalid address 0x%016" PRIx64 " with size 0x%016" PRIx64 "\n", vaddr, size);
+	}
+	if (FirstClamp(vaddr, size, clamped)) std::fprintf(stderr, "KytyShim memory: clamped buffer range addr=0x%016" PRIx64 " size=0x%016" PRIx64 " to 0x%016" PRIx64 "\n", vaddr, size, clamped);
+	return clamped;
+}
+
+uint64_t ClampRangeSizeOrZero(uint64_t vaddr, uint64_t size) {
+	if (!ValidRange(vaddr, size)) return 0;
+	if (!GroupLookupEnabled() && IsFullyMapped(vaddr, size)) return size;
+	const auto clamped = MappedPrefix(vaddr, size);
+	if (clamped == 0) {
+		Common::HackNotice::Report("V# outside guest memory bound as a null buffer", "ClampRangeSizeOrZero", 0, 0);
+	}
+	return clamped;
+}
+
+template <bool CopyPrivate>
+static bool CopySparse(uint64_t vaddr, void* data, uint64_t size) {
+	if (TryReadBacking(vaddr, data, size)) return true;
+	if (data == nullptr || !Shim::InGuestSpace(vaddr, size)) return false;
+	if constexpr (!CopyPrivate) {
+		if (Shim::OverlapsPrivate(vaddr, size)) return false;
+	}
+	auto* destination = static_cast<uint8_t*>(data);
+	ForEachRun(
+	    vaddr, size,
+	    [&](uint64_t offset, uint64_t start, uint64_t bytes) { CopyFromView(destination + (start - vaddr), offset, bytes); },
+	    [&](uint64_t start, uint64_t bytes) {
+		    if constexpr (CopyPrivate) {
+			    CopyGuestPages(start, destination + (start - vaddr), bytes);
+		    } else {
+			    std::memset(destination + (start - vaddr), 0, bytes);
+		    }
+	    });
+	return true;
+}
+
+bool TryReadSparseBacking(uint64_t vaddr, void* data, uint64_t size) {
+	return CopySparse<false>(vaddr, data, size);
+}
+
+bool CopySparseMemory(uint64_t vaddr, void* data, uint64_t size) {
+	return CopySparse<true>(vaddr, data, size);
+}
+
+#ifdef _WIN32
+namespace {
+
+bool SampleHostProtect() {
+	static const bool enabled = [] {
+		const char* value = std::getenv("KYTY_PROTECT_TIMING");
+		return value && std::string_view(value) == "1";
+	}();
+	return enabled;
+}
+
+bool BatchWindowsProtect() {
+	static const bool enabled = [] {
+		const char* value = std::getenv("KYTY_BATCH_WINDOWS_PROTECT");
+		return value != nullptr && std::string_view(value) == "1";
+	}();
+	return enabled;
+}
+
+bool WideWindowsProtect() {
+	static const bool enabled = [] {
+		const char* value = std::getenv("KYTY_WIDE_WINDOWS_PROTECT");
+		return value && std::string_view(value) == "1";
+	}();
+	return enabled;
+}
+
+struct WindowsProtectSamples {
+	uint64_t calls = 0, pages = 0, multi = 0, large = 0;
+	uint64_t kernel_calls = 0, query_calls = 0, elapsed_ns = 0;
+	uint64_t batches = 0, calls_saved = 0, batch_fallbacks = 0;
+	uint64_t wide_batches = 0, wide_fallbacks = 0;
+};
+thread_local WindowsProtectSamples protect_samples;
+
+void RequireFramedGuest() {
+	if (RedZoneGate::Open()) return;
+	EXIT("KytyShim: Kyty tracks guest writes by page protection and cannot run without it. On Windows a fault on a guest thread overwrites the values a leaf function keeps below RSP, which corrupts guest memory without a trace. Convert the title again with --frame-red-zone, or set APS5_ALLOW_UNFRAMED_FAULTS=1 to take the faults anyway\n");
+}
+
+}
+#endif
+
+bool ProtectGuestHostMemory(uint64_t vaddr, uint64_t size, Common::VirtualMemory::Mode mode) {
+	if (!ValidRange(vaddr, size)) return false;
+	const auto protection = HostProtection(mode);
+	const bool writable = (protection & PROT_WRITE) != 0;
+#ifdef _WIN32
+	// Not on pages of a block that is being imported: the import guard reopens exactly the pages it closed.
+	const ProtectionPass import_pass(vaddr, size);
+	const bool sample = SampleHostProtect();
+	const auto start_time = sample ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
+	const DWORD host_protection = protection == PROT_NONE                               ? PAGE_NOACCESS
+	                              : (protection & PROT_EXEC) != 0 && writable             ? PAGE_EXECUTE_READWRITE
+	                              : (protection & PROT_EXEC) != 0 && (protection & PROT_READ) != 0 ? PAGE_EXECUTE_READ
+	                              : (protection & PROT_EXEC) != 0                         ? PAGE_EXECUTE
+	                              : writable                                              ? PAGE_READWRITE
+	                                                                                      : PAGE_READONLY;
+	if (!writable) RequireFramedGuest();
+	if (!writable) Common::WriteJournal::NoteProtected(vaddr, size);
+	if (!writable) GuestArena::GuestArenaNoteHostProtection_nid_no_patch(vaddr, size, false);
+	const auto& mapped_pages = Pages();
+	const auto host_first = vaddr & ~uint64_t {0xfff};
+	const auto host_end = (vaddr + size + 0xfff) & ~uint64_t {0xfff};
+	uint64_t retry_wide_at = host_first;
+	for (auto start = host_first; start < host_end;) {
+		auto stop = std::min(host_end, (start | PageMask) + 1u);
+		if (mapped_pages.Load(start >> PageBits) != 0) {
+			DWORD previous = 0;
+			// Keep the original per-page fallback for incompatible or changing mappings.
+			// Each nonzero page is already eligible under the ordinary protection path.
+			if (stop < host_end && BatchWindowsProtect()) {
+				const auto narrow_limit = std::min<uint64_t>(host_end, (start | uint64_t {0xffff}) + 1);
+				const bool try_wide = host_end - start >= 0x20000 && start >= retry_wide_at && WideWindowsProtect();
+				const auto limit = try_wide ? std::min<uint64_t>(host_end, (start | uint64_t {0xfffff}) + 1) : narrow_limit;
+				auto next = stop;
+				while (next < limit && mapped_pages.Load(next >> PageBits) != 0) {
+					next = std::min(limit, next + PageSize);
+				}
+				const auto protect_batch = [&](uint64_t end) {
+					if (sample) ++protect_samples.kernel_calls;
+					if (!VirtualProtect(reinterpret_cast<void*>(static_cast<std::uintptr_t>(start)),
+					                    end - start, host_protection, &previous)) return false;
+					if (sample) {
+						++protect_samples.batches;
+						protect_samples.calls_saved += ((end - 1) >> PageBits) - (start >> PageBits);
+					}
+					return true;
+				};
+				// Windows accepts the larger operation only within one reservation. Fall
+				// back to the existing 64 KiB batching for this span if mappings differ.
+				if (next > narrow_limit) {
+					if (protect_batch(next)) {
+						if (sample) ++protect_samples.wide_batches;
+						start = next;
+						continue;
+					}
+					if (sample) ++protect_samples.wide_fallbacks;
+					retry_wide_at = next;
+					next = narrow_limit;
+				}
+				if (next > stop) {
+					if (protect_batch(next)) {
+						start = next;
+						continue;
+					}
+					if (sample) ++protect_samples.batch_fallbacks;
+				}
+			}
+			if (sample) ++protect_samples.kernel_calls;
+			if (VirtualProtect(reinterpret_cast<void*>(static_cast<std::uintptr_t>(start)), stop - start, host_protection, &previous) == 0) {
+				for (auto cursor = start; cursor < stop;) {
+					MEMORY_BASIC_INFORMATION memory {};
+					if (sample) ++protect_samples.query_calls;
+					if (VirtualQuery(reinterpret_cast<const void*>(static_cast<std::uintptr_t>(cursor)), &memory, sizeof(memory)) != sizeof(memory)) return false;
+					const auto region_end = std::min<uint64_t>(stop, reinterpret_cast<std::uintptr_t>(memory.BaseAddress) + memory.RegionSize);
+					const bool read_only_view = memory.Type == MEM_MAPPED && (memory.AllocationProtect == PAGE_READONLY || memory.AllocationProtect == PAGE_EXECUTE_READ);
+					const DWORD view_protection = !read_only_view ? host_protection
+					                              : host_protection == PAGE_READWRITE ? PAGE_READONLY
+					                              : host_protection == PAGE_EXECUTE_READWRITE ? PAGE_EXECUTE_READ
+					                                                                         : host_protection;
+					if (sample && memory.State == MEM_COMMIT) ++protect_samples.kernel_calls;
+					if (memory.State == MEM_COMMIT && VirtualProtect(reinterpret_cast<void*>(static_cast<std::uintptr_t>(cursor)), region_end - cursor, view_protection, &previous) == 0) return false;
+					cursor = region_end;
+				}
+			}
+		}
+		start = stop;
+	}
+	if (writable) GuestArena::GuestArenaNoteHostProtection_nid_no_patch(vaddr, size, true);
+	if (sample) {
+		auto& v = protect_samples;
+		const auto pages = (host_end - host_first) / HostPageSize;
+		++v.calls;
+		v.pages += pages;
+		v.multi += ((host_end-1) >> PageBits) != (host_first >> PageBits);
+		v.large += pages >= 16;
+		v.elapsed_ns += std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start_time).count();
+		if (v.calls == 16384) {
+			std::fprintf(stderr, "[kyty-host-protect] calls=%llu pages=%llu multi_guest=%llu large=%llu vp=%llu vq=%llu wall_ns=%llu batches=%llu saved=%llu batch_fallbacks=%llu wide_batches=%llu wide_fallbacks=%llu\n",
+						 static_cast<unsigned long long>(v.calls), static_cast<unsigned long long>(v.pages),
+						 static_cast<unsigned long long>(v.multi), static_cast<unsigned long long>(v.large),
+						 static_cast<unsigned long long>(v.kernel_calls), static_cast<unsigned long long>(v.query_calls),
+						 static_cast<unsigned long long>(v.elapsed_ns), static_cast<unsigned long long>(v.batches),
+						 static_cast<unsigned long long>(v.calls_saved), static_cast<unsigned long long>(v.batch_fallbacks),
+						 static_cast<unsigned long long>(v.wide_batches), static_cast<unsigned long long>(v.wide_fallbacks));
+			v = {};
+		}
+	}
+	return true;
+#else
+	if (!writable) GuestArena::GuestArenaNoteHostProtection_nid_no_patch(vaddr, size, false);
+	const auto first = vaddr & ~uint64_t {0xfff};
+	const auto end = (vaddr + size + 0xfff) & ~uint64_t {0xfff};
+	std::vector<KeptRange> kept;
+#if defined(__linux__)
+	GuestThreadStackMappings_nid_no_patch(first, end, &KeepThreadStack, &kept);
+#endif
+	std::optional<GuestDeliveryLock<std::mutex>> holds;
+	if (!writable) {
+		holds.emplace(g_host_write_holds_mutex);
+		for (auto& hold : g_host_write_holds) {
+			if (hold.pages.first >= end || hold.pages.end <= first) continue;
+			hold.overridden = true;
+			kept.push_back({hold.pages, PageKeep::Writable});
+		}
+	}
+	const auto& pages = Pages();
+	for (auto start = first; start < end;) {
+		const bool mapped = pages.Load(start >> PageBits) != 0;
+		auto stop = std::min(end, (start | PageMask) + 1u);
+		while (stop < end && (pages.Load(stop >> PageBits) != 0) == mapped) {
+			stop = std::min(end, stop + PageSize);
+		}
+		if (mapped && !ProtectHostPages(start, stop, protection, kept)) return false;
+		start = stop;
+	}
+	if (writable) GuestArena::GuestArenaNoteHostProtection_nid_no_patch(vaddr, size, true);
+	return true;
+#endif
+}
+
+bool IsGuestExecutable(uint64_t vaddr) {
+	return Pages().Executable(vaddr);
+}
+
+uint64_t WaitForTransientUnmap(uint64_t) noexcept {
+	return 0;
+}
+
+bool RetryTransientUnmapFault(uint64_t, uint64_t) noexcept {
+	return false;
+}
+
+uint64_t AllocateRuntimeMemory(uint64_t search_addr, uint64_t size, Common::VirtualMemory::Mode mode, const char* name, bool fixed) {
+	constexpr int GuestMapFixed = 0x10;
+	if (size == 0 || size > UINT64_MAX - PageMask || name == nullptr || (fixed && (search_addr == 0 || (search_addr & PageMask) != 0))) return 0;
+	void* address = reinterpret_cast<void*>(static_cast<std::uintptr_t>(search_addr));
+	try {
+		if (DoMapAnon_nid_no_patch(&address, (size + PageMask) & ~PageMask, GuestProtectionBits(mode), fixed ? GuestMapFixed : 0, PageSize, fixed) != 0) return 0;
+	} catch (const std::exception& error) {
+		std::fprintf(stderr, "KytyShim memory: runtime memory \"%s\" of 0x%" PRIx64 " bytes not mapped: %s\n", name, size, error.what());
+		return 0;
+	}
+	return reinterpret_cast<std::uintptr_t>(address);
+}
+
+bool FreeGuestMemory(uint64_t vaddr, uint64_t size) {
+	if (vaddr == 0 || size == 0 || size > UINT64_MAX - PageMask) return false;
+	try {
+		return DoMunmap_nid_no_patch(reinterpret_cast<void*>(static_cast<std::uintptr_t>(vaddr)), (size + PageMask) & ~PageMask) == 0;
+	} catch (const std::exception& error) {
+		Shim::Fail("KytyShim memory: freeing runtime memory 0x%016" PRIx64 "+0x%" PRIx64 " failed: %s\n", vaddr, size, error.what());
+	}
+}
+
+
+}
+
+// Saros-Recomp change notice: Saros-Recomp modified this file for its Windows renderer. Recorded source revision: 2026-11-21. Public source revision: 2026-11-22.
+// Saros-Recomp modified this file for the November 30, 2026 Windows performance profiles.

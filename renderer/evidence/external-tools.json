@@ -1,0 +1,174 @@
+{
+  "release_build_tool_sha256": "d193fe070045fe27510e441c915fec7939d8cd0112102bd14b3ef37946025e43",
+  "independent_tool_sha256": "0cce7935ac4dc7923da2d814823c486d1cdd1ba844162425a06b63607aa71d4a",
+  "programs_compared": 33,
+  "programs_equal": 33,
+  "different": [],
+  "helpers": {
+    "gpu_tiler_shaders/gpu_tiler_standard256.spv": {
+      "original": "93dd659adb74012ed21174ee8ffb087239d62aff234c80650cae29980c40461d",
+      "standalone": "93dd659adb74012ed21174ee8ffb087239d62aff234c80650cae29980c40461d",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_standard4.spv": {
+      "original": "183e71764579d771fa1c4e53d3f5369decef9bd8a90591e4a41b5dad6b6abf67",
+      "standalone": "183e71764579d771fa1c4e53d3f5369decef9bd8a90591e4a41b5dad6b6abf67",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_standard4_3d.spv": {
+      "original": "402330e2f62abe0c52585f00e4938757acc960d9d55033158eedb29d50092375",
+      "standalone": "402330e2f62abe0c52585f00e4938757acc960d9d55033158eedb29d50092375",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_standard64.spv": {
+      "original": "bfb5f059310e8659859d7234d7b67728ad831165b7848ddd1954306d2411e631",
+      "standalone": "bfb5f059310e8659859d7234d7b67728ad831165b7848ddd1954306d2411e631",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_standard64_3d.spv": {
+      "original": "cb32a50e21dcf6e7dce6f1772eaed244a1b2225137c5aee139ed5719dd677723",
+      "standalone": "cb32a50e21dcf6e7dce6f1772eaed244a1b2225137c5aee139ed5719dd677723",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_prt.spv": {
+      "original": "85df606d3b61198f0a126e26aba267f63df434aebe42ee2c75fcc5d91a2f6b84",
+      "standalone": "85df606d3b61198f0a126e26aba267f63df434aebe42ee2c75fcc5d91a2f6b84",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_prt_3d.spv": {
+      "original": "c04e8a2b1926167b0b6e7c8dcc96e7a0e51f0449bd92f6b92383b9d4c54b176b",
+      "standalone": "c04e8a2b1926167b0b6e7c8dcc96e7a0e51f0449bd92f6b92383b9d4c54b176b",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_render_target.spv": {
+      "original": "2fbb0f077ff597a5a73d4f095a658bd096191346be78cc48548fae1c6882c0b8",
+      "standalone": "2fbb0f077ff597a5a73d4f095a658bd096191346be78cc48548fae1c6882c0b8",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_depth.spv": {
+      "original": "d3a740174725970a2c21ca2d8ee7be3b68e3e00306f43acd5580ccf4af9737f5",
+      "standalone": "d3a740174725970a2c21ca2d8ee7be3b68e3e00306f43acd5580ccf4af9737f5",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_promote_d16.spv": {
+      "original": "2798ba0e5daad5787232779af6da018a2615adbb19d41064332e294ba8e412a8",
+      "standalone": "2798ba0e5daad5787232779af6da018a2615adbb19d41064332e294ba8e412a8",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_demote_d16.spv": {
+      "original": "122c55e4f7bd9e84f96cea395c71ca33ebc56690fab83d83521361f3fa3e0ecb",
+      "standalone": "122c55e4f7bd9e84f96cea395c71ca33ebc56690fab83d83521361f3fa3e0ecb",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_color_transform.spv": {
+      "original": "222484be8b02299ac84fbdaa8b47330ccf3dfacbc1349b253118243724051989",
+      "standalone": "222484be8b02299ac84fbdaa8b47330ccf3dfacbc1349b253118243724051989",
+      "equal": true
+    },
+    "gpu_tiler_shaders/gpu_tiler_color_clear.spv": {
+      "original": "4b7a6ccd42914ab94cc8fbf37574cca15ca865b7c4e87c24544d427207fc2cf4",
+      "standalone": "4b7a6ccd42914ab94cc8fbf37574cca15ca865b7c4e87c24544d427207fc2cf4",
+      "equal": true
+    },
+    "gpu_tiler_shaders/fault_buffer_process.spv": {
+      "original": "65049fbea671ba01db1b2d864e44f254106e1a92ce1fc1c424002c050b69af0e",
+      "standalone": "65049fbea671ba01db1b2d864e44f254106e1a92ce1fc1c424002c050b69af0e",
+      "equal": true
+    },
+    "gpu_tiler_shaders/indirect_thread_dispatch.spv": {
+      "original": "e9782084c950b0a2ea84d21687490ba482b6be14e286927b3afc66953d22b49c",
+      "standalone": "e9782084c950b0a2ea84d21687490ba482b6be14e286927b3afc66953d22b49c",
+      "equal": true
+    },
+    "gpu_tiler_shaders/buffer_scatter.spv": {
+      "original": "755e1b3013b08246a3e6bcceb5f2844deb927f85231b968b4a7fa42dd2ed7b65",
+      "standalone": "755e1b3013b08246a3e6bcceb5f2844deb927f85231b968b4a7fa42dd2ed7b65",
+      "equal": true
+    },
+    "gpu_tiler_shaders/occlusion_counters.spv": {
+      "original": "ebfe19d80697ed7b5422411d5ad2caaac00df44bcaeff4f866e8dde9982b8ef8",
+      "standalone": "ebfe19d80697ed7b5422411d5ad2caaac00df44bcaeff4f866e8dde9982b8ef8",
+      "equal": true
+    },
+    "gpu_tiler_shaders/rt_check_compare.spv": {
+      "original": "ed52817b305c809cff73806fdb3290a5bce52d2e7a8fe5b98d461be24bee635e",
+      "standalone": "ed52817b305c809cff73806fdb3290a5bce52d2e7a8fe5b98d461be24bee635e",
+      "equal": true
+    },
+    "gpu_tiler_shaders/rt_tlas_walk.spv": {
+      "original": "3dd790bb9409761d1f6b5e8c465a1792963e7dc46296e43ae09b55a038cb251f",
+      "standalone": "3dd790bb9409761d1f6b5e8c465a1792963e7dc46296e43ae09b55a038cb251f",
+      "equal": true
+    },
+    "gpu_tiler_shaders/rt_blas_walk.spv": {
+      "original": "c576852d7de5b10dbd2263e7e6d5e55855519829008796ab232f26fab55a0236",
+      "standalone": "c576852d7de5b10dbd2263e7e6d5e55855519829008796ab232f26fab55a0236",
+      "equal": true
+    },
+    "gpu_tiler_shaders/hle_tlas.spv": {
+      "original": "b077653d526d8e8221d6ca96c9b04dc37f3018a7d63394515a8eb2a176529bc5",
+      "standalone": "b077653d526d8e8221d6ca96c9b04dc37f3018a7d63394515a8eb2a176529bc5",
+      "equal": true
+    },
+    "gpu_tiler_shaders/hle_blas_refit.spv": {
+      "original": "28addceac594f92ae7f4bd34756af8b2e19e0a231bd6aed5b6009c129e4ae835",
+      "standalone": "28addceac594f92ae7f4bd34756af8b2e19e0a231bd6aed5b6009c129e4ae835",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_blit_fs_triangle.spv": {
+      "original": "d82030b903f72a9a34ffee685725ca3a9adecaebd2ad3785ff6d08e7959cddbf",
+      "standalone": "d82030b903f72a9a34ffee685725ca3a9adecaebd2ad3785ff6d08e7959cddbf",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_blit_color_to_ms_depth.spv": {
+      "original": "f05f63f81f5727b279b12afe6e38622a71a8db1c4cb82d65e78499ebb157282a",
+      "standalone": "f05f63f81f5727b279b12afe6e38622a71a8db1c4cb82d65e78499ebb157282a",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_blit_color_to_depth.spv": {
+      "original": "96762c3d0e3b3ae3198ffcf3166bc9ef9403518b5f0623e2ca09cbb99be446fe",
+      "standalone": "96762c3d0e3b3ae3198ffcf3166bc9ef9403518b5f0623e2ca09cbb99be446fe",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_blit_depth_to_color.spv": {
+      "original": "40ded7d84839cdfcf9d318daa70b9eddc1c947e3f03dc2ef581740fef3029502",
+      "standalone": "40ded7d84839cdfcf9d318daa70b9eddc1c947e3f03dc2ef581740fef3029502",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_video_out_overlay.spv": {
+      "original": "c4dafc5857945df134507a66ee9da7778e6c0017920d2b64d282b34a6144f262",
+      "standalone": "c4dafc5857945df134507a66ee9da7778e6c0017920d2b64d282b34a6144f262",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_imgui_hdr.spv": {
+      "original": "e94b9b50d3bd7fdcf61b3c3306ddfa7c2daa9a8fd6bfe6e3f316bc6e44fccec2",
+      "standalone": "e94b9b50d3bd7fdcf61b3c3306ddfa7c2daa9a8fd6bfe6e3f316bc6e44fccec2",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_pssr_linear.spv": {
+      "original": "de78ccb957ed75dd38edb22149a6d2d5f7acb1964231e48afaba394edbc4dc30",
+      "standalone": "de78ccb957ed75dd38edb22149a6d2d5f7acb1964231e48afaba394edbc4dc30",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_mesh_indirect.spv": {
+      "original": "b7264a77b4dfc4ad441d011f1e26d4ed634f7b83e9971adcb5f51509c497a46e",
+      "standalone": "b7264a77b4dfc4ad441d011f1e26d4ed634f7b83e9971adcb5f51509c497a46e",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_fsr_easu.spv": {
+      "original": "7dd5103bcc920dbfff3984b7b6295fa6078d77a18a1e203e9c03b5bd61d973b3",
+      "standalone": "7dd5103bcc920dbfff3984b7b6295fa6078d77a18a1e203e9c03b5bd61d973b3",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_fsr_rcas.spv": {
+      "original": "686ff58ee8d29bfeb14152bc7cb3b6abadd1c4444b198a7fecf93375ed3b4b83",
+      "standalone": "686ff58ee8d29bfeb14152bc7cb3b6abadd1c4444b198a7fecf93375ed3b4b83",
+      "equal": true
+    },
+    "gpu_blit_shaders/gpu_cmaa2.spv": {
+      "original": "36761013062cf17e50331c6176d5b7e3bcb7f174ae47c668a6bb7e4e39bac73f",
+      "standalone": "36761013062cf17e50331c6176d5b7e3bcb7f174ae47c668a6bb7e4e39bac73f",
+      "equal": true
+    }
+  }
+}

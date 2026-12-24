@@ -1,0 +1,12 @@
+{
+  "recipe_first": "Applied the source revision to 62 files",
+  "recipe_repeat": "Applied the source revision to 0 files",
+  "reconstructed_exact_files": 62,
+  "unexpected_input_rejected": true,
+  "stamp_fixture": {
+    "original": "#define KYTY_SHADER_STORE_STAMP 0xec8ca8582b091dc4ULL",
+    "with_notice": "#define KYTY_SHADER_STORE_STAMP 0xec8ca8582b091dc4ULL",
+    "modified_body": "#define KYTY_SHADER_STORE_STAMP 0xae6cae3b618b1671ULL",
+    "other_trailer": "#define KYTY_SHADER_STORE_STAMP 0x0b73d68145f7bcd7ULL"
+  }
+}
